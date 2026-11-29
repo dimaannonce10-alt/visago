@@ -429,16 +429,14 @@ function renderJobs() {
 
           <div class="badge-row">
             <span class="badge badge-blue">${escapeHtml(loc(job.contract))}</span>
-            ${
-              job.visaSponsored
-                ? `<span class="badge badge-emerald">${escapeHtml(t(state.locale, 'card.visaSponsored'))}</span>`
-                : ''
-            }
-            ${
-              job.urgent
-                ? `<span class="badge badge-amber">${escapeHtml(t(state.locale, 'card.urgent'))}</span>`
-                : ''
-            }
+            ${job.visaSponsored
+          ? `<span class="badge badge-emerald">${escapeHtml(t(state.locale, 'card.visaSponsored'))}</span>`
+          : ''
+        }
+            ${job.urgent
+          ? `<span class="badge badge-amber">${escapeHtml(t(state.locale, 'card.urgent'))}</span>`
+          : ''
+        }
             <span class="badge badge-neutral">${escapeHtml(tPlural(state.locale, 'card.positions', job.positions))}</span>
           </div>
 

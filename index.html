@@ -37,7 +37,7 @@
     <!-- Sticky Header -->
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#" class="brand-link" aria-label="Visago Home">
+        <a href="./index.html" class="brand-link" aria-label="Visago Home">
           <div class="brand-logo-wrap">
             <img src="./assets/visago-logo.png" alt="Visago logo" width="40" height="40" />
           </div>
@@ -51,10 +51,12 @@
         </a>
 
         <nav class="primary-nav" aria-label="Primary">
-          <a class="nav-link" href="#jobs-board" data-i18n="nav.jobs">عروض العمل</a>
-          <a class="nav-link" href="#sectors" data-i18n="nav.sectors">القطاعات</a>
-          <a class="nav-link" href="#jobs-board" data-sector-pick="international" data-i18n="nav.visa">العمل بالخارج والفيزا</a>
-          <a class="nav-link" href="#salary-simulator" data-i18n="nav.calculator">محاكي الراتب</a>
+          <a class="nav-link is-active" href="./index.html" data-pt="nav.home">الوظائف</a>
+          <a class="nav-link" href="./concours.html" data-pt="nav.concours">المباريات و QCM</a>
+          <a class="nav-link" href="./tools.html" data-pt="nav.tools">الحاسبات</a>
+          <a class="nav-link" href="./scholarships.html" data-pt="nav.scholarships">المنح والتداريب</a>
+          <a class="nav-link" href="./guides.html" data-pt="nav.guides">الأدلة و CV</a>
+          <a class="nav-link" href="./recruiters.html" data-pt="nav.recruiters">المشغّلون / أودع CV</a>
         </nav>
 
         <div class="header-actions">
@@ -84,8 +86,25 @@
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
+
+          <button type="button" class="icon-btn mobile-menu-btn" id="home-menu-btn" data-i18n-aria="nav.menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
         </div>
       </div>
+      <nav class="mobile-nav-panel" id="home-mobile-nav" hidden>
+        <div class="container mobile-nav-inner">
+          <a class="nav-link is-active" href="./index.html" data-pt="nav.home">الوظائف</a>
+          <a class="nav-link" href="./concours.html" data-pt="nav.concours">المباريات و QCM</a>
+          <a class="nav-link" href="./tools.html" data-pt="nav.tools">الحاسبات</a>
+          <a class="nav-link" href="./scholarships.html" data-pt="nav.scholarships">المنح والتداريب</a>
+          <a class="nav-link" href="./guides.html" data-pt="nav.guides">الأدلة و CV</a>
+          <a class="nav-link" href="./recruiters.html" data-pt="nav.recruiters">المشغّلون / أودع CV</a>
+          <div class="mobile-nav-divider"></div>
+          <a class="nav-link" href="./about.html" data-pt="nav.about">من نحن</a>
+          <a class="nav-link" href="./contact.html" data-pt="nav.contact">اتصل بنا</a>
+        </div>
+      </nav>
     </header>
 
     <main>
@@ -245,12 +264,13 @@
       <!-- Morocco Net Salary & Mobility Simulator -->
       <section class="section-block" id="salary-simulator" aria-labelledby="calc-heading">
         <div class="container">
-          <div class="section-header">
-            <span class="section-eyebrow" data-i18n="calc.eyebrow">أداة فيزاغو المالية</span>
-            <h2 id="calc-heading" class="section-title" data-i18n="calc.title">محاكي الراتب الصافي بالمغرب والمقارنة الدولية</h2>
-            <p class="section-subtitle" data-i18n="calc.subtitle">
-              احسب راتبك الشهري الصافي التقديري في المغرب (CNSS و AMO والضريبة على الدخل IR) وقارنه بما يعادله في عروض أوروبا وكندا.
-            </p>
+          <div class="section-header section-header-row">
+            <div>
+              <span class="section-eyebrow" data-i18n="calc.eyebrow">أداة فيزاغو المالية</span>
+              <h2 id="calc-heading" class="section-title" data-i18n="calc.title">محاكي الراتب الصافي بالمغرب والمقارنة الدولية</h2>
+              <p class="section-subtitle" data-i18n="calc.subtitle"></p>
+            </div>
+            <a href="./tools.html" class="btn btn-outline" data-pt="nav.tools">الحاسبات</a>
           </div>
 
           <div class="calc-grid">
@@ -407,33 +427,34 @@
           </div>
 
           <div>
-            <h3 class="footer-heading" data-i18n="footer.col.discover">اكتشف</h3>
+            <h3 class="footer-heading" data-pt="footer.col.explore">استكشف فيزاغو</h3>
             <ul class="footer-links">
-              <li><a href="#jobs-board" data-i18n="nav.jobs">عروض العمل</a></li>
-              <li><a href="#sectors" data-i18n="nav.sectors">القطاعات</a></li>
-              <li><a href="#salary-simulator" data-i18n="nav.calculator">محاكي الراتب</a></li>
+              <li><a href="./index.html" data-pt="nav.home">الوظائف</a></li>
+              <li><a href="./concours.html" data-pt="nav.concours">المباريات و QCM</a></li>
+              <li><a href="./scholarships.html" data-pt="nav.scholarships">المنح والتداريب</a></li>
+              <li><a href="./recruiters.html" data-pt="nav.recruiters">المشغّلون / أودع CV</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="footer-heading" data-i18n="footer.col.tracks">أهم المسارات</h3>
+            <h3 class="footer-heading" data-pt="footer.col.tools">الأدوات والأدلة</h3>
             <ul class="footer-links">
-              <li><button type="button" class="footer-link-btn" data-sector-pick="international" data-i18n="board.filter.international">الخارج والفيزا</button></li>
-              <li><button type="button" class="footer-link-btn" data-sector-pick="public" data-i18n="board.filter.public">الوظيفة العمومية</button></li>
-              <li><button type="button" class="footer-link-btn" data-sector-pick="internship" data-i18n="board.filter.internship">التداريب / PFE</button></li>
-              <li><button type="button" class="footer-link-btn" data-sector-pick="tech" data-i18n="board.filter.tech">الهندسة والمعلوميات</button></li>
+              <li><a href="./tools.html#salary" data-pt="tools.tab.salary">الراتب الصافي</a></li>
+              <li><a href="./tools.html#severance" data-pt="tools.tab.severance">تعويض الفصل (م.53)</a></li>
+              <li><a href="./tools.html#overtime" data-pt="tools.tab.overtime">الساعات الإضافية (م.201)</a></li>
+              <li><a href="./tools.html#leave" data-pt="tools.tab.leave">العطلة السنوية (م.231)</a></li>
+              <li><a href="./guides.html" data-pt="nav.guides">الأدلة و CV</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="footer-heading" data-i18n="footer.col.source">المنصة والتحديث</h3>
+            <h3 class="footer-heading" data-pt="footer.col.company">الشركة والقانون</h3>
             <ul class="footer-links">
-              <li>
-                <a href="#jobs-board" data-i18n="footer.sourceLink">
-                  تصفح جميع عروض فيزاغو
-                </a>
-              </li>
-              <li style="color: rgba(255, 255, 255, 0.65);">
+              <li><a href="./about.html" data-pt="nav.about">من نحن</a></li>
+              <li><a href="./contact.html" data-pt="nav.contact">اتصل بنا</a></li>
+              <li><a href="./privacy.html" data-pt="nav.privacy">سياسة الخصوصية</a></li>
+              <li><a href="./terms.html" data-pt="nav.terms">الشروط القانونية</a></li>
+              <li style="color: rgba(255, 255, 255, 0.65); margin-block-start: 4px;">
                 <span data-i18n="footer.lastSync">آخر تحديث للعروض:</span>
                 <strong id="footer-sync-date" style="color: #FFFFFF;">—</strong>
               </li>

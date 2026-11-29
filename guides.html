@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فيزاغو — نماذج السيرة الذاتية، رسالة التحفيز ودليل مقابلة العمل</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow-pill" data-pt="guides.eyebrow">أكاديمية فيزاغو للمسار المهني</span>
+          <h1 class="page-hero-title" data-pt="guides.title">نماذج CV احترافية، مولّد رسالة التحفيز والتحضير للمقابلة</h1>
+          <p class="hero-subtitle" style="margin-block-end: 0;" data-pt="guides.subtitle"></p>
+        </div>
+      </section>
+
+      <!-- CV Blueprint Rules -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title" data-pt="guides.cvTitle"></h2>
+          </div>
+          <div class="two-col-grid" id="cv-rules-grid"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Cover Letter Generator -->
+      <section class="section-block board-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title" data-pt="guides.letterTitle"></h2>
+            <p class="section-subtitle" data-pt="guides.letterSub"></p>
+          </div>
+          <div class="two-col-grid">
+            <div class="content-card">
+              <div class="form-group">
+                <label class="form-label" for="let-name" style="display: block; margin-block-end: 6px;" data-pt="guides.letterName"></label>
+                <input id="let-name" class="number-input" style="font-family: inherit; font-weight: 500;" type="text" placeholder="Youssef El Alami" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="let-role" style="display: block; margin-block-end: 6px;" data-pt="guides.letterRole"></label>
+                <input id="let-role" class="number-input" style="font-family: inherit; font-weight: 500;" type="text" placeholder="Ingénieur / Analyste" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="let-company" style="display: block; margin-block-end: 6px;" data-pt="guides.letterCompany"></label>
+                <input id="let-company" class="number-input" style="font-family: inherit; font-weight: 500;" type="text" placeholder="OCP / Orange Business" />
+              </div>
+              <div class="form-group" style="margin-block-end: 0;">
+                <label class="form-label" for="let-skill" style="display: block; margin-block-end: 6px;" data-pt="guides.letterSkill"></label>
+                <input id="let-skill" class="number-input" style="font-family: inherit; font-weight: 500;" type="text" placeholder="Bac+5 / Cloud & Data" />
+              </div>
+            </div>
+
+            <div class="content-card">
+              <div id="letter-output" class="letter-preview"></div>
+              <button type="button" class="btn btn-primary" id="copy-letter-btn" style="margin-block-start: var(--space-4); width: 100%;" data-pt="guides.letterCopy"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interview STAR Coach -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title" data-pt="guides.interviewTitle"></h2>
+          </div>
+          <div id="interview-accordion" style="max-width: 860px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+    <script type="module" src="./js/guides.js"></script>
+  </body>
+</html>

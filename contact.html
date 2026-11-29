@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فيزاغو — اتصل بنا والأسئلة الشائعة</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body data-page="contact">
+    <div id="site-header-mount"></div>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow-pill" data-pt="contact.eyebrow"></span>
+          <h1 class="page-hero-title" data-pt="contact.title"></h1>
+          <p class="hero-subtitle" style="margin-block-end: 0;" data-pt="contact.subtitle"></p>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="container two-col-grid">
+          <form class="content-card" id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="c-name" style="display:block;margin-block-end:6px;" data-pt="guides.letterName"></label>
+              <input id="c-name" class="number-input" style="font-family:inherit;font-weight:500;" type="text" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-email" style="display:block;margin-block-end:6px;">Email</label>
+              <input id="c-email" class="number-input" style="font-family:inherit;font-weight:500;" type="email" placeholder="name@example.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-msg" style="display:block;margin-block-end:6px;">Message</label>
+              <textarea id="c-msg" class="form-textarea" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;" data-pt="contact.sendBtn"></button>
+            <p style="margin: var(--space-4) 0 0; font-size: var(--text-xs); color: var(--ink-muted);">
+              📧 contact@visago.careers · 📍 Casablanca &amp; Rabat, Morocco
+            </p>
+          </form>
+
+          <div>
+            <h2 style="margin: 0 0 var(--space-4); font-family: var(--font-display);" data-pt="contact.faqTitle"></h2>
+            <div id="contact-faq-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer-mount"></div>
+    <script type="module" src="./js/info-pages.js"></script>
+  </body>
+</html>

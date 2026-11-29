@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فيزاغو — مباريات الوظيفة العمومية واختبارات QCM التجريبية</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow-pill" data-pt="concours.eyebrow">الوظيفة العمومية والمباريات الوطنية</span>
+          <h1 class="page-hero-title" data-pt="concours.title">مباريات الدولة واختبارات QCM للتحضير الذكي</h1>
+          <p class="hero-subtitle" style="margin-block-end: 0;" data-pt="concours.subtitle"></p>
+        </div>
+      </section>
+
+      <!-- Interactive QCM Simulator -->
+      <section class="section-block" id="qcm-trainer">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow" data-pt="concours.qcmEyebrow">فضاء التدريب على المباريات</span>
+            <h2 class="section-title" data-pt="concours.qcmTitle">اختبار QCM تجريبي مصحح</h2>
+            <p class="section-subtitle" data-pt="concours.qcmSub"></p>
+          </div>
+
+          <div class="category-tabs" role="tablist">
+            <button type="button" class="cat-tab" data-qcm-track="all" aria-selected="true" data-pt="concours.track.all"></button>
+            <button type="button" class="cat-tab" data-qcm-track="law" aria-selected="false" data-pt="concours.track.law"></button>
+            <button type="button" class="cat-tab" data-qcm-track="culture" aria-selected="false" data-pt="concours.track.culture"></button>
+            <button type="button" class="cat-tab" data-qcm-track="logic" aria-selected="false" data-pt="concours.track.logic"></button>
+          </div>
+
+          <div class="content-card" id="qcm-stage" style="max-width: 840px;"></div>
+        </div>
+      </section>
+
+      <!-- Active Public Competitions -->
+      <section class="section-block board-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title" data-pt="concours.openListTitle">أبرز المباريات المفتوحة حالياً</h2>
+          </div>
+          <div class="jobs-grid" id="concours-jobs-grid"></div>
+        </div>
+      </section>
+
+      <!-- Annual Calendar -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title" data-pt="concours.calendarTitle">الأجندة السنوية لأبرز المباريات الوطنية</h2>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <tbody id="concours-calendar-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+    <script type="module" src="./js/qcm.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فيزاغو — المنح الدراسية الدولية وبرامج التميز</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow-pill" data-pt="schol.eyebrow">المنح الدراسية والتميز الأكاديمي</span>
+          <h1 class="page-hero-title" data-pt="schol.title">أفضل المنح الدراسية وبرامج التنقل الدولي</h1>
+          <p class="hero-subtitle" style="margin-block-end: 0;" data-pt="schol.subtitle"></p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="category-tabs" role="tablist">
+            <button type="button" class="cat-tab" data-schol-filter="all" aria-selected="true" data-pt="schol.filter.all"></button>
+            <button type="button" class="cat-tab" data-schol-filter="full" aria-selected="false" data-pt="schol.filter.full"></button>
+            <button type="button" class="cat-tab" data-schol-filter="europe" aria-selected="false" data-pt="schol.filter.europe"></button>
+            <button type="button" class="cat-tab" data-schol-filter="northamerica" aria-selected="false" data-pt="schol.filter.northamerica"></button>
+            <button type="button" class="cat-tab" data-schol-filter="morocco" aria-selected="false" data-pt="schol.filter.morocco"></button>
+          </div>
+
+          <div class="jobs-grid" id="scholarships-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+    <script type="module" src="./js/scholarships.js"></script>
+  </body>
+</html>

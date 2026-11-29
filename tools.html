@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فيزاغو — حاسبات قانون الشغل المغربي</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow-pill" data-pt="tools.eyebrow">حاسبات قانون الشغل المغربي (القانون 65-99)</span>
+          <h1 class="page-hero-title" data-pt="tools.title">مجموعة أدوات وحاسبات الحقوق المهنية</h1>
+          <p class="hero-subtitle" style="margin-block-end: 0;" data-pt="tools.subtitle"></p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="category-tabs" role="tablist">
+            <button type="button" class="cat-tab" data-tool-tab="salary" aria-selected="true" data-pt="tools.tab.salary"></button>
+            <button type="button" class="cat-tab" data-tool-tab="severance" aria-selected="false" data-pt="tools.tab.severance"></button>
+            <button type="button" class="cat-tab" data-tool-tab="overtime" aria-selected="false" data-pt="tools.tab.overtime"></button>
+            <button type="button" class="cat-tab" data-tool-tab="leave" aria-selected="false" data-pt="tools.tab.leave"></button>
+          </div>
+
+          <!-- Panel 1: Net Salary -->
+          <div data-tool-panel="salary" class="calc-grid">
+            <div class="calc-panel">
+              <h2 style="margin: 0 0 var(--space-4); font-family: var(--font-display);" data-i18n="calc.title"></h2>
+              <div class="form-group">
+                <label class="form-label" for="in-sal-gross" style="display: block; margin-block-end: 8px;" data-i18n="calc.grossLabel"></label>
+                <input id="in-sal-gross" class="number-input" type="number" min="3000" max="150000" step="500" value="12000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="in-sal-deps" style="display: block; margin-block-end: 8px;" data-i18n="calc.dependentsLabel"></label>
+                <select id="in-sal-deps" class="control-select" style="width: 100%; height: 44px;">
+                  <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-block-end: 0;">
+                <label class="form-label" for="in-sal-mode" style="display: block; margin-block-end: 8px;" data-i18n="calc.modeLabel"></label>
+                <select id="in-sal-mode" class="control-select" style="width: 100%; height: 44px;">
+                  <option value="private" data-i18n="calc.modePrivate"></option>
+                  <option value="public" data-i18n="calc.modePublic"></option>
+                </select>
+              </div>
+              <p class="calc-disclaimer" data-i18n="calc.disclaimer"></p>
+            </div>
+
+            <div class="calc-panel calc-panel-dark">
+              <div class="calc-hero-figure">
+                <span class="calc-kicker" data-i18n="calc.netMonthly"></span>
+                <p class="calc-big-net" id="t-sal-net">—</p>
+                <div style="font-size: var(--text-sm); color: rgba(255,255,255,0.8);">
+                  <span data-i18n="calc.netAnnual"></span>: <strong id="t-sal-annual" style="font-family: var(--font-mono);">—</strong>
+                </div>
+              </div>
+              <div class="calc-breakdown">
+                <div class="calc-metric"><span class="calc-metric-label" data-i18n="calc.cnss"></span><span class="calc-metric-val" id="t-sal-cnss">—</span></div>
+                <div class="calc-metric"><span class="calc-metric-label" data-i18n="calc.amo"></span><span class="calc-metric-val" id="t-sal-amo">—</span></div>
+                <div class="calc-metric"><span class="calc-metric-label" data-i18n="calc.ir"></span><span class="calc-metric-val" id="t-sal-ir">—</span></div>
+                <div class="calc-metric"><span class="calc-metric-label" data-i18n="calc.effectiveRate"></span><span class="calc-metric-val" id="t-sal-rate">—</span></div>
+              </div>
+              <div class="global-bench-box">
+                <h3 class="global-bench-title" data-i18n="calc.globalTitle"></h3>
+                <div class="global-bench-row" style="margin-block-start: 8px;">
+                  <span class="bench-pill" id="t-sal-eur">—</span>
+                  <span class="bench-pill" id="t-sal-cad">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Severance Pay (Art. 53) -->
+          <div data-tool-panel="severance" class="calc-grid" hidden>
+            <div class="calc-panel">
+              <h2 style="margin: 0 0 8px; font-family: var(--font-display);" data-pt="tools.sev.title"></h2>
+              <p style="margin: 0 0 var(--space-5); font-size: var(--text-sm); color: var(--ink-secondary);" data-pt="tools.sev.desc"></p>
+              <div class="form-group">
+                <label class="form-label" for="in-sev-salary" style="display: block; margin-block-end: 8px;" data-pt="tools.sev.salary"></label>
+                <input id="in-sev-salary" class="number-input" type="number" min="3000" step="500" value="10000" />
+              </div>
+              <div class="two-col-grid">
+                <div class="form-group">
+                  <label class="form-label" for="in-sev-years" style="display: block; margin-block-end: 8px;" data-pt="tools.sev.years"></label>
+                  <input id="in-sev-years" class="number-input" type="number" min="0" max="45" value="4" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="in-sev-months" style="display: block; margin-block-end: 8px;" data-pt="tools.sev.months"></label>
+                  <input id="in-sev-months" class="number-input" type="number" min="0" max="11" value="6" />
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-panel calc-panel-dark">
+              <div class="calc-hero-figure">
+                <span class="calc-kicker" data-pt="tools.sev.result"></span>
+                <p class="calc-big-net" id="t-sev-amount">—</p>
+              </div>
+              <div class="calc-breakdown">
+                <div class="calc-metric"><span class="calc-metric-label" data-pt="tools.sev.hours"></span><span class="calc-metric-val" id="t-sev-hours">—</span></div>
+                <div class="calc-metric"><span class="calc-metric-label" data-pt="tools.sev.hourly"></span><span class="calc-metric-val" id="t-sev-hourly">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Overtime Pay (Art. 201) -->
+          <div data-tool-panel="overtime" class="calc-grid" hidden>
+            <div class="calc-panel">
+              <h2 style="margin: 0 0 8px; font-family: var(--font-display);" data-pt="tools.ot.title"></h2>
+              <p style="margin: 0 0 var(--space-5); font-size: var(--text-sm); color: var(--ink-secondary);" data-pt="tools.ot.desc"></p>
+              <div class="form-group">
+                <label class="form-label" for="in-ot-salary" style="display: block; margin-block-end: 8px;" data-pt="tools.ot.salary"></label>
+                <input id="in-ot-salary" class="number-input" type="number" min="3000" step="500" value="8000" />
+              </div>
+              <div class="two-col-grid">
+                <div class="form-group"><label class="form-label" for="in-ot-dayWork" style="display: block; margin-block-end: 6px;" data-pt="tools.ot.dayWork"></label><input id="in-ot-dayWork" class="number-input" type="number" min="0" value="10" /></div>
+                <div class="form-group"><label class="form-label" for="in-ot-nightWork" style="display: block; margin-block-end: 6px;" data-pt="tools.ot.nightWork"></label><input id="in-ot-nightWork" class="number-input" type="number" min="0" value="4" /></div>
+                <div class="form-group"><label class="form-label" for="in-ot-dayRest" style="display: block; margin-block-end: 6px;" data-pt="tools.ot.dayRest"></label><input id="in-ot-dayRest" class="number-input" type="number" min="0" value="6" /></div>
+                <div class="form-group"><label class="form-label" for="in-ot-nightRest" style="display: block; margin-block-end: 6px;" data-pt="tools.ot.nightRest"></label><input id="in-ot-nightRest" class="number-input" type="number" min="0" value="0" /></div>
+              </div>
+            </div>
+
+            <div class="calc-panel calc-panel-dark">
+              <div class="calc-hero-figure">
+                <span class="calc-kicker" data-pt="tools.ot.result"></span>
+                <p class="calc-big-net" id="t-ot-amount">—</p>
+              </div>
+              <div class="calc-breakdown">
+                <div class="calc-metric"><span class="calc-metric-label" data-pt="tools.ot.totalHours"></span><span class="calc-metric-val" id="t-ot-hours">—</span></div>
+                <div class="calc-metric"><span class="calc-metric-label" data-pt="tools.sev.hourly"></span><span class="calc-metric-val" id="t-ot-hourly">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Paid Annual Leave (Art. 231) -->
+          <div data-tool-panel="leave" class="calc-grid" hidden>
+            <div class="calc-panel">
+              <h2 style="margin: 0 0 8px; font-family: var(--font-display);" data-pt="tools.lv.title"></h2>
+              <p style="margin: 0 0 var(--space-5); font-size: var(--text-sm); color: var(--ink-secondary);" data-pt="tools.lv.desc"></p>
+              <div class="two-col-grid">
+                <div class="form-group"><label class="form-label" for="in-lv-monthsWorked" style="display: block; margin-block-end: 6px;" data-pt="tools.lv.monthsWorked"></label><input id="in-lv-monthsWorked" class="number-input" type="number" min="1" max="12" value="12" /></div>
+                <div class="form-group"><label class="form-label" for="in-lv-seniority" style="display: block; margin-block-end: 6px;" data-pt="tools.lv.seniority"></label><input id="in-lv-seniority" class="number-input" type="number" min="0" max="45" value="5" /></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="in-lv-salary" style="display: block; margin-block-end: 6px;" data-pt="tools.lv.salary"></label>
+                <input id="in-lv-salary" class="number-input" type="number" min="3000" step="500" value="9500" />
+              </div>
+              <label class="toggle-pill" style="display: inline-flex;">
+                <input type="checkbox" id="in-lv-under18" />
+                <span data-pt="tools.lv.under18"></span>
+              </label>
+            </div>
+
+            <div class="calc-panel calc-panel-dark">
+              <div class="calc-hero-figure">
+                <span class="calc-kicker" data-pt="tools.lv.resultDays"></span>
+                <p class="calc-big-net" id="t-lv-days">—</p>
+              </div>
+              <div class="calc-breakdown">
+                <div class="calc-metric"><span class="calc-metric-label" data-pt="tools.lv.seniorityBonus"></span><span class="calc-metric-val" id="t-lv-bonus">—</span></div>
+                <div class="calc-metric"><span class="calc-metric-label" data-pt="tools.lv.cashValue"></span><span class="calc-metric-val" id="t-lv-cash">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+    <script type="module" src="./js/tools.js"></script>
+  </body>
+</html>

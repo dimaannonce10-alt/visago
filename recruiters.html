@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فيزاغو — فضاء المشغّلين وإيداع السيرة الذاتية</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow-pill" data-pt="rec.eyebrow">فضاء التوظيف والمواهب</span>
+          <h1 class="page-hero-title" data-pt="rec.title">انشر عرض عملك أو أودع ملفك المهني على فيزاغو</h1>
+          <p class="hero-subtitle" style="margin-block-end: 0;" data-pt="rec.subtitle"></p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="category-tabs" role="tablist">
+            <button type="button" class="cat-tab" data-rec-tab="post" aria-selected="true" data-pt="rec.tabPost"></button>
+            <button type="button" class="cat-tab" data-rec-tab="cv" aria-selected="false" data-pt="rec.tabCv"></button>
+          </div>
+
+          <!-- Employer Post Form -->
+          <div id="panel-post" class="two-col-grid">
+            <form class="content-card" id="rec-post-form">
+              <div class="form-group"><label class="form-label" for="rec-company" style="display:block;margin-block-end:6px;" data-rl="company"></label><input id="rec-company" class="number-input" style="font-family:inherit;font-weight:500;" type="text" required /></div>
+              <div class="form-group"><label class="form-label" for="rec-title" style="display:block;margin-block-end:6px;" data-rl="jobTitle"></label><input id="rec-title" class="number-input" style="font-family:inherit;font-weight:500;" type="text" required /></div>
+              <div class="two-col-grid">
+                <div class="form-group"><label class="form-label" for="rec-city" style="display:block;margin-block-end:6px;" data-rl="city"></label><input id="rec-city" class="number-input" style="font-family:inherit;font-weight:500;" type="text" /></div>
+                <div class="form-group">
+                  <label class="form-label" for="rec-contract" style="display:block;margin-block-end:6px;" data-rl="contract"></label>
+                  <select id="rec-contract" class="control-select" style="width:100%;height:44px;">
+                    <option value="CDI">CDI</option>
+                    <option value="CDD">CDD</option>
+                    <option value="Stage PFE">Stage PFE</option>
+                    <option value="Visa / International">Visa / International</option>
+                    <option value="Concours">Concours</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group"><label class="form-label" for="rec-salary" style="display:block;margin-block-end:6px;" data-rl="salary"></label><input id="rec-salary" class="number-input" style="font-family:inherit;font-weight:500;" type="text" /></div>
+              <div class="form-group"><label class="form-label" for="rec-desc" style="display:block;margin-block-end:6px;" data-rl="desc"></label><textarea id="rec-desc" class="form-textarea"></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" data-pt="rec.submitJob"></button>
+            </form>
+
+            <div>
+              <h2 style="margin: 0 0 var(--space-4); font-family: var(--font-display); font-size: var(--text-lg);" data-rl="previewTitle"></h2>
+              <div id="rec-job-preview"></div>
+            </div>
+          </div>
+
+          <!-- Candidate CV Profile Form -->
+          <div id="panel-cv" class="two-col-grid" hidden>
+            <form class="content-card" id="rec-cv-form">
+              <div class="form-group"><label class="form-label" for="cv-name" style="display:block;margin-block-end:6px;" data-rl="cvName"></label><input id="cv-name" class="number-input" style="font-family:inherit;font-weight:500;" type="text" required /></div>
+              <div class="form-group"><label class="form-label" for="cv-headline" style="display:block;margin-block-end:6px;" data-rl="cvHeadline"></label><input id="cv-headline" class="number-input" style="font-family:inherit;font-weight:500;" type="text" required /></div>
+              <div class="form-group"><label class="form-label" for="cv-city" style="display:block;margin-block-end:6px;" data-rl="cvCity"></label><input id="cv-city" class="number-input" style="font-family:inherit;font-weight:500;" type="text" /></div>
+              <div class="form-group"><label class="form-label" for="cv-langs" style="display:block;margin-block-end:6px;" data-rl="cvLangs"></label><input id="cv-langs" class="number-input" style="font-family:inherit;font-weight:500;" type="text" placeholder="AR · FR · EN · ES" /></div>
+              <div class="form-group"><label class="form-label" for="cv-target" style="display:block;margin-block-end:6px;" data-rl="cvTarget"></label><input id="cv-target" class="number-input" style="font-family:inherit;font-weight:500;" type="text" /></div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" data-pt="rec.submitCv"></button>
+            </form>
+
+            <div>
+              <h2 style="margin: 0 0 var(--space-4); font-family: var(--font-display); font-size: var(--text-lg);" data-rl="cvPreview"></h2>
+              <div id="rec-cv-preview"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+    <script type="module" src="./js/recruiters.js"></script>
+  </body>
+</html>
