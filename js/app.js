@@ -10,6 +10,7 @@ import {
   formatRelativeDays,
 } from './i18n.js';
 import { calculateMoroccoPayroll } from './calculator.js';
+import { pt } from './pages-i18n.js';
 
 const STORAGE_KEYS = {
   locale: 'visago_locale_v2',
@@ -204,6 +205,11 @@ function applyStaticI18n() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     el.textContent = t(state.locale, key, { year: 2026 });
+  });
+
+  document.querySelectorAll('[data-pt]').forEach((el) => {
+    const key = el.getAttribute('data-pt');
+    el.textContent = pt(state.locale, key);
   });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
@@ -821,6 +827,27 @@ function bindEvents() {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     window.localStorage.setItem(STORAGE_KEYS.theme, state.theme);
     applyTheme();
+  });
+
+  // Mobile nav toggle on Home
+  const homeMenuBtn = document.getElementById('home-menu-btn');
+  const homeMobileNav = document.getElementById('home-mobile-nav');
+  const closeHomeMobileNav = () => {
+    if (homeMobileNav && !homeMobileNav.hidden) {
+      homeMobileNav.hidden = true;
+      homeMenuBtn?.setAttribute('aria-expanded', 'false');
+    }
+  };
+  homeMenuBtn?.addEventListener('click', () => {
+    const isHidden = homeMobileNav.hidden;
+    homeMobileNav.hidden = !isHidden;
+    homeMenuBtn.setAttribute('aria-expanded', String(isHidden));
+  });
+  homeMobileNav?.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeHomeMobileNav();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1180) closeHomeMobileNav();
   });
 
   // Hero search form

@@ -131,11 +131,41 @@ export function initSharedShell({ activePage, pageTitleKey, onLocaleChange }) {
 
       const menuBtn = document.getElementById('shell-menu-btn');
       const mobileNav = document.getElementById('shell-mobile-nav');
+      const closeMobileNav = () => {
+        if (mobileNav && !mobileNav.hidden) {
+          mobileNav.hidden = true;
+          menuBtn?.setAttribute('aria-expanded', 'false');
+        }
+      };
       menuBtn?.addEventListener('click', () => {
         const isHidden = mobileNav.hidden;
         mobileNav.hidden = !isHidden;
         menuBtn.setAttribute('aria-expanded', String(isHidden));
       });
+      mobileNav?.addEventListener('click', (e) => {
+        if (e.target.closest('a')) closeMobileNav();
+      });
+      if (!window.__visagoShellBound) {
+        window.__visagoShellBound = true;
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 1180) {
+            const nav = document.getElementById('shell-mobile-nav');
+            if (nav && !nav.hidden) {
+              nav.hidden = true;
+              document.getElementById('shell-menu-btn')?.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const nav = document.getElementById('shell-mobile-nav');
+            if (nav && !nav.hidden) {
+              nav.hidden = true;
+              document.getElementById('shell-menu-btn')?.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+      }
     }
 
     const footerMount = document.getElementById('site-footer-mount');
