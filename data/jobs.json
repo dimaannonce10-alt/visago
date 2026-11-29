@@ -1,0 +1,2655 @@
+{
+  "meta": {
+    "source": "Visago Career Network",
+    "lastSynced": "2026-11-29",
+    "languages": [
+      "ar",
+      "fr",
+      "en",
+      "es"
+    ],
+    "totalListings": 22
+  },
+  "jobs": [
+    {
+      "id": "visago-msps-sante-2026",
+      "sourceUrl": "https://www.sante.gov.ma/",
+      "sourceTag": "Visago · Fonction Publique",
+      "category": "healthcare",
+      "sectorGroup": "public",
+      "organization": "Ministère de la Santé et de la Protection Sociale",
+      "organizationShort": "MSPS",
+      "brandHue": "#005CE6",
+      "locationKey": "morocco-national",
+      "location": {
+        "en": "Nationwide, Morocco (All Regions)",
+        "fr": "Tout le Maroc (12 Régions)",
+        "es": "Todo Marruecos (12 Regiones)",
+        "ar": "جميع جهات المغرب (12 جهة)"
+      },
+      "contractKey": "concours",
+      "contract": {
+        "en": "Public Competition",
+        "fr": "Concours Public (Wadifa)",
+        "es": "Oposición Pública (Wadifa)",
+        "ar": "مباراة الوظيفة العمومية"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "en": "Bac+3 / State Nursing & Health Diploma",
+        "fr": "Bac+3 / Diplôme d’État ISPITS & Cadres",
+        "es": "Bac+3 / Diploma Estatal de Enfermería y Salud",
+        "ar": "باك+3 / دبلوم الدولة ISPITS والأطر"
+      },
+      "positions": 420,
+      "visaSponsored": false,
+      "urgent": true,
+      "publishedAt": "2026-11-27",
+      "deadline": "2026-12-12",
+      "compensation": {
+        "en": "Public Scale 10–11 (7,500–11,200 MAD/mo)",
+        "fr": "Échelle 10–11 (7 500–11 200 MAD/mois)",
+        "es": "Escala 10–11 (7.500–11.200 MAD/mes)",
+        "ar": "السلم 10–11 (7,500–11,200 درهم/شهر)"
+      },
+      "title": {
+        "en": "State Nurses, Biomedical Engineers & Health Administrators",
+        "fr": "Concours Infirmiers d’État, Ingénieurs Biomédicaux & Administrateurs",
+        "es": "Oposición Enfermeros Estatales, Ingenieros Biomédicos y Administradores",
+        "ar": "مباراة توظيف الممرضين ومهندسي الطب الحيوي والمتصرفين بوزارة الصحة"
+      },
+      "summary": {
+        "en": "Major national public recruitment campaign to reinforce regional university hospitals (CHU) and territorial health groupings across all 12 Moroccan regions.",
+        "fr": "Grande campagne nationale de recrutement visant à renforcer les CHU et groupements sanitaires territoriaux dans les 12 régions du Royaume.",
+        "es": "Gran convocatoria nacional para reforzar los hospitales universitarios (CHU) y agrupaciones sanitarias territoriales en las 12 regiones de Marruecos.",
+        "ar": "حملة توظيف وطنية كبرى لتعزيز المراكز الاستشفائية الجامعية والمجموعات الصحية الترابية في جميع جهات المملكة."
+      },
+      "missions": {
+        "en": [
+          "Deliver clinical nursing care, operating-room support, and emergency triage in public hospitals.",
+          "Maintain biomedical imaging, life-support equipment, and hospital IT infrastructure.",
+          "Manage administrative budgets, medical procurement, and patient coverage dossiers."
+        ],
+        "fr": [
+          "Assurer les soins infirmiers polyvalents, l’assistance au bloc opératoire et les urgences hospitalières.",
+          "Maintenir les équipements biomédicaux, l’imagerie médicale et les systèmes d’information hospitaliers.",
+          "Piloter la gestion administrative, les marchés publics et les dossiers de protection sociale."
+        ],
+        "es": [
+          "Prestar cuidados de enfermería, asistencia en quirófano y triaje de urgencias hospitalarias.",
+          "Mantener equipos biomédicos, diagnóstico por imagen e infraestructura tecnológica hospitalaria.",
+          "Gestionar presupuestos administrativos, compras médicas y expedientes de cobertura sanitaria."
+        ],
+        "ar": [
+          "تقديم العلاجات التمريضية متعددة التخصصات ودعم قاعات العمليات والمستعجلات.",
+          "صيانة التجهيزات الطبية الحيوية وأجهزة التصوير الطبي والأنظمة المعلوماتية بالمستشفيات.",
+          "تدبير الميزانيات الإدارية والصفقات العمومية وملفات الحماية الاجتماعية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Moroccan nationality; age between 18 and 45 years at the competition date.",
+          "State diploma (ISPITS) for nurses/technicians, or Master/State Engineer degree for Scale 11 posts.",
+          "Online registration via the Ministry recruitment portal prior to the closing date."
+        ],
+        "fr": [
+          "Être de nationalité marocaine et âgé de 18 à 45 ans à la date du concours.",
+          "Diplôme d’État (ISPITS) pour les infirmiers/techniciens ou Master/Ingénieur d’État pour l’échelle 11.",
+          "Inscription en ligne obligatoire sur la plateforme du Ministère avant la date limite."
+        ],
+        "es": [
+          "Nacionalidad marroquí y edad entre 18 y 45 años en la fecha de la convocatoria.",
+          "Título estatal (ISPITS) para enfermería/técnicos o Máster/Ingeniería Estatal para escala 11.",
+          "Registro en línea obligatorio en el portal del Ministerio antes de la fecha límite."
+        ],
+        "ar": [
+          "الجنسية المغربية والسن بين 18 و45 سنة عند تاريخ إجراء المباراة.",
+          "دبلوم الدولة ISPITS للممرضين والتقنيين، أو ماستر/مهندس دولة لمناصب السلم 11.",
+          "التسجيل الإلكتروني الإجباري عبر بوابة التوظيف لوزارة الصحة قبل آخر أجل."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Permanent civil-service tenure",
+          "Statutory health & retirement coverage",
+          "Regional mobility allowances"
+        ],
+        "fr": [
+          "Titularisation dans la fonction publique",
+          "Couverture sociale et retraite CMR",
+          "Indemnités de garde et de risque"
+        ],
+        "es": [
+          "Plaza fija en la función pública",
+          "Cobertura social y jubilación estatal",
+          "Complementos por guardia y destino"
+        ],
+        "ar": [
+          "الترسيم في الوظيفة العمومية",
+          "التغطية الصحية والتقاعد CMR",
+          "تعويضات الحراسة والمخاطر المهنية"
+        ]
+      }
+    },
+    {
+      "id": "visago-canada-lmia-tech-2026",
+      "sourceUrl": "https://www.jobbank.gc.ca/",
+      "sourceTag": "Visago · Emploi Étranger",
+      "category": "international",
+      "sectorGroup": "international",
+      "organization": "Job Bank Canada · Approved LMIA Employers",
+      "organizationShort": "CA",
+      "brandHue": "#007BFF",
+      "locationKey": "canada",
+      "location": {
+        "en": "Montréal & Québec City, Canada",
+        "fr": "Montréal & Québec, Canada",
+        "es": "Montreal y Quebec, Canadá",
+        "ar": "مونتريال وكيبيك، كندا"
+      },
+      "contractKey": "visa-lmia",
+      "contract": {
+        "en": "Full-Time · LMIA / EIMT Visa",
+        "fr": "CDI International · Visa EIMT / LMIA",
+        "es": "Tiempo Completo · Visa LMIA / EIMT",
+        "ar": "عقد عمل دولي · فيزا LMIA / EIMT"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "en": "OFPPT / BTS / Bac+2 to Engineering",
+        "fr": "OFPPT / Technicien Spécialisé à Ingénieur",
+        "es": "OFPPT / Técnico Superior a Ingeniería",
+        "ar": "OFPPT / تقني متخصص إلى مهندس"
+      },
+      "positions": 45,
+      "visaSponsored": true,
+      "urgent": true,
+      "publishedAt": "2026-11-28",
+      "deadline": "2026-12-18",
+      "compensation": {
+        "en": "28–41 CAD/hour (~55,000–82,000 CAD/yr)",
+        "fr": "28–41 $ CAD/heure (~55 000–82 000 $ CAD/an)",
+        "es": "28–41 CAD/hora (~55.000–82.000 CAD/año)",
+        "ar": "28–41 دولار كندي/ساعة (~55,000–82,000 دولار/سنة)"
+      },
+      "title": {
+        "en": "Industrial Electricians, Welders & IT Support Technicians (LMIA Approved)",
+        "fr": "Électriciens Industriels, Soudeurs & Techniciens IT (EIMT / LMIA Approuvée)",
+        "es": "Electricistas Industriales, Soldadores y Técnicos TI (LMIA Aprobada)",
+        "ar": "كهربائيون صناعيون ولحّامون وتقنيو المعلوميات بكندا (موافقة LMIA)"
+      },
+      "summary": {
+        "en": "Canadian employers in Québec and Alberta holding positive LMIA/EIMT authorizations actively recruiting OFPPT graduates and skilled technical specialists from Morocco.",
+        "fr": "Employeurs canadiens au Québec et en Alberta disposant d’EIMT/LMIA positives recrutant des lauréats OFPPT et techniciens qualifiés depuis le Maroc.",
+        "es": "Empleadores canadienses en Quebec y Alberta con autorización LMIA/EIMT positiva reclutando técnicos cualificados y titulados OFPPT desde Marruecos.",
+        "ar": "مشغّلون كنديون في كيبيك وألبيرتا حاصلون على موافقة LMIA/EIMT يوظفون خريجي OFPPT والتقنيين المؤهلين من المغرب."
+      },
+      "missions": {
+        "en": [
+          "Install, troubleshoot, and maintain industrial electrical panels, PLC systems, or structural metalwork.",
+          "Provide on-site IT network, workstation, and cloud infrastructure support for enterprise clients.",
+          "Comply with Canadian workplace safety standards (CNESST) and quality documentation."
+        ],
+        "fr": [
+          "Installer, diagnostiquer et maintenir les armoires électriques industrielles, automates ou structures métalliques.",
+          "Assurer le support réseau, postes de travail et infrastructure informatique en entreprise.",
+          "Respecter les normes canadiennes de sécurité au travail (CNESST) et les protocoles qualité."
+        ],
+        "es": [
+          "Instalar, diagnosticar y mantener tableros eléctricos industriales, autómatas o estructuras metálicas.",
+          "Brindar soporte técnico de redes, estaciones de trabajo e infraestructura TI empresarial.",
+          "Cumplir con las normas canadienses de seguridad laboral (CNESST) y protocolos de calidad."
+        ],
+        "ar": [
+          "تركيب وتشخيص وصيانة اللوحات الكهربائية الصناعية والأنظمة المؤتمتة أو الهياكل المعدنية.",
+          "تقديم الدعم التقني للشبكات ومحطات العمل والبنية التحتية السحابية للشركات.",
+          "الالتزام بمعايير السلامة المهنية الكندية (CNESST) وتوثيق جودة العمليات."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Recognized technical diploma (OFPPT Technicien Spécialisé, DUT, BTS, or equivalent).",
+          "Minimum 2 years of verified workshop, site, or IT systems experience.",
+          "Working proficiency in French (Québec) or English (Alberta/BC) and valid passport."
+        ],
+        "fr": [
+          "Diplôme technique reconnu (OFPPT Technicien Spécialisé, DUT, BTS ou équivalent).",
+          "Minimum 2 ans d’expérience vérifiable en industrie, chantier ou support IT.",
+          "Maîtrise professionnelle du français (Québec) ou de l’anglais (Alberta/C.-B.) et passeport valide."
+        ],
+        "es": [
+          "Título técnico reconocido (OFPPT Técnico Especializado, FP Superior o equivalente).",
+          "Mínimo 2 años de experiencia verificable en industria, obra o soporte TI.",
+          "Dominio profesional de francés (Quebec) o inglés (Alberta/Columbia Británica) y pasaporte vigente."
+        ],
+        "ar": [
+          "دبلوم تقني معترف به (OFPPT تقني متخصص، DUT، BTS أو ما يعادله).",
+          "خبرة عملية موثقة لا تقل عن سنتين في الصناعة أو الورش أو الدعم التقني.",
+          "إتقان اللغة الفرنسية (كيبيك) أو الإنجليزية (ألبيرتا) وجواز سفر ساري المفعول."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Employer-sponsored work permit (LMIA)",
+          "Relocation & settlement support",
+          "Pathway to Permanent Residence (PEQ / Express Entry)"
+        ],
+        "fr": [
+          "Permis de travail parrainé (EIMT/LMIA)",
+          "Accompagnement à l’installation",
+          "Éligibilité Résidence Permanente (PEQ / Entrée Express)"
+        ],
+        "es": [
+          "Permiso de trabajo patrocinado (LMIA)",
+          "Apoyo de reubicación e instalación",
+          "Vía hacia Residencia Permanente (PEQ / Express Entry)"
+        ],
+        "ar": [
+          "تصريح عمل مكفول من المشغل (LMIA)",
+          "مواكبة الاستقرار والانتقال",
+          "مسار مؤهل للإقامة الدائمة (PEQ / Express Entry)"
+        ]
+      }
+    },
+    {
+      "id": "visago-justice-250-postes-2026",
+      "sourceUrl": "https://drh.justice.gov.ma/",
+      "sourceTag": "Visago · Wadifa",
+      "category": "public",
+      "sectorGroup": "public",
+      "organization": "Ministère de la Justice",
+      "organizationShort": "MJ",
+      "brandHue": "#082454",
+      "locationKey": "rabat-national",
+      "location": {
+        "en": "Rabat & Judicial Districts, Morocco",
+        "fr": "Rabat & Circonscriptions Judiciaires",
+        "es": "Rabat y Distritos Judiciales, Marruecos",
+        "ar": "الرباط والدوائر القضائية بالمغرب"
+      },
+      "contractKey": "concours",
+      "contract": {
+        "en": "Public Competition",
+        "fr": "Concours Public (Wadifa)",
+        "es": "Oposición Pública (Wadifa)",
+        "ar": "مباراة الوظيفة العمومية"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "en": "Bac+2, Bac+3 & Bac+5 (Law, Economics, Civil Eng.)",
+        "fr": "Bac+2, Bac+3 & Bac+5 (Droit, Économie, Génie Civil)",
+        "es": "Bac+2, Bac+3 y Bac+5 (Derecho, Economía, Ing. Civil)",
+        "ar": "باك+2، باك+3 وباك+5 (القانون، الاقتصاد، الهندسة المدنية)"
+      },
+      "positions": 250,
+      "visaSponsored": false,
+      "urgent": true,
+      "publishedAt": "2026-11-26",
+      "deadline": "2026-12-10",
+      "compensation": {
+        "en": "Judicial Registry Scale 9–11",
+        "fr": "Statut Secrétariat-Greffe Échelles 9–11",
+        "es": "Cuerpo de Secretaría Judicial Escalas 9–11",
+        "ar": "هيئة كتابة الضبط السلالم 9–11"
+      },
+      "title": {
+        "en": "Unified Competition: 250 Judicial Clerks & Court Attachés",
+        "fr": "Concours Unifié : 250 Attachés Judiciaires & Rédacteurs Judiciaires",
+        "es": "Convocatoria Unificada: 250 Adjuntos Judiciales y Redactores",
+        "ar": "مباراة موحدة: 250 منصباً للمنتدبين القضائيين والمحررين القضائيين"
+      },
+      "summary": {
+        "en": "High-volume Ministry of Justice recruitment opening 250 permanent seats across 2nd/3rd grade Judicial Attachés and 3rd/4th grade Judicial Clerks.",
+        "fr": "Concours majeur du Ministère de la Justice ouvrant 250 postes permanents d’attachés judiciaires (2ème/3ème grades) et de rédacteurs judiciaires (3ème/4ème grades).",
+        "es": "Convocatoria del Ministerio de Justicia con 250 plazas fijas para adjuntos judiciales (grados 2 y 3) y redactores judiciales (grados 3 y 4).",
+        "ar": "مباراة كبرى لوزارة العدل تفتح 250 منصباً دائماً للمنتدبين القضائيين (الدرجتان 2 و3) والمحررين القضائيين (الدرجتان 3 و4)."
+      },
+      "missions": {
+        "en": [
+          "Prepare court records, legal filings, and digital judicial case workflows.",
+          "Supervise registry compliance, public hearings documentation, and archive modernization.",
+          "Support infrastructure, budgeting, and digital transformation across regional courts."
+        ],
+        "fr": [
+          "Assurer la rédaction des procès-verbaux, le suivi des dossiers et la dématérialisation judiciaire.",
+          "Veiller à la conformité du secrétariat-greffe et à la gestion des audiences.",
+          "Contribuer à la gestion budgétaire, juridique et technique des tribunaux."
+        ],
+        "es": [
+          "Redactar actas judiciales, gestionar expedientes y operar sistemas de justicia digital.",
+          "Supervisar el cumplimiento procesal en la secretaría judicial y archivo de audiencias.",
+          "Apoyar la gestión jurídica, económica y técnica de los tribunales regionales."
+        ],
+        "ar": [
+          "إعداد المحاضر القضائية وتتبع الملفات والرقمنة الإدارية داخل المحاكم.",
+          "الإشراف على مطابقة إجراءات كتابة الضبط وتنظيم أرشيف الجلسات.",
+          "دعم التدبير المالي والقانوني والتقني للمحاكم والمديريات الفرعية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Bachelor's (Licence) or Master's in Law, Economics, Management, or Bac+2 in technical fields.",
+          "Written exam covering legal/public administration foundations + oral interview.",
+          "Electronic filing via drh.justice.gov.ma before midnight on closing day."
+        ],
+        "fr": [
+          "Licence ou Master en Sciences Juridiques, Économie, Gestion, ou Bac+2 spécialisé selon le grade.",
+          "Épreuve écrite de spécialité et entretien oral devant commission.",
+          "Candidature électronique obligatoire sur drh.justice.gov.ma avant la date limite."
+        ],
+        "es": [
+          "Grado o Máster en Derecho, Economía, Gestión, o técnico superior (Bac+2) según escala.",
+          "Prueba escrita de especialidad jurídica/administrativa y entrevista oral.",
+          "Inscripción telemática obligatoria en drh.justice.gov.ma antes del cierre."
+        ],
+        "ar": [
+          "شهادة الإجازة أو الماستر في القانون أو الاقتصاد، أو دبلوم باك+2 حسب الدرجة.",
+          "اجتياز الاختبار الكتابي التخصصي والمقابلة الشفوية أمام اللجنة.",
+          "إيداع ملف الترشيح إلكترونياً عبر drh.justice.gov.ma قبل انتهاء الأجل."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Permanent judicial civil-service career",
+          "Special registry allowances",
+          "Structured grade progression"
+        ],
+        "fr": [
+          "Carrière titulaire au corps du greffe",
+          "Indemnités spécifiques judiciaires",
+          "Évolution statutaire encadrée"
+        ],
+        "es": [
+          "Carrera titular en la administración de justicia",
+          "Complementos específicos judiciales",
+          "Promoción escalafonada"
+        ],
+        "ar": [
+          "مسار مهني قار في قطاع العدل",
+          "تعويضات خاصة بهيئة كتابة الضبط",
+          "ترقية نظامية مهيكلة"
+        ]
+      }
+    },
+    {
+      "id": "visago-finances-400-postes-2026",
+      "sourceUrl": "https://e-recrutement.finances.gov.ma/",
+      "sourceTag": "Visago · Fonction Publique",
+      "category": "public",
+      "sectorGroup": "public",
+      "organization": "Ministère de l’Économie et des Finances",
+      "organizationShort": "MEF",
+      "brandHue": "#0F316E",
+      "locationKey": "rabat-casablanca",
+      "location": {
+        "en": "Rabat, Casablanca & Regional Directorates",
+        "fr": "Rabat, Casablanca & Directions Régionales",
+        "es": "Rabat, Casablanca y Direcciones Regionales",
+        "ar": "الرباط، الدار البيضاء والمديريات الجهوية"
+      },
+      "contractKey": "concours",
+      "contract": {
+        "en": "Public Competition",
+        "fr": "Concours Public (Wadifa)",
+        "es": "Oposición Pública (Wadifa)",
+        "ar": "مباراة الوظيفة العمومية"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Bac+2 to Bac+5 (Finance, Tax, Audit, IT)",
+        "fr": "Bac+2 à Bac+5 (Finance, Fiscalité, Audit, SI)",
+        "es": "Bac+2 a Bac+5 (Finanzas, Fiscalidad, Auditoría, TI)",
+        "ar": "باك+2 إلى باك+5 (المالية، الجبايات، التدقيق، المعلوميات)"
+      },
+      "positions": 410,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-25",
+      "deadline": "2026-12-22",
+      "compensation": {
+        "en": "Scale 9–11 + Ministry Performance Bonus",
+        "fr": "Échelles 9–11 + Primes de rendement MEF",
+        "es": "Escalas 9–11 + Primas de rendimiento MEF",
+        "ar": "السلالم 9–11 + علاوات الأداء بوزارة المالية"
+      },
+      "title": {
+        "en": "Tax Inspectors, Customs Officers & Treasury Administrators (410 Posts)",
+        "fr": "Concours Inspecteurs des Impôts, Douanes & Administrateurs Trésorerie (410 Postes)",
+        "es": "Inspectores de Hacienda, Aduanas y Administradores del Tesoro (410 Plazas)",
+        "ar": "مباراة مفتشي الضرائب والجمارك ومتصرفي الخزينة العامة (410 مناصب)"
+      },
+      "summary": {
+        "en": "Annual flagship recruitment across DGI (Tax Directorate), ADII (Customs), and TGR (General Treasury) for administrators, inspectors, and technical specialists.",
+        "fr": "Campagne annuelle phare du MEF (DGI, Douanes ADII, Trésorerie Générale TGR) pour le recrutement d’administrateurs, inspecteurs et techniciens.",
+        "es": "Convocatoria anual destacada del Ministerio de Economía y Finanzas (Impuestos, Aduanas y Tesorería) para inspectores, administradores y técnicos.",
+        "ar": "حملة التوظيف السنوية الكبرى لوزارة الاقتصاد والمالية (الضرائب، الجمارك، الخزينة العامة) لتوظيف المتصرفين والمفتشين والتقنيين."
+      },
+      "missions": {
+        "en": [
+          "Conduct fiscal audits, customs compliance reviews, and public treasury disbursements.",
+          "Analyze macroeconomic data and modernize digital tax-filing services.",
+          "Coordinate public expenditure controls across central and regional divisions."
+        ],
+        "fr": [
+          "Réaliser les contrôles fiscaux, opérations douanières et exécutions budgétaires de la TGR.",
+          "Analyser les données financières publiques et moderniser les téléservices fiscaux.",
+          "Assurer la régularité et le suivi de la dépense publique au niveau régional."
+        ],
+        "es": [
+          "Ejecutar auditorías fiscales, control aduanero y gestión presupuestaria del Tesoro.",
+          "Analizar datos financieros públicos y modernizar los servicios fiscales digitales.",
+          "Supervisar el cumplimiento del gasto público en direcciones centrales y regionales."
+        ],
+        "ar": [
+          "تنفيذ عمليات المراقبة الجبائية والتفتيش الجمركي وتدبير نفقات الخزينة العامة.",
+          "تحليل المعطيات المالية العمومية وتطوير الخدمات الضريبية الرقمية.",
+          "ضمان مطابقة الصفقات والنفقات العمومية على المستوى المركزي والجهوي."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "ENCG, ISCAE, Master in Finance/Law/Economics, State Engineering, or Bac+2 for Technician posts.",
+          "Strong command of public finance, accounting, and analytical writing.",
+          "Submission of digital application dossier via e-recrutement.finances.gov.ma."
+        ],
+        "fr": [
+          "Diplôme ENCG, ISCAE, Master Finance/Droit/Économie, Ingénieur d’État ou Bac+2 pour techniciens.",
+          "Solides bases en finances publiques, fiscalité et comptabilité.",
+          "Dépôt du dossier numérique sur e-recrutement.finances.gov.ma."
+        ],
+        "es": [
+          "Titulación ENCG, ISCAE, Máster en Finanzas/Derecho/Economía, Ingeniería o Bac+2 para técnicos.",
+          "Sólidos conocimientos en hacienda pública, fiscalidad y contabilidad.",
+          "Presentación electrónica del expediente en e-recrutement.finances.gov.ma."
+        ],
+        "ar": [
+          "دبلوم ENCG أو ISCAE أو ماستر في المالية/القانون/الاقتصاد أو مهندس دولة أو باك+2 للتقنيين.",
+          "إلمام قوي بالمالية العمومية والمحاسبة والنظام الجبائي.",
+          "تقديم الترشيح الرقمي عبر منصة e-recrutement.finances.gov.ma."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "High-prestige Ministry career",
+          "Quarterly performance incentives",
+          "Continuous executive training"
+        ],
+        "fr": [
+          "Carrière prestigieuse au sein du MEF",
+          "Primes trimestrielles de rendement",
+          "Formation continue dédiée"
+        ],
+        "es": [
+          "Carrera de alto prestigio ministerial",
+          "Incentivos trimestrales de rendimiento",
+          "Formación continua especializada"
+        ],
+        "ar": [
+          "مسار مهني مرموق بوزارة المالية",
+          "منح وعلاوات أداء فصلية",
+          "تكوين مستمر متخصص"
+        ]
+      }
+    },
+    {
+      "id": "visago-luxembourg-electromecanicien-2026",
+      "sourceUrl": "https://adem.public.lu/",
+      "sourceTag": "Visago · Emploi Étranger",
+      "category": "international",
+      "sectorGroup": "international",
+      "organization": "European Industrial Partners · Luxembourg",
+      "organizationShort": "LU",
+      "brandHue": "#005CE6",
+      "locationKey": "luxembourg",
+      "location": {
+        "en": "Luxembourg City & Esch-sur-Alzette, Luxembourg",
+        "fr": "Luxembourg-Ville & Esch-sur-Alzette, Luxembourg",
+        "es": "Luxemburgo y Esch-sur-Alzette, Luxemburgo",
+        "ar": "لوكسمبورغ وإيش سور ألزيت، لوكسمبورغ"
+      },
+      "contractKey": "visa-eu",
+      "contract": {
+        "en": "Permanent CDI · EU Work Visa",
+        "fr": "CDI · Visa de Travail Européen",
+        "es": "Indefinido CDI · Visa de Trabajo UE",
+        "ar": "عقد دائم CDI · فيزا عمل أوروبية"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "en": "Bac+2 / Bac+3 Electromechanics & Automation",
+        "fr": "Bac+2 / Bac+3 Électromécanique & Automatisme",
+        "es": "Bac+2 / Bac+3 Electromecánica y Automatización",
+        "ar": "باك+2 / باك+3 إلكتروميكانيك وأتمتة"
+      },
+      "positions": 18,
+      "visaSponsored": true,
+      "urgent": false,
+      "publishedAt": "2026-11-27",
+      "deadline": "2026-12-28",
+      "compensation": {
+        "en": "3,400–4,300 EUR/month gross",
+        "fr": "3 400–4 300 € brut/mois",
+        "es": "3.400–4.300 EUR brutos/mes",
+        "ar": "3,400–4,300 يورو إجمالي/شهر"
+      },
+      "title": {
+        "en": "Industrial Electromechanical Technicians (Visa Sponsorship Included)",
+        "fr": "Électromécaniciens Industriels (Parrainage Visa Luxembourg Inclus)",
+        "es": "Técnicos Electromecánicos Industriales (Con Patrocinio de Visa UE)",
+        "ar": "تقنيو الإلكتروميكانيك الصناعي بلوكسمبورغ (مع كفالة الفيزا الأوروبية)"
+      },
+      "summary": {
+        "en": "Permanent industrial maintenance contracts in Luxembourg open to skilled Moroccan candidates with full EU salaried-worker authorization sponsorship.",
+        "fr": "Contrats CDI de maintenance industrielle au Luxembourg ouverts aux profils qualifiés au Maroc avec prise en charge complète de l’autorisation de séjour salarié.",
+        "es": "Contratos indefinidos de mantenimiento industrial en Luxemburgo para perfiles técnicos desde Marruecos con tramitación completa del permiso laboral europeo.",
+        "ar": "عقود دائمة للصيانة الصناعية بلوكسمبورغ مفتوحة للمترشحين المؤهلين بالمغرب مع تكفل كامل بتصريح الإقامة والعمل الأوروبي."
+      },
+      "missions": {
+        "en": [
+          "Execute preventive and corrective maintenance on automated industrial production lines.",
+          "Diagnose hydraulic, pneumatic, and Siemens/Schneider PLC faults.",
+          "Document maintenance interventions in CMMS (GMAO) software."
+        ],
+        "fr": [
+          "Assurer la maintenance préventive et curative des lignes de production automatisées.",
+          "Diagnostiquer les pannes hydrauliques, pneumatiques et automates Siemens/Schneider.",
+          "Tracer les interventions techniques dans l’outil GMAO."
+        ],
+        "es": [
+          "Ejecutar mantenimiento preventivo y correctivo en líneas industriales automatizadas.",
+          "Diagnosticar averías hidráulicas, neumáticas y en autómatas Siemens/Schneider.",
+          "Registrar intervenciones técnicas en software de gestión GMAO."
+        ],
+        "ar": [
+          "تنفيذ الصيانة الوقائية والعلاجية لخطوط الإنتاج الصناعية المؤتمتة.",
+          "تشخيص الأعطال الهيدروليكية والهوائية والأنظمة المبرمجة Siemens/Schneider.",
+          "توثيق التدخلات التقنية عبر برمجيات إدارة الصيانة GMAO."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Technical diploma in Electromechanics, Automated Systems, or Industrial Maintenance.",
+          "3+ years of hands-on plant maintenance experience.",
+          "Fluent French (mandatory in Luxembourg workplace); driving license B preferred."
+        ],
+        "fr": [
+          "Diplôme Bac+2/Bac+3 en Électromécanique des Systèmes Automatisés ou Maintenance Industrielle.",
+          "3 ans minimum d’expérience confirmée en milieu industriel.",
+          "Français courant indispensable ; permis B apprécié."
+        ],
+        "es": [
+          "Titulación técnica en Electromecánica, Sistemas Automatizados o Mantenimiento Industrial.",
+          "Mínimo 3 años de experiencia demostrable en planta industrial.",
+          "Francés fluido imprescindible; permiso de conducir B valorado."
+        ],
+        "ar": [
+          "دبلوم تقني في الإلكتروميكانيك أو الأنظمة الآلية أو الصيانة الصناعية.",
+          "خبرة عملية لا تقل عن 3 سنوات في الصيانة داخل المصانع.",
+          "إتقان اللغة الفرنسية بشكل جيد؛ رخصة السياقة B ميزة إضافية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Full Luxembourg work permit sponsorship",
+          "Flight ticket & first-month housing aid",
+          "13th-month bonus & EU social benefits"
+        ],
+        "fr": [
+          "Prise en charge du permis de travail luxembourgeois",
+          "Billet d’avion et aide au logement initial",
+          "13ème mois et sécurité sociale luxembourgeoise"
+        ],
+        "es": [
+          "Patrocinio completo de permiso laboral UE",
+          "Vuelo y ayuda de alojamiento inicial",
+          "13.ª paga y seguridad social luxemburguesa"
+        ],
+        "ar": [
+          "تكفل كامل بتصريح العمل بلوكسمبورغ",
+          "تذكرة الطيران ومساعدة السكن الأولي",
+          "الشهر الثالث عشر وتغطية أوروبية شاملة"
+        ]
+      }
+    },
+    {
+      "id": "visago-ocp-maintenance-2026",
+      "sourceUrl": "https://www.ocpgroup.ma/",
+      "sourceTag": "Visago · Grandes Entreprises",
+      "category": "tech",
+      "sectorGroup": "private",
+      "organization": "Groupe OCP · OCP Maintenance Solutions",
+      "organizationShort": "OCP",
+      "brandHue": "#047857",
+      "locationKey": "benguerir-jorf",
+      "location": {
+        "en": "Jorf Lasfar, Benguerir & Khouribga, Morocco",
+        "fr": "Jorf Lasfar, Benguérir & Khouribga, Maroc",
+        "es": "Jorf Lasfar, Benguerir y Khouribga, Marruecos",
+        "ar": "الجرف الأصفر، بنجرير وخريبكة، المغرب"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "en": "Permanent CDI",
+        "fr": "CDI Temps Plein",
+        "es": "Contrato Indefinido (CDI)",
+        "ar": "عقد غير محدد المدة CDI"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "State Engineer (Bac+5) / Industrial Tech",
+        "fr": "Ingénieur d’État (Bac+5) / Technicien Spécialisé",
+        "es": "Ingeniería (Bac+5) / Técnico Especializado",
+        "ar": "مهندس دولة (باك+5) / تقني متخصص صناعي"
+      },
+      "positions": 32,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-26",
+      "deadline": "2026-12-20",
+      "compensation": {
+        "en": "14,000–24,000 MAD/mo + OCP Package",
+        "fr": "14 000–24 000 MAD/mois + Package OCP",
+        "es": "14.000–24.000 MAD/mes + Paquete OCP",
+        "ar": "14,000–24,000 درهم/شهر + امتيازات OCP"
+      },
+      "title": {
+        "en": "Reliability, Predictive Maintenance & Process Engineers",
+        "fr": "Ingénieurs Fiabilité, Maintenance Prédictive 4.0 & Procédés",
+        "es": "Ingenieros de Fiabilidad, Mantenimiento Predictivo 4.0 y Procesos",
+        "ar": "مهندسو الموثوقية والصيانة التنبؤية 4.0 والعمليات بمجموعة OCP"
+      },
+      "summary": {
+        "en": "OCP Maintenance Solutions and partner engineering hub JESA are hiring reliability engineers and IIoT predictive diagnostics specialists for world-class industrial sites.",
+        "fr": "OCP Maintenance Solutions et son écosystème (JESA) recrutent des ingénieurs fiabilité et spécialistes maintenance prédictive 4.0 sur leurs plateformes industrielles.",
+        "es": "OCP Maintenance Solutions y su ecosistema industrial (JESA) contratan ingenieros de fiabilidad y especialistas en mantenimiento predictivo 4.0.",
+        "ar": "شركة OCP Maintenance Solutions ومنظومتها (JESA) توظف مهندسي الموثوقية ومتخصصي الصيانة التنبؤية 4.0 في منصات صناعية عالمية."
+      },
+      "missions": {
+        "en": [
+          "Deploy vibration analysis, IIoT sensors, and AI-driven predictive maintenance across industrial units.",
+          "Lead root-cause failure analysis (RCFA) to maximize plant availability and energy efficiency.",
+          "Collaborate with multidisciplinary digital & process teams in Benguerir and Jorf Lasfar."
+        ],
+        "fr": [
+          "Déployer l’analyse vibratoire, les capteurs IIoT et la maintenance prédictive sur les unités industrielles.",
+          "Conduire les analyses causes racines (RCFA) pour optimiser la disponibilité des installations.",
+          "Collaborer avec les équipes digitales et procédés à Benguérir et Jorf Lasfar."
+        ],
+        "es": [
+          "Desplegar análisis vibracional, sensores IIoT y mantenimiento predictivo con IA en planta.",
+          "Dirigir análisis de causa raíz (RCFA) para maximizar la disponibilidad operativa.",
+          "Colaborar con equipos digitales y de procesos en Benguerir y Jorf Lasfar."
+        ],
+        "ar": [
+          "تطوير أنظمة تحليل الاهتزازات ومستشعرات IIoT والصيانة التنبؤية بالذكاء الاصطناعي.",
+          "قيادة تحليلات الأسباب الجذرية للأعطال لرفع جاهزية الوحدات الصناعية وكفاءة الطاقة.",
+          "العمل ضمن فرق متعددة التخصصات في بنجرير والجرف الأصفر."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Engineering degree (EMI, ENSAM, EHTP, UM6P, INSA or equivalent) in Mechanical/Industrial/Data Eng.",
+          "Experience with rotating machinery, reliability KPIs, or industrial data analytics.",
+          "Fluency in French and English; strong HSE mindset."
+        ],
+        "fr": [
+          "Diplôme d’ingénieur (EMI, ENSAM, EHTP, UM6P ou équivalent) en Génie Mécanique/Industriel/Data.",
+          "Expérience en machines tournantes, fiabilité ou analytique industrielle.",
+          "Maîtrise du français et de l’anglais ; forte culture HSE."
+        ],
+        "es": [
+          "Ingeniería (EMI, ENSAM, EHTP, UM6P o equivalente) en Mecánica, Industrial o Datos.",
+          "Experiencia en maquinaria rotativa, indicadores de fiabilidad o analítica industrial.",
+          "Dominio de francés e inglés; sólida cultura de seguridad HSE."
+        ],
+        "ar": [
+          "دبلوم مهندس دولة (EMI، ENSAM، EHTP، UM6P أو ما يعادلها) في الهندسة الميكانيكية/الصناعية/البيانات.",
+          "خبرة في الآلات الدوارة أو مؤشرات الموثوقية أو تحليل البيانات الصناعية.",
+          "إتقان الفرنسية والإنجليزية وثقافة عالية في السلامة المهنية HSE."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Top-tier Moroccan industrial compensation",
+          "Comprehensive family health & housing loans",
+          "UM6P continuous upskilling"
+        ],
+        "fr": [
+          "Rémunération industrielle de référence",
+          "Mutuelle famille complète et avantages logement",
+          "Formation continue avec l’écosystème UM6P"
+        ],
+        "es": [
+          "Remuneración industrial líder en Marruecos",
+          "Seguro médico familiar y facilidades de vivienda",
+          "Formación continua en el ecosistema UM6P"
+        ],
+        "ar": [
+          "أجر صناعي رائد في المغرب",
+          "تغطية صحية عائلية وامتيازات السكن",
+          "تكوين مستمر مع منظومة جامعة UM6P"
+        ]
+      }
+    },
+    {
+      "id": "visago-attijariwafa-clientele-2026",
+      "sourceUrl": "https://www.attijariwafabank.com/",
+      "sourceTag": "Visago · Banque & Finance",
+      "category": "banking",
+      "sectorGroup": "private",
+      "organization": "Attijariwafa Bank",
+      "organizationShort": "AWB",
+      "brandHue": "#D97706",
+      "locationKey": "casablanca-rabat-tanger",
+      "location": {
+        "en": "Casablanca, Rabat, Kenitra & Tangier",
+        "fr": "Casablanca, Rabat, Kénitra & Tanger",
+        "es": "Casablanca, Rabat, Kenitra y Tánger",
+        "ar": "الدار البيضاء، الرباط، القنيطرة وطنجة"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "en": "Permanent CDI",
+        "fr": "CDI Temps Plein",
+        "es": "Contrato Indefinido (CDI)",
+        "ar": "عقد غير محدد المدة CDI"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "en": "Bac+2 / Bac+3 Economics, Commerce & Finance",
+        "fr": "Bac+2 / Bac+3 Économie, Commerce & Gestion",
+        "es": "Bac+2 / Bac+3 Economía, Comercio y Finanzas",
+        "ar": "باك+2 / باك+3 اقتصاد، تجارة ومالية"
+      },
+      "positions": 65,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-28",
+      "deadline": "2026-12-25",
+      "compensation": {
+        "en": "Competitive Banking Scale + 13th/14th Month",
+        "fr": "Grille Bancaire + Primes 13ème/14ème mois",
+        "es": "Escala Bancaria + Pagas Extra 13.ª/14.ª",
+        "ar": "سلم الأجور البنكي + منحة الشهر 13 و14"
+      },
+      "title": {
+        "en": "Retail Client Relationship Managers & Back-Office Analysts",
+        "fr": "Gestionnaires de Clientèle & Chargés Back-Office Bancaire",
+        "es": "Gestores de Clientes Bancarios y Analistas de Back-Office",
+        "ar": "مستشارو الزبناء ومكلفو العمليات البنكية بالتجاري وفا بنك"
+      },
+      "summary": {
+        "en": "Multi-city banking recruitment campaign for Attijariwafa Bank branches across Casablanca, Rabat, Kenitra, and Tangier—open to fresh and junior graduates.",
+        "fr": "Campagne multi-villes pour les agences Attijariwafa Bank à Casablanca, Rabat, Kénitra et Tanger, ouverte aux jeunes diplômés et profils juniors.",
+        "es": "Campaña multiciudad para oficinas de Attijariwafa Bank en Casablanca, Rabat, Kenitra y Tánger, abierta a recién titulados y perfiles júnior.",
+        "ar": "حملة توظيف متعددة المدن لوكالات التجاري وفا بنك بالدار البيضاء والرباط والقنيطرة وطنجة، مفتوحة للخريجين الجدد وذوي الخبرة."
+      },
+      "missions": {
+        "en": [
+          "Advise retail and professional clients on credit, savings, bancassurance, and digital banking tools.",
+          "Grow an assigned customer portfolio while ensuring KYC and regulatory risk compliance.",
+          "Process account operations, transfers, and financing files with precision."
+        ],
+        "fr": [
+          "Conseiller les clients particuliers et professionnels sur les solutions de crédit, épargne et bancassurance.",
+          "Développer un portefeuille client tout en garantissant la conformité KYC et la maîtrise du risque.",
+          "Traiter les opérations courantes, virements et dossiers de financement avec rigueur."
+        ],
+        "es": [
+          "Asesorar a clientes particulares y pymes en crédito, ahorro, bancaseguros y banca digital.",
+          "Hacer crecer la cartera comercial garantizando el cumplimiento KYC y control de riesgos.",
+          "Tramitar operaciones de cuenta, transferencias y expedientes de financiación."
+        ],
+        "ar": [
+          "تقديم الاستشارة للزبناء الأفراد والمهنيين حول القروض والادخار والتأمين البنكي.",
+          "تنمية محفظة الزبناء مع احترام قواعد الامتثال KYC وتدبير المخاطر.",
+          "معالجة العمليات البنكية والتحويلات وملفات التمويل بدقة عالية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Bac+2 or Bac+3 degree in Economics, Banking, Finance, Commerce, or Marketing.",
+          "Strong commercial drive, client empathy, and digital fluency.",
+          "First banking internship or customer-facing experience is a plus."
+        ],
+        "fr": [
+          "Diplôme Bac+2 ou Bac+3 en Économie, Banque, Finance, Commerce ou Marketing.",
+          "Excellent sens commercial, rigueur et aisance digitale.",
+          "Une première expérience ou stage en banque/assurance est un atout."
+        ],
+        "es": [
+          "Titulación Bac+2 o Bac+3 en Economía, Banca, Finanzas, Comercio o Marketing.",
+          "Fuerte orientación comercial, trato excelente y agilidad digital.",
+          "Se valora experiencia previa o prácticas en banca o seguros."
+        ],
+        "ar": [
+          "دبلوم باك+2 أو باك+3 في الاقتصاد أو البنوك أو المالية أو التجارة والتسويق.",
+          "حس تجاري قوي ومهارات تواصل عالية وإلمام بالأدوات الرقمية.",
+          "تجربة أولى أو تدريب في القطاع البنكي يعتبر ميزة إضافية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Preferential banking & mortgage rates",
+          "Structured Attijari Academy onboarding",
+          "Performance bonuses & health cover"
+        ],
+        "fr": [
+          "Conditions bancaires et crédits préférentiels",
+          "Parcours d’intégration Attijari Academy",
+          "Primes commerciales et couverture santé"
+        ],
+        "es": [
+          "Condiciones hipotecarias y bancarias preferentes",
+          "Formación inicial en Attijari Academy",
+          "Bonos por objetivos y seguro médico"
+        ],
+        "ar": [
+          "شروط بنكية وقروض سكنية تفضيلية",
+          "برنامج إدماج في أكاديمية التجاري",
+          "مكافآت تجارية وتغطية صحية"
+        ]
+      }
+    },
+    {
+      "id": "visago-anapec-allemagne-espagne-2026",
+      "sourceUrl": "https://www.anapec.org/",
+      "sourceTag": "Visago · ANAPEC International",
+      "category": "international",
+      "sectorGroup": "international",
+      "organization": "ANAPEC International · Germany & Spain Mobility",
+      "organizationShort": "ANA",
+      "brandHue": "#007BFF",
+      "locationKey": "germany-spain",
+      "location": {
+        "en": "Germany & Spain (Bilateral Mobility)",
+        "fr": "Allemagne & Espagne (Mobilité Bilatérale)",
+        "es": "Alemania y España (Movilidad Bilateral)",
+        "ar": "ألمانيا وإسبانيا (تنقل مهني ثنائي)"
+      },
+      "contractKey": "visa-eu",
+      "contract": {
+        "en": "Bilateral Contract · Visa Included",
+        "fr": "Contrat International · Visa Inclus",
+        "es": "Contrato Bilateral · Visa Incluida",
+        "ar": "عقد دولي ثنائي · فيزا مشمولة"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "en": "Vocational Diploma / Hospitality / Nursing / Tech",
+        "fr": "Diplôme Professionnel / Hôtellerie / Santé / Technique",
+        "es": "FP / Hostelería / Enfermería / Técnico",
+        "ar": "دبلوم مهني / الفندقة / التمريض / التقنيات"
+      },
+      "positions": 120,
+      "visaSponsored": true,
+      "urgent": true,
+      "publishedAt": "2026-11-28",
+      "deadline": "2026-12-15",
+      "compensation": {
+        "en": "2,100–3,200 EUR/month + Language Track",
+        "fr": "2 100–3 200 €/mois + Formation Linguistique",
+        "es": "2.100–3.200 EUR/mes + Formación Idiomática",
+        "ar": "2,100–3,200 يورو/شهر + تكوين لغوي"
+      },
+      "title": {
+        "en": "ANAPEC International Mobility: Skilled Tech, Hospitality & Care Careers (Germany / Spain)",
+        "fr": "ANAPEC International : Recrutement Métiers Techniques, Hôtellerie & Soins (Allemagne / Espagne)",
+        "es": "ANAPEC Internacional: Perfiles Técnicos, Hostelería y Cuidados (Alemania / España)",
+        "ar": "أنابيك الدولي: توظيف الكفاءات التقنية والفندقية والصحية (ألمانيا / إسبانيا)"
+      },
+      "summary": {
+        "en": "Official zero-fee bilateral recruitment programs under ANAPEC agreements with German employers (THAMM/Ausbildung) and Spanish GECCO partners.",
+        "fr": "Programmes officiels gratuits dans le cadre des accords ANAPEC avec l’Allemagne (formation/emploi qualifié) et les partenaires espagnols GECCO.",
+        "es": "Programas oficiales gratuitos bajo los acuerdos de ANAPEC con empleadores alemanes y programas españoles GECCO de migración circular y cualificada.",
+        "ar": "برامج توظيف رسمية ومجانية بالكامل في إطار اتفاقيات أنابيك مع مشغّلين بألمانيا وبرامج GECCO بإسبانيا."
+      },
+      "missions": {
+        "en": [
+          "Join vetted European employers across hospitality, logistics, technical trades, or healthcare assistance.",
+          "Complete sponsored pre-departure language & cultural integration modules.",
+          "Receive legal contract verification and work-visa processing via ANAPEC."
+        ],
+        "fr": [
+          "Intégrer des employeurs européens vérifiés en hôtellerie, logistique, métiers techniques ou soins.",
+          "Suivre la préparation linguistique et interculturelle financée avant le départ.",
+          "Bénéficier d’un contrat légal encadré et du suivi visa via ANAPEC."
+        ],
+        "es": [
+          "Incorporarse a empleadores europeos verificados en hostelería, logística, oficios técnicos o salud.",
+          "Completar módulos financiados de idioma e integración cultural previos al viaje.",
+          "Contar con contrato legal verificado y tramitación oficial del visado vía ANAPEC."
+        ],
+        "ar": [
+          "الالتحاق بمشغّلين أوروبيين معتمدين في الفندقة واللوجستيك والمهن التقنية أو الرعاية.",
+          "استكمال التكوين اللغوي والاندماج الثقافي الممول قبل السفر.",
+          "الاستفادة من عقد عمل قانوني ومواكبة إجراءات الفيزا عبر أنابيك."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Registered Moroccan job seeker on ANAPEC with relevant diploma or verifiable experience.",
+          "Commitment to pre-departure German (A2/B1) or Spanish training where required.",
+          "Zero placement fees—strictly public bilateral recruitment."
+        ],
+        "fr": [
+          "Inscription active ANAPEC avec diplôme métier ou expérience justifiable.",
+          "Engagement dans le parcours linguistique allemand (A2/B1) ou espagnol selon le volet.",
+          "Recrutement 100 % gratuit dans un cadre bilatéral officiel."
+        ],
+        "es": [
+          "Registro activo en ANAPEC con titulación profesional o experiencia acreditada.",
+          "Compromiso con la formación lingüística en alemán (A2/B1) o español según destino.",
+          "Proceso 100 % gratuito bajo marco bilateral oficial."
+        ],
+        "ar": [
+          "تسجيل نشط في بوابة أنابيك مع دبلوم مهني أو خبرة قابلة للإثبات.",
+          "الالتزام بالتكوين اللغوي (الألمانية A2/B1 أو الإسبانية حسب البرنامج).",
+          "إجراءات توظيف مجانية 100% ضمن اتفاقيات حكومية رسمية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "100% fee-free government-backed visa",
+          "Pre-departure language sponsorship",
+          "Protected European labor contract"
+        ],
+        "fr": [
+          "Procédure visa 100 % gratuite et officielle",
+          "Formation linguistique prise en charge",
+          "Contrat protégé par le droit du travail européen"
+        ],
+        "es": [
+          "Visado 100 % gratuito con respaldo oficial",
+          "Formación idiomática financiada",
+          "Contrato laboral protegido en la UE"
+        ],
+        "ar": [
+          "فيزا عمل مجانية بضمان رسمي",
+          "تكوين لغوي ممول قبل المغادرة",
+          "عقد عمل محمي بالقانون الأوروبي"
+        ]
+      }
+    },
+    {
+      "id": "visago-orange-business-dev-2026",
+      "sourceUrl": "https://www.orange-business.com/",
+      "sourceTag": "Visago · IT & Digital",
+      "category": "tech",
+      "sectorGroup": "private",
+      "organization": "Orange Business Maroc",
+      "organizationShort": "OB",
+      "brandHue": "#EA580C",
+      "locationKey": "rabat-casablanca",
+      "location": {
+        "en": "Rabat Technopolis & Casablanca (Hybrid)",
+        "fr": "Rabat Technopolis & Casablanca (Hybride)",
+        "es": "Rabat Technopolis y Casablanca (Híbrido)",
+        "ar": "الرباط تكنوبوليس والدار البيضاء (عمل هجين)"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "en": "Permanent CDI · Hybrid",
+        "fr": "CDI · Mode Hybride",
+        "es": "Indefinido CDI · Híbrido",
+        "ar": "عقد دائم CDI · عمل هجين"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Bac+5 Engineering / Computer Science",
+        "fr": "Bac+5 Ingénieur Informatique / Télécoms",
+        "es": "Bac+5 Ingeniería Informática / Telecom",
+        "ar": "باك+5 مهندس معلوميات / اتصالات"
+      },
+      "positions": 24,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-27",
+      "deadline": null,
+      "compensation": {
+        "en": "13,500–22,000 MAD/mo + Bonus",
+        "fr": "13 500–22 000 MAD/mois + Variable",
+        "es": "13.500–22.000 MAD/mes + Bonus",
+        "ar": "13,500–22,000 درهم/شهر + مكافآت"
+      },
+      "title": {
+        "en": "Full-Stack Cloud Engineers, DevOps & Cybersecurity Analysts",
+        "fr": "Ingénieurs Full-Stack Cloud, DevOps & Analystes Cybersécurité",
+        "es": "Ingenieros Full-Stack Cloud, DevOps y Analistas de Ciberseguridad",
+        "ar": "مهندسو البرمجيات السحابية Full-Stack و DevOps والأمن السيبراني"
+      },
+      "summary": {
+        "en": "Orange Business is expanding its Rabat Technopolis and Casablanca delivery hubs with cloud-native, Kubernetes, DevOps, and SOC engineering roles.",
+        "fr": "Orange Business renforce ses centres d’expertise à Rabat Technopolis et Casablanca sur le cloud, le développement Full-Stack, DevOps et la cybersécurité.",
+        "es": "Orange Business amplía sus centros tecnológicos de Rabat Technopolis y Casablanca en desarrollo cloud, DevOps y ciberseguridad.",
+        "ar": "شركة Orange Business توسّع مراكزها التكنولوجية بالرباط تكنوبوليس والدار البيضاء في الحوسبة السحابية وتطوير البرمجيات والأمن السيبراني."
+      },
+      "missions": {
+        "en": [
+          "Architect and deploy resilient microservices in Java/Spring, TypeScript, and containerized cloud environments.",
+          "Automate CI/CD pipelines, infrastructure-as-code (Terraform), and observability stacks.",
+          "Collaborate with international European enterprise squads in Agile sprints."
+        ],
+        "fr": [
+          "Concevoir et déployer des microservices résilients (Java/Spring, TypeScript, Cloud/Kubernetes).",
+          "Automatiser les pipelines CI/CD, l’Infrastructure-as-Code (Terraform) et la supervision.",
+          "Collaborer en mode Agile avec des équipes internationales en Europe."
+        ],
+        "es": [
+          "Diseñar y desplegar microservicios resilientes en Java/Spring, TypeScript y entornos cloud.",
+          "Automatizar pipelines CI/CD, infraestructura como código (Terraform) y observabilidad.",
+          "Colaborar en equipos Agile internacionales con clientes europeos."
+        ],
+        "ar": [
+          "تصميم ونشر خدمات برمجية متطورة بلغات Java/Spring و TypeScript و Kubernetes.",
+          "أتمتة مسارات CI/CD والبنية التحتية كرمز (Terraform) وأنظمة المراقبة.",
+          "التعاون بنهج Agile مع فرق هندسية دولية في أوروبا."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Master or Engineering degree in Software Engineering, Networks, or Cybersecurity.",
+          "1–5 years of experience with AWS/Azure/GCP, Docker/Kubernetes, or SIEM tooling.",
+          "Professional fluency in French and English."
+        ],
+        "fr": [
+          "Diplôme d’ingénieur ou Master en Informatique, Réseaux ou Cybersécurité.",
+          "1 à 5 ans d’expérience sur AWS/Azure/GCP, Docker/Kubernetes ou SOC/SIEM.",
+          "Français et anglais professionnels maîtrisés."
+        ],
+        "es": [
+          "Ingeniería o Máster en Informática, Redes o Ciberseguridad.",
+          "1 a 5 años de experiencia en AWS/Azure/GCP, Docker/Kubernetes o herramientas SIEM.",
+          "Francés e inglés a nivel profesional."
+        ],
+        "ar": [
+          "دبلوم مهندس أو ماستر في هندسة البرمجيات أو الشبكات أو الأمن السيبراني.",
+          "خبرة من سنة إلى 5 سنوات في AWS/Azure/GCP أو Docker/Kubernetes أو SOC.",
+          "إتقان مهني للغتين الفرنسية والإنجليزية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Hybrid remote flexibility (2–3 days/wk)",
+          "Paid AWS/Azure/Kubernetes certifications",
+          "International mobility pathways"
+        ],
+        "fr": [
+          "Télétravail hybride flexible (2–3 j/sem)",
+          "Certifications AWS/Azure/Kubernetes financées",
+          "Passerelles de mobilité internationale"
+        ],
+        "es": [
+          "Teletrabajo híbrido flexible (2–3 días/sem)",
+          "Certificaciones AWS/Azure/Kubernetes pagadas",
+          "Oportunidades de movilidad internacional"
+        ],
+        "ar": [
+          "مرونة العمل الهجين (2–3 أيام عن بعد)",
+          "تمويل شهادات AWS/Azure/Kubernetes",
+          "فرص تنقل مهني دولي"
+        ]
+      }
+    },
+    {
+      "id": "visago-oncf-ingenieurs-techniciens-2026",
+      "sourceUrl": "https://concours.oncf.ma/",
+      "sourceTag": "Visago · Établissements Publics",
+      "category": "public",
+      "sectorGroup": "public",
+      "organization": "ONCF — Office National des Chemins de Fer",
+      "organizationShort": "ONCF",
+      "brandHue": "#B45309",
+      "locationKey": "rabat-national",
+      "location": {
+        "en": "Rabat, Casablanca, Tangier & Rail Network",
+        "fr": "Rabat, Casablanca, Tanger & Réseau National",
+        "es": "Rabat, Casablanca, Tánger y Red Ferroviaria",
+        "ar": "الرباط، الدار البيضاء، طنجة والشبكة الوطنية"
+      },
+      "contractKey": "concours",
+      "contract": {
+        "en": "Public Enterprise Competition",
+        "fr": "Concours Établissement Public",
+        "es": "Convocatoria Empresa Pública",
+        "ar": "مباراة مؤسسة عمومية"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "en": "State Engineer (Bac+5) & DUT/BTS (Bac+2)",
+        "fr": "Ingénieur d’État (Bac+5) & DUT/BTS (Bac+2)",
+        "es": "Ingeniería (Bac+5) y Técnico Superior (Bac+2)",
+        "ar": "مهندس دولة (باك+5) و DUT/BTS (باك+2)"
+      },
+      "positions": 85,
+      "visaSponsored": false,
+      "urgent": true,
+      "publishedAt": "2026-11-26",
+      "deadline": "2026-12-14",
+      "compensation": {
+        "en": "ONCF Statutory Scale + Transport Benefits",
+        "fr": "Grille Statutaire ONCF + Avantages Transport",
+        "es": "Escala Estatutaria ONCF + Beneficios Ferroviarios",
+        "ar": "السلم النظامي ONCF + امتيازات النقل"
+      },
+      "title": {
+        "en": "High-Speed Rail Engineers, IT Specialists & Specialized Technicians",
+        "fr": "Concours ONCF : Ingénieurs d’État, Cadres SI & Techniciens Spécialisés",
+        "es": "Convocatoria ONCF: Ingenieros Ferroviarios, Especialistas TI y Técnicos",
+        "ar": "مباراة المكتب الوطني للسكك الحديدية (ONCF): مهندسون، أطر SI وتقنيون"
+      },
+      "summary": {
+        "en": "As Morocco accelerates its 2030 rail expansion (LGV extension), ONCF is recruiting signaling engineers, IT architects, and certified Bac+2 technicians.",
+        "fr": "Dans le cadre du plan d’extension ferroviaire 2030 (LGV), l’ONCF recrute des ingénieurs d’État, cadres SI et techniciens spécialisés Bac+2.",
+        "es": "Con la expansión ferroviaria 2030 de Marruecos, ONCF convoca plazas para ingenieros ferroviarios, arquitectos TI y técnicos especializados Bac+2.",
+        "ar": "مواكبة لمخطط توسعة السكك الحديدية أفق 2030، يفتح المكتب الوطني للسكك الحديدية ONCF مباراة لتوظيف المهندسين وأطر المعلوميات والتقنيين."
+      },
+      "missions": {
+        "en": [
+          "Supervise rail signaling, traction power systems, and civil-works track modernization.",
+          "Maintain digital ticketing, fleet telemetry, and operational control systems.",
+          "Guarantee railway safety compliance across high-speed and regional corridors."
+        ],
+        "fr": [
+          "Superviser la signalisation ferroviaire, la caténaire et la modernisation des infrastructures.",
+          "Exploiter les systèmes d’information, billetterie digitale et télémétrie des rames.",
+          "Garantir les standards de sécurité ferroviaire sur les axes LGV et régionaux."
+        ],
+        "es": [
+          "Supervisar señalización ferroviaria, tracción eléctrica y modernización de vías.",
+          "Operar sistemas de información, venta digital y telemetría de trenes.",
+          "Garantizar la seguridad ferroviaria en corredores de alta velocidad y regionales."
+        ],
+        "ar": [
+          "الإشراف على أنظمة الإشارات السككية والطاقة الكهربائية وتحديث المسارات.",
+          "تشغيل أنظمة المعلومات والتذاكر الرقمية والقياس عن بُعد للقطارات.",
+          "ضمان معايير السلامة السككية على خطوط القطار فائق السرعة والخطوط الجهوية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "State Engineering diploma or Bac+5 Management/IT, or DUT/BTS/ISTA Bac+2 for Technician posts.",
+          "Moroccan nationality; age criteria according to grade (typically ≤ 35 years).",
+          "Online registration via concours.oncf.ma with verified academic scans."
+        ],
+        "fr": [
+          "Diplôme d’Ingénieur d’État, Master Bac+5 ou DUT/BTS/ISTA Bac+2 selon le poste.",
+          "Nationalité marocaine et respect de la limite d’âge réglementaire.",
+          "Dépôt obligatoire sur concours.oncf.ma avec justificatifs scannés."
+        ],
+        "es": [
+          "Ingeniería Estatal, Máster Bac+5 o titulación técnica DUT/BTS/ISTA Bac+2 según puesto.",
+          "Nacionalidad marroquí y cumplimiento del límite de edad reglamentario.",
+          "Registro en línea en concours.oncf.ma con documentación académica digital."
+        ],
+        "ar": [
+          "دبلوم مهندس دولة أو ماستر باك+5 أو DUT/BTS/ISTA باك+2 حسب المنصب.",
+          "الجنسية المغربية واستيفاء شرط السن القانوني المحدد في الإعلان.",
+          "التسجيل الإلكتروني الإجباري على بوابة concours.oncf.ma."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Historic 2030 infrastructure megaprojects",
+          "Free national rail pass & social welfare",
+          "Dedicated ONCF Training Institute"
+        ],
+        "fr": [
+          "Grands projets structurants Horizon 2030",
+          "Facilités de circulation ferroviaire et œuvres sociales",
+          "Institut de Formation Ferroviaire dédié"
+        ],
+        "es": [
+          "Megaproyectos ferroviarios Horizonte 2030",
+          "Pases ferroviarios y prestaciones sociales",
+          "Instituto de Formación Ferroviaria propio"
+        ],
+        "ar": [
+          "مشاريع بنية تحتية كبرى أفق 2030",
+          "تسهيلات التنقل بالقطار والأعمال الاجتماعية",
+          "معهد تكوين سككي متخصص"
+        ]
+      }
+    },
+    {
+      "id": "visago-sofrecom-pfe-2026",
+      "sourceUrl": "https://www.sofrecom.com/",
+      "sourceTag": "Visago · Stages PFE",
+      "category": "internship",
+      "sectorGroup": "internship",
+      "organization": "Sofrecom Maroc",
+      "organizationShort": "SOF",
+      "brandHue": "#0052D4",
+      "locationKey": "rabat-casablanca",
+      "location": {
+        "en": "Rabat & Casablanca, Morocco",
+        "fr": "Rabat & Casablanca, Maroc",
+        "es": "Rabat y Casablanca, Marruecos",
+        "ar": "الرباط والدار البيضاء، المغرب"
+      },
+      "contractKey": "stage-pfe",
+      "contract": {
+        "en": "Paid PFE Internship (Pre-Hire)",
+        "fr": "Stage PFE Rémunéré (Pré-embauche)",
+        "es": "Prácticas PFE Remuneradas (Precontratación)",
+        "ar": "تدريب PFE مؤدى عنه (تمهيدي للتوظيف)"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Final-Year Bac+5 (Engineering / IT / Data)",
+        "fr": "Dernière année Bac+5 (École d’Ingénieurs / Master)",
+        "es": "Último año Bac+5 (Ingeniería / Máster TI)",
+        "ar": "السنة الأخيرة باك+5 (هندسة / معلوميات / بيانات)"
+      },
+      "positions": 40,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-28",
+      "deadline": "2027-01-15",
+      "compensation": {
+        "en": "Paid Stipend + High CDI Conversion Rate",
+        "fr": "Gratification mensuelle + Pré-embauche CDI",
+        "es": "Remuneración mensual + Alta conversión a CDI",
+        "ar": "منحة شهرية + نسبة إدماج عالية في CDI"
+      },
+      "title": {
+        "en": "2026–2027 PFE Book: AI, Cloud Automation, React/Angular & Telecoms",
+        "fr": "PFE Book Sofrecom : IA Générative, Cloud, Full-Stack & Télécoms",
+        "es": "Catálogo PFE Sofrecom: IA Generativa, Cloud, Full-Stack y Telecom",
+        "ar": "دليل تداريب التخرج Sofrecom PFE: الذكاء الاصطناعي، السحابة وتطوير الويب"
+      },
+      "summary": {
+        "en": "Sofrecom opens 40 paid pre-hiring end-of-studies (PFE) internships in Rabat and Casablanca with dedicated senior mentorship and fast-track CDI conversion.",
+        "fr": "Sofrecom lance 40 sujets de fin d’études (PFE) pré-embauche à Rabat et Casablanca encadrés par des architectes et ingénieurs seniors.",
+        "es": "Sofrecom abre 40 proyectos de fin de estudios (PFE) remunerados con opción a contratación indefinida en Rabat y Casablanca.",
+        "ar": "شركة Sofrecom تفتح 40 مشروع تخرج PFE مؤدى عنه وتمهيدي للتوظيف بالرباط والدار البيضاء بإشراف مهندسين خبراء."
+      },
+      "missions": {
+        "en": [
+          "Design and build an end-to-end production prototype in Generative AI, Cloud Native, or Mobile/Web.",
+          "Work inside real Agile delivery squads following clean code, automated testing, and DevSecOps practices.",
+          "Present your thesis project to Sofrecom's technical recruitment committee for direct CDI conversion."
+        ],
+        "fr": [
+          "Concevoir et livrer un prototype industriel en IA générative, Cloud Native ou Web/Mobile.",
+          "Intégrer une équipe Agile réelle appliquant Clean Code, tests automatisés et DevSecOps.",
+          "Soutenir votre projet devant le comité technique en vue d’une intégration CDI directe."
+        ],
+        "es": [
+          "Diseñar y desarrollar un prototipo en producción de IA generativa, Cloud Native o Web/Móvil.",
+          "Integrarse en equipos Agile aplicando código limpio, pruebas automatizadas y DevSecOps.",
+          "Presentar el proyecto ante el comité técnico para optar a contrato indefinido directo."
+        ],
+        "ar": [
+          "تصميم وتطوير نموذج إنتاجي متكامل في الذكاء الاصطناعي التوليدي أو السحابة أو الويب.",
+          "الاندماج ضمن فرق Agile حقيقية تعتمد معايير الجودة والاختبارات الآلية و DevSecOps.",
+          "مناقشة مشروع التخرج أمام لجنة التوظيف التقنية للحصول على عرض CDI مباشر."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Final-year student (ENSIAS, INPT, EMI, ENSA, ENSI, Master IT/Data).",
+          "Hands-on academic or GitHub projects in Python, Java, React/Angular, or Cloud.",
+          "Available for 4 to 6 months starting February 2027."
+        ],
+        "fr": [
+          "Étudiant en dernière année (ENSIAS, INPT, EMI, ENSA, Master Informatique/Data).",
+          "Projets concrets ou GitHub en Python, Java, React/Angular ou Cloud.",
+          "Disponibilité de 4 à 6 mois à partir de février 2027."
+        ],
+        "es": [
+          "Estudiante de último curso en Ingeniería Informática, Telecomunicaciones o Datos.",
+          "Proyectos prácticos o GitHub en Python, Java, React/Angular o Cloud.",
+          "Disponibilidad de 4 a 6 meses a partir de febrero de 2027."
+        ],
+        "ar": [
+          "طالب في السنة النهائية (ENSIAS، INPT، EMI، ENSA أو ماستر معلوميات/بيانات).",
+          "مشاريع تطبيقية أو GitHub في Python أو Java أو React/Angular أو السحابة.",
+          "تفرغ لمدة 4 إلى 6 أشهر ابتداءً من فبراير 2027."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Monthly paid PFE allowance",
+          "Dedicated technical mentor",
+          "Fast-track CDI offer upon graduation"
+        ],
+        "fr": [
+          "Indemnité mensuelle de stage PFE",
+          "Encadrement technique rapproché",
+          "Passerelle rapide vers un CDI"
+        ],
+        "es": [
+          "Ayuda económica mensual PFE",
+          "Mentoría técnica dedicada",
+          "Acceso rápido a contrato indefinido"
+        ],
+        "ar": [
+          "تعويض شهري لتدريب التخرج",
+          "تأطير تقني مباشر من خبراء",
+          "مسار سريع نحو عقد CDI بعد التخرج"
+        ]
+      }
+    },
+    {
+      "id": "visago-bcp-banque-populaire-2026",
+      "sourceUrl": "https://www.groupebcp.com/",
+      "sourceTag": "Visago · Banque & Finance",
+      "category": "banking",
+      "sectorGroup": "private",
+      "organization": "Groupe Banque Populaire (BCP)",
+      "organizationShort": "BCP",
+      "brandHue": "#C2410C",
+      "locationKey": "casablanca-marrakech-fes",
+      "location": {
+        "en": "Casablanca, Marrakech, Fez & Regional Banks",
+        "fr": "Casablanca, Marrakech, Fès & BPR Régionales",
+        "es": "Casablanca, Marrakech, Fez y Bancos Regionales",
+        "ar": "الدار البيضاء، مراكش، فاس والبنوك الجهوية"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "en": "Permanent CDI",
+        "fr": "CDI Temps Plein",
+        "es": "Contrato Indefinido (CDI)",
+        "ar": "عقد غير محدد المدة CDI"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Bac+3 to Bac+5 (Audit, Finance, Risk)",
+        "fr": "Bac+3 à Bac+5 (Audit, Finance, Gestion des Risques)",
+        "es": "Bac+3 a Bac+5 (Auditoría, Finanzas, Riesgos)",
+        "ar": "باك+3 إلى باك+5 (التدقيق، المالية، تدبير المخاطر)"
+      },
+      "positions": 48,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-25",
+      "deadline": "2026-12-23",
+      "compensation": {
+        "en": "BCP Corporate Banking Package",
+        "fr": "Package Bancaire Groupe BCP",
+        "es": "Paquete Salarial Corporativo BCP",
+        "ar": "حزمة الأجور البنكية لمجموعة البنك الشعبي"
+      },
+      "title": {
+        "en": "Internal Auditors, Corporate Account Officers & Commercial Advisors",
+        "fr": "Auditeurs Internes, Chargés d’Affaires & Conseillers Clientèle BCP",
+        "es": "Auditores Internos, Gestores Corporativos y Asesores Comerciales BCP",
+        "ar": "مدققون داخليون ومكلفون بالشركات ومستشارو الزبناء بالبنك الشعبي (BCP)"
+      },
+      "summary": {
+        "en": "Nationwide recruitment across Banque Populaire regional hubs and subsidiaries (Upline, HR2SI) for internal audit, corporate lending, and retail banking.",
+        "fr": "Recrutement national actif au sein des Banques Populaires Régionales et filiales (Upline, HR2SI) en audit interne, financement entreprises et réseau.",
+        "es": "Reclutamiento nacional activo en bancos regionales de Banque Populaire y filiales (Upline, HR2SI) en auditoría, banca corporativa y red comercial.",
+        "ar": "توظيف وطني نشط داخل البنوك الشعبية الجهوية والفروع التابعة (Upline و HR2SI) في التدقيق الداخلي وتمويل المقاولات والشبكة."
+      },
+      "missions": {
+        "en": [
+          "Conduct risk-based internal audits and compliance checks across regional banking operations.",
+          "Structure SME and corporate credit dossiers and evaluate financial statements.",
+          "Deliver tailored advisory for diaspora (MRE) and domestic retail portfolios."
+        ],
+        "fr": [
+          "Mener des missions d’audit interne et de contrôle de conformité sur les opérations bancaires.",
+          "Monter et analyser les dossiers de financement PME et grandes entreprises.",
+          "Accompagner les clients particuliers et MRE dans leurs projets patrimoniaux."
+        ],
+        "es": [
+          "Ejecutar auditorías internas basadas en riesgo y cumplimiento bancario.",
+          "Estructurar expedientes de crédito para pymes y empresas analizando estados financieros.",
+          "Asesorar a clientes particulares y residentes en el extranjero (MRE)."
+        ],
+        "ar": [
+          "إنجاز مهام التدقيق الداخلي ومراقبة الامتثال للعمليات البنكية الجهوية.",
+          "إعداد وتحليل ملفات تمويل المقاولات الصغرى والمتوسطة والكبرى.",
+          "مواكبة الزبناء الأفراد ومغاربة العالم (MRE) في حلولهم المالية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Bac+5 (ENCG, ISCAE, Master Audit/Finance) for Auditor/Corporate roles; Bac+3 for Commercial Advisors.",
+          "Rigorous financial analysis skills and regulatory awareness (Bank Al-Maghrib standards).",
+          "Strong communication in French and Arabic; English is an advantage."
+        ],
+        "fr": [
+          "Bac+5 (ENCG, ISCAE, Master Audit/Finance) pour les postes cadres ; Bac+3 pour conseillers.",
+          "Excellente maîtrise de l’analyse financière et des normes Bank Al-Maghrib.",
+          "Qualités relationnelles affirmées et maîtrise du français."
+        ],
+        "es": [
+          "Bac+5 (ENCG, ISCAE, Máster Auditoría/Finanzas) para analistas; Bac+3 para asesores.",
+          "Sólido análisis financiero y conocimiento normativo bancario.",
+          "Excelente comunicación en francés; inglés valorado."
+        ],
+        "ar": [
+          "باك+5 (ENCG، ISCAE، ماستر تدقيق/مالية) لأطر التدقيق؛ باك+3 لمستشاري الزبناء.",
+          "إتقان التحليل المالي ومعايير بنك المغرب.",
+          "مهارات تواصل قوية بالفرنسية والعربية؛ الإنجليزية ميزة إضافية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Pan-African banking group mobility",
+          "Comprehensive medical & retirement plan",
+          "Preferential home financing"
+        ],
+        "fr": [
+          "Mobilité au sein d’un groupe bancaire panafricain",
+          "Couverture santé et retraite complémentaire",
+          "Crédits immobiliers préférentiels"
+        ],
+        "es": [
+          "Movilidad en grupo bancario panafricano",
+          "Seguro médico integral y plan de pensiones",
+          "Hipoteca en condiciones preferentes"
+        ],
+        "ar": [
+          "تنقل مهني داخل مجموعة بنكية إفريقية رائدة",
+          "تأمين صحي وتقاعد تكميلي",
+          "قروض سكنية بشروط تفضيلية"
+        ]
+      }
+    },
+    {
+      "id": "visago-dachser-logistique-tanger-2026",
+      "sourceUrl": "https://www.dachser.ma/",
+      "sourceTag": "Visago · Stages & Logistique",
+      "category": "internship",
+      "sectorGroup": "internship",
+      "organization": "Dachser Morocco",
+      "organizationShort": "DAC",
+      "brandHue": "#1D4ED8",
+      "locationKey": "tanger-casablanca",
+      "location": {
+        "en": "Tangier Med & Casablanca, Morocco",
+        "fr": "Tanger Med & Casablanca, Maroc",
+        "es": "Tánger Med y Casablanca, Marruecos",
+        "ar": "طنجة المتوسط والدار البيضاء، المغرب"
+      },
+      "contractKey": "stage-pfe",
+      "contract": {
+        "en": "Pre-Hire Internship / Junior Role",
+        "fr": "Stage Pré-embauche / Junior",
+        "es": "Prácticas Precontratación / Júnior",
+        "ar": "تدريب ما قبل التوظيف / منصب مبتدئ"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "en": "Bac+3 to Bac+5 Supply Chain & International Trade",
+        "fr": "Bac+3 à Bac+5 Logistique, Supply Chain & Commerce Int.",
+        "es": "Bac+3 a Bac+5 Logística, Supply Chain y Comercio Int.",
+        "ar": "باك+3 إلى باك+5 اللوجستيك وسلاسل الإمداد والتجارة الدولية"
+      },
+      "positions": 16,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-24",
+      "deadline": "2026-12-30",
+      "compensation": {
+        "en": "Paid Internship + Transport & Meal Vouchers",
+        "fr": "Stage rémunéré + Transport & Tickets Restaurant",
+        "es": "Prácticas remuneradas + Transporte y Dietas",
+        "ar": "تدريب مؤدى عنه + النقل وتذاكر المطعم"
+      },
+      "title": {
+        "en": "Supply Chain, Freight Forwarding & Customs Operations (PFE / Pre-Hire)",
+        "fr": "Stage PFE / Pré-embauche Supply Chain, Transit & Douane",
+        "es": "Prácticas PFE / Precontratación en Supply Chain, Tránsito y Aduanas",
+        "ar": "تداريب PFE وما قبل التوظيف في سلاسل الإمداد والعبور والجمارك بـ Dachser"
+      },
+      "summary": {
+        "en": "Global logistics leader Dachser recruits supply chain, freight forwarding, and international trade talents along the Tangier Med–Casablanca corridor.",
+        "fr": "Le leader mondial Dachser recrute des profils Supply Chain, logistique et transit international sur l’axe stratégique Tanger Med–Casablanca.",
+        "es": "El líder logístico global Dachser busca talento en cadena de suministro y comercio internacional en el corredor Tánger Med–Casablanca.",
+        "ar": "المجموعة العالمية Dachser توظف كفاءات اللوجستيك وسلاسل الإمداد والتجارة الدولية على محور طنجة المتوسط والدار البيضاء."
+      },
+      "missions": {
+        "en": [
+          "Coordinate European road/sea freight shipments and customs clearance milestones.",
+          "Track warehouse KPIs, inventory flow optimization, and client delivery SLAs.",
+          "Collaborate with Spanish and French logistics hubs across the Strait of Gibraltar."
+        ],
+        "fr": [
+          "Coordonner les expéditions routières/maritimes Europe-Maroc et le dédouanement.",
+          "Suivre les indicateurs d’entrepôt, l’optimisation des flux et les délais clients.",
+          "Collaborer quotidiennement avec les hubs logistiques en Espagne et en France."
+        ],
+        "es": [
+          "Coordinar envíos marítimos y terrestres Europa–Marruecos y despachos aduaneros.",
+          "Controlar KPIs de almacén, optimización de flujos y tiempos de entrega.",
+          "Colaborar a diario con centros logísticos en España y Francia."
+        ],
+        "ar": [
+          "تنسيق شحنات النقل البري والبحري بين أوروبا والمغرب ومتابعة التخليص الجمركي.",
+          "تتبع مؤشرات المستودعات وتحسين تدفق المخزون ومواعيد التسليم.",
+          "التواصل اليومي مع المراكز اللوجستية في إسبانيا وفرنسا."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Degree in Supply Chain, Logistics, Industrial Engineering, or International Trade.",
+          "Proficiency in Excel/ERP tools and Incoterms 2020.",
+          "French and English required; Spanish is a strong competitive asset."
+        ],
+        "fr": [
+          "Formation en Supply Chain, Logistique, Génie Industriel ou Commerce International.",
+          "Maîtrise d’Excel, des ERP logistiques et des Incoterms 2020.",
+          "Français et anglais exigés ; l’espagnol est un atout majeur."
+        ],
+        "es": [
+          "Formación en Supply Chain, Logística, Ingeniería Industrial o Comercio Internacional.",
+          "Dominio de Excel, ERP logísticos e Incoterms 2020.",
+          "Francés e inglés requeridos; el español es una gran ventaja competitiva."
+        ],
+        "ar": [
+          "تكوين في اللوجستيك أو سلاسل الإمداد أو الهندسة الصناعية أو التجارة الدولية.",
+          "إتقان Excel وبرامج ERP اللوجستية وشروط Incoterms 2020.",
+          "الفرنسية والإنجليزية مطلوبتان؛ الإسبانية ميزة تنافسية قوية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Cross-border Europe–Morocco exposure",
+          "High pre-hire CDI conversion",
+          "Structured logistics mentorship"
+        ],
+        "fr": [
+          "Exposition internationale Europe–Maroc",
+          "Fort taux d’intégration CDI",
+          "Accompagnement opérationnel structuré"
+        ],
+        "es": [
+          "Proyección internacional Europa–Marruecos",
+          "Alta tasa de contratación fija",
+          "Mentoría logística estructurada"
+        ],
+        "ar": [
+          "خبرة عملية دولية بين أوروبا والمغرب",
+          "نسبة تحويل عالية لعقود CDI",
+          "مواكبة مهنية مهيكلة"
+        ]
+      }
+    },
+    {
+      "id": "visago-onee-cadres-techniciens-2026",
+      "sourceUrl": "https://www.one.org.ma/",
+      "sourceTag": "Visago · Établissements Publics",
+      "category": "public",
+      "sectorGroup": "public",
+      "organization": "ONEE — Branche Électricité & Eau",
+      "organizationShort": "ONEE",
+      "brandHue": "#0284C7",
+      "locationKey": "morocco-national",
+      "location": {
+        "en": "Multiple Regions, Morocco",
+        "fr": "Plusieurs Régions, Maroc",
+        "es": "Varias Regiones, Marruecos",
+        "ar": "عدة جهات بالمغرب"
+      },
+      "contractKey": "concours",
+      "contract": {
+        "en": "Public Competition",
+        "fr": "Concours Public",
+        "es": "Oposición Pública",
+        "ar": "مباراة مؤسسة عمومية"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "en": "Bac+2 Technical / Bac+5 Electrical & Hydraulic Eng.",
+        "fr": "Bac+2 Technique / Bac+5 Ingénieur Électrique & Hydraulique",
+        "es": "Bac+2 Técnico / Bac+5 Ingeniería Eléctrica e Hidráulica",
+        "ar": "باك+2 تقني / باك+5 مهندس كهرباء وهيدروليك"
+      },
+      "positions": 95,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-23",
+      "deadline": "2026-12-19",
+      "compensation": {
+        "en": "ONEE Statutory Salary Grid",
+        "fr": "Grille Statutaire ONEE",
+        "es": "Escala Estatutaria ONEE",
+        "ar": "السلم النظامي للمكتب الوطني للكهرباء والماء"
+      },
+      "title": {
+        "en": "Power Grid Engineers, Water Treatment Technicians & Operations Staff",
+        "fr": "Concours ONEE : Ingénieurs Réseaux Électriques, Hydraulique & Techniciens",
+        "es": "Convocatoria ONEE: Ingenieros Eléctricos, Hidráulica y Técnicos Operativos",
+        "ar": "مباراة المكتب الوطني للكهرباء والماء (ONEE): مهندسون وتقنيون متخصصون"
+      },
+      "summary": {
+        "en": "ONEE recruits electrical, renewable-energy, and water desalination specialists supporting Morocco's national energy and water infrastructure transition.",
+        "fr": "L’ONEE recrute des cadres ingénieurs et techniciens en réseaux électriques, énergies renouvelables et traitement/dessalement de l’eau.",
+        "es": "ONEE selecciona ingenieros y técnicos en redes eléctricas, energías renovables y tratamiento y desalación de agua en todo el país.",
+        "ar": "المكتب الوطني للكهرباء والماء الصالح للشرب ONEE يوظف أطرًا وتقنيين في الشبكات الكهربائية والطاقات المتجددة وتحلية المياه."
+      },
+      "missions": {
+        "en": [
+          "Operate and maintain high-voltage substations, distribution networks, and renewable grid ties.",
+          "Monitor potable water production, desalination plants, and hydraulic network pressure.",
+          "Ensure continuous public service reliability and emergency field restoration."
+        ],
+        "fr": [
+          "Exploiter et maintenir les postes haute tension, réseaux électriques et raccordements renouvelables.",
+          "Superviser la production d’eau potable, les stations de dessalement et réseaux hydrauliques.",
+          "Garantir la continuité du service public et les interventions d’urgence."
+        ],
+        "es": [
+          "Operar y mantener subestaciones de alta tensión, redes eléctricas y conexiones renovables.",
+          "Supervisar plantas de agua potable, desalación y presión en redes hidráulicas.",
+          "Garantizar la continuidad del servicio público y respuesta rápida ante incidencias."
+        ],
+        "ar": [
+          "تشغيل وصيانة محطات التوتر العالي وشبكات التوزيع وربط الطاقات المتجددة.",
+          "مراقبة إنتاج الماء الصالح للشرب ومحطات التحلية وضغط الشبكات المائية.",
+          "ضمان استمرارية الخدمة العمومية والتدخل السريع عند الأعطال."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "State diploma in Electrical, Electromechanical, Hydraulic, or Civil Engineering (Bac+2 or Bac+5).",
+          "Moroccan nationality and field readiness across regional directorates.",
+          "Written technical test followed by technical panel interview."
+        ],
+        "fr": [
+          "Diplôme d’État en Électricité, Électromécanique, Hydraulique ou Génie Civil (Bac+2 ou Bac+5).",
+          "Nationalité marocaine et disponibilité mobilité régionale.",
+          "Épreuve technique écrite suivie d’un entretien devant jury."
+        ],
+        "es": [
+          "Titulación estatal en Electricidad, Electromecánica, Hidráulica o Obra Civil (Bac+2 o Bac+5).",
+          "Nacionalidad marroquí y disponibilidad de movilidad regional.",
+          "Examen técnico escrito seguido de entrevista ante tribunal."
+        ],
+        "ar": [
+          "دبلوم دولة في الكهرباء أو الإلكتروميكانيك أو الهيدروليك أو الهندسة المدنية (باك+2 أو باك+5).",
+          "الجنسية المغربية والاستعداد للعمل بالمصالح الجهوية.",
+          "اجتياز الاختبار التقني الكتابي والمقابلة أمام اللجنة."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Strategic national utility stability",
+          "Specialized technical training center",
+          "Full statutory social benefits"
+        ],
+        "fr": [
+          "Stabilité d’un grand établissement stratégique",
+          "Centre des Sciences et Techniques dédié",
+          "Avantages sociaux et couverture complète"
+        ],
+        "es": [
+          "Estabilidad en entidad pública estratégica",
+          "Centro de formación técnica especializado",
+          "Cobertura social estatutaria completa"
+        ],
+        "ar": [
+          "استقرار مهني بمؤسسة وطنية استراتيجية",
+          "مركز تكوين تقني وهندسي متخصص",
+          "مزايا اجتماعية وتغطية شاملة"
+        ]
+      }
+    },
+    {
+      "id": "visago-al-omrane-architectes-2026",
+      "sourceUrl": "https://www.alomrane.gov.ma/",
+      "sourceTag": "Visago · Fonction Publique",
+      "category": "public",
+      "sectorGroup": "public",
+      "organization": "Holding Al Omrane",
+      "organizationShort": "HAO",
+      "brandHue": "#082454",
+      "locationKey": "rabat-marrakech-agadir",
+      "location": {
+        "en": "Rabat, Marrakech, Agadir & Oujda",
+        "fr": "Rabat, Marrakech, Agadir & Oujda",
+        "es": "Rabat, Marrakech, Agadir y Uchda",
+        "ar": "الرباط، مراكش، أكادير ووجدة"
+      },
+      "contractKey": "concours",
+      "contract": {
+        "en": "Public Group Competition",
+        "fr": "Concours Holding Public",
+        "es": "Convocatoria Grupo Público",
+        "ar": "مباراة مجموعة عمومية"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Bac+5 Architecture, Civil Eng., Urban Planning & Finance",
+        "fr": "Bac+5 Architecture, Génie Civil, Urbanisme & Finance",
+        "es": "Bac+5 Arquitectura, Ingeniería Civil, Urbanismo y Finanzas",
+        "ar": "باك+5 هندسة معمارية، هندسة مدنية، تعمير ومالية"
+      },
+      "positions": 28,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-22",
+      "deadline": "2026-12-17",
+      "compensation": {
+        "en": "Al Omrane Executive Scale",
+        "fr": "Grille Cadres Holding Al Omrane",
+        "es": "Escala Ejecutiva Holding Al Omrane",
+        "ar": "سلم الأطر لمجموعة العمران"
+      },
+      "title": {
+        "en": "Urban Project Managers, Architects & Civil Works Engineers",
+        "fr": "Concours Holding Al Omrane : Architectes, Chefs de Projets & Ingénieurs GC",
+        "es": "Convocatoria Al Omrane: Arquitectos, Jefes de Proyecto e Ingenieros Civiles",
+        "ar": "مباراة مجموعة العمران: مهندسون معماريون ورؤساء مشاريع ومهندسو هندسة مدنية"
+      },
+      "summary": {
+        "en": "Holding Al Omrane recruits architects, civil engineers, and management controllers to steer sustainable urban development and housing initiatives.",
+        "fr": "Le Holding Al Omrane recrute des architectes, ingénieurs génie civil et contrôleurs de gestion pour piloter ses pôles urbains durables.",
+        "es": "Holding Al Omrane selecciona arquitectos, ingenieros civiles y controladores de gestión para dirigir proyectos urbanos sostenibles.",
+        "ar": "مجموعة العمران توظف مهندسين معماريين ومدنيين ومراقبي التسيير لقيادة الأقطاب الحضرية المستدامة ومشاريع السكن."
+      },
+      "missions": {
+        "en": [
+          "Oversee urban masterplans, public tenders, and site execution quality across regional hubs.",
+          "Coordinate with contractors, engineering offices, and municipal authorities.",
+          "Track project budgets, schedules, and sustainability standards."
+        ],
+        "fr": [
+          "Piloter l’aménagement urbain, les marchés publics et le suivi de chantier en région.",
+          "Coordonner les bureaux d’études, entreprises travaux et autorités locales.",
+          "Assurer le respect des budgets, délais et standards de durabilité."
+        ],
+        "es": [
+          "Dirigir planes urbanísticos, licitaciones públicas y control de ejecución de obra.",
+          "Coordinar estudios de ingeniería, constructoras y administraciones locales.",
+          "Controlar presupuestos, plazos y estándares de sostenibilidad."
+        ],
+        "ar": [
+          "تتبع مخططات التهيئة الحضرية والصفقات العمومية وجودة إنجاز الأوراش.",
+          "التنسيق مع مكاتب الدراسات وشركات البناء والسلطات المحلية.",
+          "مراقبة الميزانيات والآجال ومعايير الاستدامة العمرانية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "ENA Architect diploma, Civil Engineering degree (EHTP/EMI/Hassania), or Master in Finance/Law.",
+          "Minimum 2 years of experience in real-estate or public infrastructure project delivery.",
+          "Application submitted online with certified CV and diploma copies."
+        ],
+        "fr": [
+          "Diplôme d’Architecte (ENA), Ingénieur Génie Civil (EHTP/EMI) ou Master Finance/Droit.",
+          "Expérience souhaitée en maîtrise d’ouvrage immobilière ou infrastructures publiques.",
+          "Dépôt électronique complet avec CV détaillé et copies de diplômes."
+        ],
+        "es": [
+          "Título de Arquitectura (ENA), Ingeniería Civil o Máster en Finanzas/Derecho.",
+          "Experiencia valorada en promoción inmobiliaria o infraestructuras públicas.",
+          "Solicitud telemática con CV detallado y copias de títulos."
+        ],
+        "ar": [
+          "دبلوم مهندس معماري (ENA) أو مهندس مدني (EHTP/EMI) أو ماستر مالية/قانون.",
+          "خبرة مرغوبة في إدارة المشاريع العقارية أو البنيات التحتية العمومية.",
+          "تقديم ملف إلكتروني متكامل يضم السيرة الذاتية ونسخ الشهادات."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "High-impact national urban projects",
+          "Competitive public-holding remuneration",
+          "Health & retirement benefits"
+        ],
+        "fr": [
+          "Projets urbains à fort impact national",
+          "Rémunération attractive de grand holding",
+          "Couverture santé et retraite avantageuses"
+        ],
+        "es": [
+          "Proyectos urbanos de gran impacto nacional",
+          "Remuneración competitiva de gran holding",
+          "Cobertura sanitaria y jubilación"
+        ],
+        "ar": [
+          "مشاريع حضرية كبرى ذات أثر وطني",
+          "أجر تنافسي ضمن مجموعة عمومية كبرى",
+          "تغطية صحية وتقاعد محفز"
+        ]
+      }
+    },
+    {
+      "id": "visago-segula-ingenierie-pfe-2026",
+      "sourceUrl": "https://www.segulatechnologies.com/",
+      "sourceTag": "Visago · Stages & Ingénierie",
+      "category": "tech",
+      "sectorGroup": "internship",
+      "organization": "Segula Technologies Maroc",
+      "organizationShort": "SEG",
+      "brandHue": "#005CE6",
+      "locationKey": "casablanca-tanger",
+      "location": {
+        "en": "Casablanca, Rabat & Tangier",
+        "fr": "Casablanca, Rabat & Tanger",
+        "es": "Casablanca, Rabat y Tánger",
+        "ar": "الدار البيضاء، الرباط وطنجة"
+      },
+      "contractKey": "stage-pfe",
+      "contract": {
+        "en": "Pre-Hire PFE / Junior Engineer",
+        "fr": "Stage PFE Pré-embauche / Ingénieur Junior",
+        "es": "Prácticas PFE Precontratación / Ing. Júnior",
+        "ar": "تدريب PFE تمهيدي للتوظيف / مهندس مبتدئ"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Bac+5 Mechanical, Automotive & Embedded Systems",
+        "fr": "Bac+5 Mécanique, Automobile & Systèmes Embarqués",
+        "es": "Bac+5 Mecánica, Automoción y Sistemas Embebidos",
+        "ar": "باك+5 ميكانيك، سيارات وأنظمة مدمجة"
+      },
+      "positions": 35,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-26",
+      "deadline": "2027-01-10",
+      "compensation": {
+        "en": "Paid PFE + International R&D Exposure",
+        "fr": "Gratification PFE + Projets R&D Internationaux",
+        "es": "Remuneración PFE + Proyectos I+D Internacionales",
+        "ar": "منحة PFE + مشاريع بحث وتطوير دولية"
+      },
+      "title": {
+        "en": "Automotive CAD (CATIA), Embedded C/C++ & EV Systems Engineering",
+        "fr": "Ingénierie Automobile CATIA, Systèmes Embarqués C/C++ & Mobilité Électrique",
+        "es": "Ingeniería Automotriz CATIA, Embebidos C/C++ y Movilidad Eléctrica",
+        "ar": "هندسة السيارات CATIA والأنظمة المدمجة C/C++ والمركبات الكهربائية بـ Segula"
+      },
+      "summary": {
+        "en": "Segula Technologies recruits mechanical, electrical, and embedded-software engineers and PFE interns for European automotive and aerospace OEMs.",
+        "fr": "Segula Technologies recrute des ingénieurs et stagiaires PFE en conception mécanique, embarqué et véhicule électrique pour des constructeurs européens.",
+        "es": "Segula Technologies selecciona ingenieros y estudiantes PFE en diseño mecánico, software embebido y vehículo eléctrico para fabricantes europeos.",
+        "ar": "شركة Segula Technologies توظف مهندسين ومتدربي PFE في التصميم الميكانيكي والأنظمة المدمجة والسيارات الكهربائية لصالح مصنعين أوروبيين."
+      },
+      "missions": {
+        "en": [
+          "Model automotive assemblies and wiring harnesses on CATIA V5/3DEXPERIENCE.",
+          "Develop and validate AUTOSAR / Embedded C/C++ modules for electric-vehicle ECUs.",
+          "Interface with R&D centers across France, Spain, and Germany."
+        ],
+        "fr": [
+          "Concevoir des sous-ensembles automobiles et faisceaux sur CATIA V5/3DEXPERIENCE.",
+          "Développer et valider des briques logicielles embarquées C/C++ / AUTOSAR pour véhicules électriques.",
+          "Collaborer avec les centres R&D basés en France, Espagne et Allemagne."
+        ],
+        "es": [
+          "Diseñar conjuntos automotrices y cableado en CATIA V5 / 3DEXPERIENCE.",
+          "Desarrollar y validar módulos embebidos C/C++ y AUTOSAR para vehículos eléctricos.",
+          "Colaborar con centros de I+D en Francia, España y Alemania."
+        ],
+        "ar": [
+          "تصميم المكونات الميكانيكية والكابلات عبر CATIA V5 و 3DEXPERIENCE.",
+          "تطوير واختبار برمجيات الأنظمة المدمجة C/C++ و AUTOSAR للمركبات الكهربائية.",
+          "التعاون مع مراكز البحث والتطوير في فرنسا وإسبانيا وألمانيا."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Final-year or fresh Engineering graduate (ENSAM, EMI, ENSA, FST) in Mechanical/Mechatronics/Embedded.",
+          "Working skills in CATIA V5, MATLAB/Simulink, or Embedded C.",
+          "Fluency in French and technical English."
+        ],
+        "fr": [
+          "Étudiant dernière année ou jeune diplômé (ENSAM, EMI, ENSA, FST) Mécanique/Mécatronique/Embarqué.",
+          "Pratique de CATIA V5, MATLAB/Simulink ou C embarqué.",
+          "Maîtrise du français et de l’anglais technique."
+        ],
+        "es": [
+          "Estudiante finalista o recién graduado en Ingeniería Mecánica, Mecatrónica o Embebidos.",
+          "Manejo de CATIA V5, MATLAB/Simulink o C embebido.",
+          "Dominio de francés e inglés técnico."
+        ],
+        "ar": [
+          "طالب سنة نهائية أو خريج هندسة (ENSAM، EMI، ENSA، FST) ميكانيك أو أنظمة مدمجة.",
+          "إتقان CATIA V5 أو MATLAB/Simulink أو لغة C المدمجة.",
+          "إتقان الفرنسية والإنجليزية التقنية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Global OEM R&D projects",
+          "Direct transition to permanent CDI",
+          "International engineering mobility"
+        ],
+        "fr": [
+          "Projets R&D constructeurs mondiaux",
+          "Intégration directe en CDI",
+          "Opportunités de mobilité internationale"
+        ],
+        "es": [
+          "Proyectos I+D para fabricantes globales",
+          "Transición directa a contrato indefinido",
+          "Movilidad internacional en ingeniería"
+        ],
+        "ar": [
+          "مشاريع بحث وتطوير مع مصنعين عالميين",
+          "إدماج مباشر في عقد CDI",
+          "فرص حركية هندسية دولية"
+        ]
+      }
+    },
+    {
+      "id": "visago-cliniques-europe-infirmiers-2026",
+      "sourceUrl": "https://www.make-it-in-germany.com/",
+      "sourceTag": "Visago · Santé & Europe",
+      "category": "healthcare",
+      "sectorGroup": "international",
+      "organization": "EuroMed Healthcare Recruiting · Germany & France",
+      "organizationShort": "EU",
+      "brandHue": "#059669",
+      "locationKey": "europe-health",
+      "location": {
+        "en": "Germany & France (Hospital Groups)",
+        "fr": "Allemagne & France (Groupes Hospitaliers)",
+        "es": "Alemania y Francia (Grupos Hospitalarios)",
+        "ar": "ألمانيا وفرنسا (مجموعات استشفائية)"
+      },
+      "contractKey": "visa-eu",
+      "contract": {
+        "en": "Permanent Contract · Visa & Recognition",
+        "fr": "CDI · Visa & Reconnaissance Diplôme",
+        "es": "Indefinido · Visa y Homologación",
+        "ar": "عقد دائم · فيزا ومعادلة الدبلوم"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "en": "State Nursing Diploma (ISPITS / Private Accredited)",
+        "fr": "Diplôme d’Infirmier d’État (ISPITS / Accrédité)",
+        "es": "Grado / Diploma Estatal de Enfermería",
+        "ar": "دبلوم ممرض دولة (ISPITS أو معهد معتمد)"
+      },
+      "positions": 55,
+      "visaSponsored": true,
+      "urgent": false,
+      "publishedAt": "2026-11-24",
+      "deadline": "2027-01-20",
+      "compensation": {
+        "en": "2,900–3,800 EUR/month + Relocation",
+        "fr": "2 900–3 800 €/mois + Relocation",
+        "es": "2.900–3.800 EUR/mes + Reubicación",
+        "ar": "2,900–3,800 يورو/شهر + دعم الانتقال"
+      },
+      "title": {
+        "en": "Polyvalent Nurses & ICU Specialists (Sponsored EU Visa & Equivalence)",
+        "fr": "Infirmiers Polyvalents & Réanimation (Visa Europe & Équivalence Financés)",
+        "es": "Enfermeros Polivalentes y UCI (Visa UE y Homologación Financiadas)",
+        "ar": "ممرضون متعددو التخصصات والإنعاش بأوروبا (تمويل الفيزا والمعادلة واللغة)"
+      },
+      "summary": {
+        "en": "Accredited European hospital networks offer structured visa sponsorship, funded language training, and full diploma recognition for qualified nurses.",
+        "fr": "Des réseaux hospitaliers européens accrédités proposent parrainage visa, formation linguistique financée et accompagnement complet d’équivalence pour infirmiers.",
+        "es": "Redes hospitalarias europeas acreditadas ofrecen patrocinio de visa, formación idiomática financiada y homologación completa para enfermeros.",
+        "ar": "شبكات مستشفيات أوروبية معتمدة توفر كفالة الفيزا، تمويل تكوين اللغة ومعادلة دبلوم التمريض للممرضين المؤهلين."
+      },
+      "missions": {
+        "en": [
+          "Deliver inpatient care across medical, surgical, geriatric, or intensive-care wards.",
+          "Coordinate with multidisciplinary European physicians and clinical care teams.",
+          "Complete accredited Anerkennung / recognition pathway while earning a full salary."
+        ],
+        "fr": [
+          "Assurer la prise en charge infirmière en médecine, chirurgie, gériatrie ou soins intensifs.",
+          "Collaborer avec les équipes médicales pluridisciplinaires en milieu hospitalier européen.",
+          "Finaliser la reconnaissance professionnelle tout en percevant un salaire complet."
+        ],
+        "es": [
+          "Prestar cuidados de enfermería en medicina interna, cirugía, geriatría o cuidados intensivos.",
+          "Colaborar con equipos médicos multidisciplinares en hospitales europeos.",
+          "Completar el proceso oficial de homologación percibiendo salario completo."
+        ],
+        "ar": [
+          "تقديم الرعاية التمريضية في أقسام الطب الباطني والجراحة والإنعاش.",
+          "العمل ضمن فرق طبية أوروبية متعددة التخصصات.",
+          "استكمال مسار المعادلة المهنية (Anerkennung) مع تقاضي راتب كامل."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Accredited 3-year Nursing diploma (ISPITS or state-recognized institution).",
+          "Clinical hospital experience (1+ year preferred) and clean professional record.",
+          "Motivation to complete sponsored B1/B2 German or strong French clinical fluency."
+        ],
+        "fr": [
+          "Diplôme d’Infirmier Bac+3 (ISPITS ou établissement privé reconnu par l’État).",
+          "Expérience hospitalière appréciée (1 an+) et dossier complet.",
+          "Engagement dans le parcours B1/B2 allemand financé ou excellente maîtrise du français."
+        ],
+        "es": [
+          "Diploma de Enfermería acreditado (3 años, ISPITS o institución reconocida).",
+          "Experiencia hospitalaria valorada (1 año+) y expediente completo.",
+          "Compromiso con formación B1/B2 de alemán financiada o francés clínico fluido."
+        ],
+        "ar": [
+          "دبلوم تمريض معترف به لمدة 3 سنوات (ISPITS أو مؤسسة خاصة معتمدة).",
+          "خبرة استشفائية مفضلة (سنة فما فوق) وسجل مهني سليم.",
+          "جدية في استكمال تكوين اللغة الألمانية B1/B2 الممول أو إتقان الفرنسية الطبية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Sponsored work visa & flight ticket",
+          "Funded B2 language & diploma equivalence",
+          "Initial furnished accommodation"
+        ],
+        "fr": [
+          "Visa de travail et billet d’avion pris en charge",
+          "Cours de langue B2 et équivalence financés",
+          "Logement meublé à l’arrivée"
+        ],
+        "es": [
+          "Visa laboral y vuelo financiados",
+          "Curso de idioma B2 y homologación cubiertos",
+          "Alojamiento amueblado inicial"
+        ],
+        "ar": [
+          "تكفل بفيزا العمل وتذكرة السفر",
+          "تكوين لغوي B2 ومعادلة الدبلوم مجاناً",
+          "سكن مفروش خلال الفترة الأولى"
+        ]
+      }
+    },
+    {
+      "id": "visago-concentrix-multilingue-2026",
+      "sourceUrl": "https://www.concentrix.com/",
+      "sourceTag": "Visago · Secteur Privé",
+      "category": "private",
+      "sectorGroup": "private",
+      "organization": "Concentrix Morocco",
+      "organizationShort": "CNX",
+      "brandHue": "#0F316E",
+      "locationKey": "casablanca-marrakech-rabat",
+      "location": {
+        "en": "Casablanca, Marrakech, Rabat & Fez",
+        "fr": "Casablanca, Marrakech, Rabat & Fès",
+        "es": "Casablanca, Marrakech, Rabat y Fez",
+        "ar": "الدار البيضاء، مراكش، الرباط وفاس"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "en": "Permanent CDI · Immediate Start",
+        "fr": "CDI Immédiat · Temps Plein",
+        "es": "Indefinido CDI · Incorporación Inmediata",
+        "ar": "عقد دائم CDI · بداية فورية"
+      },
+      "diplomaKey": "bac",
+      "diploma": {
+        "en": "Bac to Bac+3 (Bilingual / Trilingual)",
+        "fr": "Bac à Bac+3 (Bilingue / Trilingue)",
+        "es": "Bachillerato a Bac+3 (Bilingüe / Trilingüe)",
+        "ar": "باك إلى باك+3 (ثنائي أو ثلاثي اللغة)"
+      },
+      "positions": 110,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-28",
+      "deadline": null,
+      "compensation": {
+        "en": "5,500–8,500 MAD net + Performance Bonus",
+        "fr": "5 500–8 500 MAD net + Primes déplafonnées",
+        "es": "5.500–8.500 MAD netos + Comisiones",
+        "ar": "5,500–8,500 درهم صافي + مكافآت"
+      },
+      "title": {
+        "en": "Trilingual Customer Experience Advisors (English / French / Spanish)",
+        "fr": "Conseillers Expérience Client Multilingues (Français / Anglais / Espagnol)",
+        "es": "Asesores de Experiencia de Cliente Trilingües (Español / Francés / Inglés)",
+        "ar": "مستشارو تجربة الزبناء متعددو اللغات (الفرنسية / الإنجليزية / الإسبانية)"
+      },
+      "summary": {
+        "en": "Continuous private-sector hiring across Casablanca, Marrakech, and Rabat for global tech, travel, and fintech customer-experience accounts seeking fluent EN/FR/ES speakers.",
+        "fr": "Recrutement continu à Casablanca, Marrakech et Rabat pour des comptes internationaux tech, tourisme et fintech recherchant des profils multilingues FR/EN/ES.",
+        "es": "Contratación continua en Casablanca, Marrakech y Rabat para cuentas internacionales de tecnología, viajes y fintech con perfiles multilingües ES/FR/EN.",
+        "ar": "توظيف مستمر بالدار البيضاء ومراكش والرباط لحسابات عالمية في التكنولوجيا والسياحة والتقنية المالية للمرشحين متعددي اللغات."
+      },
+      "missions": {
+        "en": [
+          "Resolve multichannel inquiries (chat, email, voice) for global travel and digital brands.",
+          "Guide customers through booking changes, technical onboarding, and billing support.",
+          "Maintain high customer satisfaction (CSAT) and first-contact resolution metrics."
+        ],
+        "fr": [
+          "Traiter les demandes multicanales (chat, e-mail, voix) pour des marques tech et voyage internationales.",
+          "Accompagner les clients sur leurs réservations, support technique et facturation.",
+          "Atteindre les objectifs de satisfaction client (CSAT) et qualité de service."
+        ],
+        "es": [
+          "Atender consultas multicanal (chat, correo, voz) para marcas globales de tecnología y viajes.",
+          "Guiar a clientes en reservas, soporte técnico y consultas de facturación.",
+          "Mantener altos niveles de satisfacción (CSAT) y resolución en el primer contacto."
+        ],
+        "ar": [
+          "معالجة استفسارات الزبناء عبر الدردشة والبريد والهاتف لعلامات دولية.",
+          "مواكبة العملاء في الحجوزات والدعم التقني والفوترة.",
+          "تحقيق مؤشرات جودة الخدمة ورضا الزبناء."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "High school diploma (Bac) or university degree with C1 fluency in at least two of EN/FR/ES.",
+          "Strong written communication, empathy, and computer literacy.",
+          "Paid onboarding training provided—beginners with strong languages welcome."
+        ],
+        "fr": [
+          "Bac ou Bac+2/3 avec maîtrise C1 d’au moins deux langues parmi FR/EN/ES.",
+          "Aisance rédactionnelle, écoute active et maîtrise des outils informatiques.",
+          "Formation rémunérée dès le premier jour — débutants linguistiques bienvenus."
+        ],
+        "es": [
+          "Bachillerato o titulación universitaria con nivel C1 en al menos dos idiomas (ES/FR/EN).",
+          "Excelente redacción, empatía y manejo ágil de herramientas informáticas.",
+          "Formación remunerada desde el primer día; se aceptan perfiles sin experiencia previa."
+        ],
+        "ar": [
+          "شهادة البكالوريا أو مستوى جامعي مع إتقان C1 للغتين على الأقل من بين FR/EN/ES.",
+          "مهارات تواصل كتابي وشفهي ممتازة وإلمام بالحاسوب.",
+          "تكوين مؤدى عنه منذ اليوم الأول — يُقبل المبتدئون ذوو المستوى اللغوي الممتاز."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Immediate CDI + CNSS/Private Health",
+          "Door-to-door night/shift transport",
+          "Fast promotion to Team Leader / QA"
+        ],
+        "fr": [
+          "CDI dès le 1er jour + CNSS/Mutuelle privée",
+          "Transport assuré et titres restaurant",
+          "Évolution rapide vers Superviseur / Qualité"
+        ],
+        "es": [
+          "Contrato CDI desde el día 1 + seguro privado",
+          "Transporte asegurado y tickets restaurante",
+          "Promoción interna rápida a supervisor o calidad"
+        ],
+        "ar": [
+          "عقد CDI من اليوم الأول + CNSS وتأمين خاص",
+          "النقل المؤمن وتذاكر المطعم",
+          "ترقية سريعة لمشرف فريق أو مراقب جودة"
+        ]
+      }
+    },
+    {
+      "id": "visago-narsa-concours-2026",
+      "sourceUrl": "https://www.narsa.ma/",
+      "sourceTag": "Visago · Wadifa",
+      "category": "public",
+      "sectorGroup": "public",
+      "organization": "NARSA — Agence Nationale de la Sécurité Routière",
+      "organizationShort": "NAR",
+      "brandHue": "#0052D4",
+      "locationKey": "rabat-national",
+      "location": {
+        "en": "Rabat & Regional Delegations, Morocco",
+        "fr": "Rabat & Services Territoriaux, Maroc",
+        "es": "Rabat y Delegaciones Regionales, Marruecos",
+        "ar": "الرباط والمصالح الترابية بالمغرب"
+      },
+      "contractKey": "concours",
+      "contract": {
+        "en": "Public Agency Competition",
+        "fr": "Concours Agence Publique",
+        "es": "Oposición Agencia Pública",
+        "ar": "مباراة وكالة عمومية"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "en": "Bac+2, Bac+3 & Bac+5 (IT, Law, Statistics, Management)",
+        "fr": "Bac+2, Bac+3 & Bac+5 (SI, Droit, Statistiques, Gestion)",
+        "es": "Bac+2, Bac+3 y Bac+5 (TI, Derecho, Estadística, Gestión)",
+        "ar": "باك+2، باك+3 وباك+5 (معلوميات، قانون، إحصاء، تسيير)"
+      },
+      "positions": 38,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-21",
+      "deadline": "2026-12-16",
+      "compensation": {
+        "en": "NARSA Public Agency Scale",
+        "fr": "Grille Statutaire NARSA",
+        "es": "Escala Estatutaria NARSA",
+        "ar": "السلم النظامي للوكالة الوطنية NARSA"
+      },
+      "title": {
+        "en": "Digital Mobility Analysts, Legal Officers & Road-Safety Technicians",
+        "fr": "Concours NARSA : Cadres SI, Juristes & Techniciens Sécurité Routière",
+        "es": "Convocatoria NARSA: Analistas TI, Juristas y Técnicos de Seguridad Vial",
+        "ar": "مباراة الوكالة الوطنية للسلامة الطرقية (NARSA): أطر SI، قانونيون وتقنيون"
+      },
+      "summary": {
+        "en": "Morocco's National Road Safety Agency (NARSA) recruits IT engineers, legal officers, and technical inspectors to modernize digital licensing and traffic analytics.",
+        "fr": "L’Agence Nationale de la Sécurité Routière (NARSA) recrute des cadres informatiques, juristes et techniciens pour moderniser les services de mobilité.",
+        "es": "La Agencia Nacional de Seguridad Vial (NARSA) selecciona analistas TI, juristas y técnicos para modernizar servicios digitales y analítica vial.",
+        "ar": "الوكالة الوطنية للسلامة الطرقية (NARSA) توظف مهندسين وقانونيين وتقنيين لتحديث خدمات رخص السياقة وتحليل بيانات السلامة الطرقية."
+      },
+      "missions": {
+        "en": [
+          "Maintain digital licensing platforms, automated radar analytics, and public e-services.",
+          "Ensure legal and technical auditing of vehicle inspection centers.",
+          "Publish regional road-safety KPIs and data-driven prevention reports."
+        ],
+        "fr": [
+          "Développer et sécuriser les plateformes e-services et l’analytique de sécurité routière.",
+          "Assurer le contrôle juridique et technique des centres de visite et auto-écoles.",
+          "Produire les tableaux de bord et études statistiques de prévention routière."
+        ],
+        "es": [
+          "Operar plataformas digitales de licencias y analítica de seguridad vial.",
+          "Ejecutar auditorías jurídicas y técnicas en centros de inspección vehicular.",
+          "Elaborar informes estadísticos y KPIs de prevención vial."
+        ],
+        "ar": [
+          "تطوير وتأمين المنصات الرقمية للخدمات العمومية وتحليلات الرادارات الآلية.",
+          "ضمان المراقبة القانونية والتقنية لمراكز الفحص التقني ومؤسسات تعليم السياقة.",
+          "إعداد التقارير الإحصائية ومؤشرات الوقاية الطرقية الجهوية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Public/state-recognized Bac+2, Bac+3, or Bac+5 degree matching the specific post.",
+          "Moroccan nationality and full civil rights.",
+          "Online dossier submission via the official employment portal."
+        ],
+        "fr": [
+          "Diplôme d’État ou reconnu Bac+2, Bac+3 ou Bac+5 dans la spécialité demandée.",
+          "Nationalité marocaine et jouissance des droits civiques.",
+          "Inscription en ligne sur le portail officiel de l’emploi public."
+        ],
+        "es": [
+          "Título oficial o reconocido Bac+2, Bac+3 o Bac+5 en la especialidad convocada.",
+          "Nacionalidad marroquí y pleno ejercicio de derechos civiles.",
+          "Inscripción electrónica en el portal oficial de empleo público."
+        ],
+        "ar": [
+          "دبلوم دولة أو معترف به باك+2 أو باك+3 أو باك+5 في التخصص المطلوب.",
+          "الجنسية المغربية والتمتع بالحقوق المدنية.",
+          "التسجيل عبر بوابة التشغيل العمومي الرسمية قبل آخر أجل."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Modern digital public agency",
+          "National stability & social coverage",
+          "Structured professional training"
+        ],
+        "fr": [
+          "Agence publique moderne et digitalisée",
+          "Stabilité statutaire et couverture sociale",
+          "Plan de formation continue"
+        ],
+        "es": [
+          "Agencia pública moderna y digital",
+          "Estabilidad laboral y cobertura social",
+          "Plan estructurado de formación"
+        ],
+        "ar": [
+          "وكالة عمومية حديثة ورقمية",
+          "استقرار مهني وتغطية اجتماعية",
+          "مخطط تكوين مستمر"
+        ]
+      }
+    },
+    {
+      "id": "visago-decathlon-stage-manager-2026",
+      "sourceUrl": "https://recrutement.decathlon.ma/",
+      "sourceTag": "Visago · Stages & Retail",
+      "category": "internship",
+      "sectorGroup": "internship",
+      "organization": "Decathlon Maroc",
+      "organizationShort": "DEC",
+      "brandHue": "#007BFF",
+      "locationKey": "casablanca-marrakech-tanger",
+      "location": {
+        "en": "Casablanca, Marrakech, Rabat & Tangier",
+        "fr": "Casablanca, Marrakech, Rabat & Tanger",
+        "es": "Casablanca, Marrakech, Rabat y Tánger",
+        "ar": "الدار البيضاء، مراكش، الرباط وطنجة"
+      },
+      "contractKey": "stage-pfe",
+      "contract": {
+        "en": "Paid PFE / Department Manager Track",
+        "fr": "Stage PFE / Parcours Responsable Rayon",
+        "es": "Prácticas PFE / Plan Jefe de Sección",
+        "ar": "تدريب PFE / مسار مسؤول قسم"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "en": "Bac+3 to Bac+5 Commerce, Retail & Supply Chain",
+        "fr": "Bac+3 à Bac+5 Commerce, Marketing & Gestion",
+        "es": "Bac+3 a Bac+5 Comercio, Marketing y Gestión",
+        "ar": "باك+3 إلى باك+5 تجارة، تسويق وتسيير"
+      },
+      "positions": 25,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-25",
+      "deadline": "2027-01-05",
+      "compensation": {
+        "en": "Paid Stipend + Rapid CDI Manager Track",
+        "fr": "Gratification + Parcours Manager CDI",
+        "es": "Remuneración + Carrera Manager CDI",
+        "ar": "تعويض شهري + مسار سريع لمنصب مدير قسم CDI"
+      },
+      "title": {
+        "en": "Omnichannel Retail, E-Commerce & Department Manager Internships",
+        "fr": "Stages Pré-embauche Commerce Omnicanal, E-Commerce & Responsable Rayon",
+        "es": "Prácticas Precontratación Retail Omnicanal, E-Commerce y Responsable",
+        "ar": "تداريب ما قبل التوظيف في التجارة الرقمية وتسيير الأقسام بـ Decathlon"
+      },
+      "summary": {
+        "en": "Decathlon Maroc recruits energetic sport-loving graduates for paid omnichannel commerce, e-commerce, and retail leadership internship tracks.",
+        "fr": "Decathlon Maroc recrute des jeunes talents passionnés de sport pour des stages pré-embauche en retail omnicanal, e-commerce et management de rayon.",
+        "es": "Decathlon Marruecos busca jóvenes talentos apasionados por el deporte para prácticas precontratación en retail omnicanal y gestión comercial.",
+        "ar": "ديكاتلون المغرب توظف المواهب الشغوفة بالرياضة ضمن تداريب ما قبل التوظيف في التجارة متعددة القنوات وإدارة المتاجر."
+      },
+      "missions": {
+        "en": [
+          "Manage retail P&L KPIs, merchandising layout, and stock turnover for a dedicated sports universe.",
+          "Drive omnichannel click-and-collect conversion and in-store customer experience.",
+          "Coordinate local sports community events and team scheduling."
+        ],
+        "fr": [
+          "Piloter la performance commerciale, le merchandising et les stocks d’un univers sportif.",
+          "Accélérer les ventes omnicanales (Click & Collect) et l’expérience client en magasin.",
+          "Animer la vie sportive locale et participer au management d’équipe."
+        ],
+        "es": [
+          "Gestionar ventas, merchandising y rotación de inventario de una sección deportiva.",
+          "Impulsar la experiencia omnicanal (Click & Collect) y la atención al cliente.",
+          "Organizar eventos deportivos locales y apoyar la gestión de equipo."
+        ],
+        "ar": [
+          "تسيير المبيعات وتنظيم العرض التجاري وحركة المخزون لقسم رياضي متخصص.",
+          "تطوير مبيعات التجارة الإلكترونية (Click & Collect) وتجربة الزبائن بالمتجر.",
+          "تنشيط الفعاليات الرياضية المحلية والمشاركة في تأطير الفريق."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Bac+3 to Bac+5 in Business Administration, Marketing, E-Commerce, or Supply Chain.",
+          "Strong entrepreneurial mindset, leadership potential, and passion for sport.",
+          "Available for 4–6 months with goal of permanent hiring."
+        ],
+        "fr": [
+          "Bac+3 à Bac+5 en Commerce, Marketing, E-Commerce ou Gestion.",
+          "Esprit entrepreneurial, leadership terrain et passion authentique du sport.",
+          "Disponibilité de 4 à 6 mois dans une optique de pré-embauche."
+        ],
+        "es": [
+          "Bac+3 a Bac+5 en Administración de Empresas, Marketing, E-Commerce o Logística.",
+          "Iniciativa emprendedora, liderazgo práctico y pasión por el deporte.",
+          "Disponibilidad de 4 a 6 meses con objetivo de contratación indefinida."
+        ],
+        "ar": [
+          "باك+3 إلى باك+5 في التجارة أو التسويق أو التجارة الإلكترونية أو اللوجستيك.",
+          "روح المبادرة والقيادة الميدانية والشغف الحقيقي بالرياضة.",
+          "تفرغ لمدة 4 إلى 6 أشهر بهدف الإدماج النهائي في عقد دائم."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Dynamic international retail culture",
+          "Fast-track to Department Manager CDI",
+          "Employee sports & shareholding perks"
+        ],
+        "fr": [
+          "Culture d’entreprise dynamique et internationale",
+          "Évolution rapide vers Responsable d’Exploitation",
+          "Avantages sportifs et actionnariat salarié"
+        ],
+        "es": [
+          "Cultura internacional dinámica",
+          "Promoción rápida a responsable de sección",
+          "Ventajas deportivas y participación accionarial"
+        ],
+        "ar": [
+          "بيئة عمل دولية وديناميكية",
+          "ترقية سريعة لمسؤول استغلال CDI",
+          "امتيازات رياضية ومساهمة في أسهم الشركة"
+        ]
+      }
+    },
+    {
+      "id": "visago-cmi-bmce-finance-stage-2026",
+      "sourceUrl": "https://www.cmi.co.ma/",
+      "sourceTag": "Visago · Finance & Stages",
+      "category": "banking",
+      "sectorGroup": "internship",
+      "organization": "CMI & BMCE Capital",
+      "organizationShort": "CMI",
+      "brandHue": "#082454",
+      "locationKey": "casablanca",
+      "location": {
+        "en": "Casablanca Finance City (CFC), Morocco",
+        "fr": "Casablanca Finance City (CFC), Maroc",
+        "es": "Casablanca Finance City (CFC), Marruecos",
+        "ar": "القطب المالي للدار البيضاء (CFC)، المغرب"
+      },
+      "contractKey": "stage-pfe",
+      "contract": {
+        "en": "Paid Finance / Fintech Internship",
+        "fr": "Stage Rémunéré Finance / Fintech",
+        "es": "Prácticas Remuneradas Finanzas / Fintech",
+        "ar": "تدريب مؤدى عنه في المالية / الفينتك"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Bac+5 Corporate Finance, Financial Markets & Fintech",
+        "fr": "Bac+5 Finance d’Entreprise, Marchés & Fintech",
+        "es": "Bac+5 Finanzas Corporativas, Mercados y Fintech",
+        "ar": "باك+5 مالية الشركات، الأسواق المالية والفينتك"
+      },
+      "positions": 14,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-27",
+      "deadline": "2027-01-12",
+      "compensation": {
+        "en": "Competitive Paid CFC Stipend",
+        "fr": "Gratification attractive CFC",
+        "es": "Remuneración competitiva en CFC",
+        "ar": "منحة تدريب محفزة بالقطب المالي CFC"
+      },
+      "title": {
+        "en": "Electronic Payments, Capital Markets & Financial Risk Analysts (PFE)",
+        "fr": "Stages PFE Monétique, Marchés de Capitaux & Analyse de Risques",
+        "es": "Prácticas PFE Medios de Pago, Mercados de Capitales y Riesgo Financiero",
+        "ar": "تداريب PFE في الأداء الإلكتروني والأسواق المالية وتحليل المخاطر (CMI / BMCE)"
+      },
+      "summary": {
+        "en": "Paid PFE opportunities at Casablanca Finance City across electronic payments (CMI) and investment banking / asset management (BMCE Capital).",
+        "fr": "Stages PFE rémunérés à Casablanca Finance City dans la monétique (CMI) et la banque d’affaires / gestion d’actifs (BMCE Capital).",
+        "es": "Prácticas PFE remuneradas en Casablanca Finance City en pagos electrónicos (CMI) y banca de inversión y gestión de activos (BMCE Capital).",
+        "ar": "تداريب PFE مؤدى عنها بالقطب المالي للدار البيضاء في مجال النقديات والأداء الإلكتروني (CMI) وبنك الأعمال وتدبير الأصول (BMCE Capital)."
+      },
+      "missions": {
+        "en": [
+          "Build equity research valuations, fixed-income models, and portfolio risk dashboards.",
+          "Analyze digital payment acceptance flows, fraud-detection KPIs, and merchant growth.",
+          "Prepare executive investment memos and regulatory reporting packs."
+        ],
+        "fr": [
+          "Réaliser des valorisations financières, analyses marchés et tableaux de bord de risque.",
+          "Analyser les flux monétiques, indicateurs anti-fraude et performance e-paiement.",
+          "Préparer les notes d’investissement et reportings réglementaires."
+        ],
+        "es": [
+          "Elaborar valoraciones financieras, modelos de renta fija y paneles de riesgo.",
+          "Analizar flujos de pago electrónico, métricas antifraude y crecimiento comercial.",
+          "Preparar memorandos de inversión e informes regulatorios."
+        ],
+        "ar": [
+          "إنجاز التقييمات المالية ونماذج الأسواق ولوحات قيادة المخاطر.",
+          "تحليل تدفقات الأداء الإلكتروني ومؤشرات مكافحة الاحتيال ونمو التجار.",
+          "إعداد مذكرات الاستثمار والتقارير التنظيمية."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "Final-year Master/Grande École student in Finance, Financial Engineering, or Applied Math.",
+          "Advanced Excel/VBA, Python/SQL, or Bloomberg literacy.",
+          "Sharp analytical rigor and bilingual FR/EN communication."
+        ],
+        "fr": [
+          "Étudiant dernière année Grande École/Master Finance, Ingénierie Financière ou Maths Appliquées.",
+          "Maîtrise avancée Excel/VBA, Python/SQL ou outils de marché.",
+          "Grande rigueur analytique et aisance bilingue FR/EN."
+        ],
+        "es": [
+          "Último año de Máster en Finanzas, Ingeniería Financiera o Matemáticas Aplicadas.",
+          "Dominio avanzado de Excel/VBA, Python/SQL o plataformas financieras.",
+          "Alto rigor analítico y comunicación bilingüe FR/EN."
+        ],
+        "ar": [
+          "طالب سنة نهائية في مدارس التجارة أو ماستر المالية والهندسة المالية.",
+          "إتقان متقدم لبرامج Excel/VBA و Python/SQL وأدوات الأسواق.",
+          "صرامة تحليلية وإتقان اللغتين الفرنسية والإنجليزية."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "Casablanca Finance City prestige",
+          "Paid 6-month structured internship",
+          "Direct investment-bank networking"
+        ],
+        "fr": [
+          "Immersion au cœur de Casablanca Finance City",
+          "Stage structuré et rémunéré de 6 mois",
+          "Exposition directe banque d’affaires & fintech"
+        ],
+        "es": [
+          "Inmersión en Casablanca Finance City",
+          "Prácticas estructuradas y remuneradas (6 meses)",
+          "Contacto directo con banca de inversión y fintech"
+        ],
+        "ar": [
+          "تجربة مرموقة داخل القطب المالي CFC",
+          "تدريب مهيكل ومؤدى عنه لمدة 6 أشهر",
+          "انفتاح مباشر على بنوك الأعمال والفينتك"
+        ]
+      }
+    },
+    {
+      "id": "visago-adm-autoroutes-it-2026",
+      "sourceUrl": "https://www.adm.co.ma/",
+      "sourceTag": "Visago · Ingénierie & IT",
+      "category": "tech",
+      "sectorGroup": "private",
+      "organization": "Autoroutes du Maroc (ADM)",
+      "organizationShort": "ADM",
+      "brandHue": "#0F316E",
+      "locationKey": "rabat",
+      "location": {
+        "en": "Rabat & National Highway Network",
+        "fr": "Rabat & Réseau Autoroutier National",
+        "es": "Rabat y Red Nacional de Autopistas",
+        "ar": "الرباط وشبكة الطرق السيارة الوطنية"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "en": "Permanent Contract · Senior/Mid",
+        "fr": "CDI · Cadre Confirmé",
+        "es": "Contrato Indefinido · Especialista",
+        "ar": "عقد دائم CDI · إطار مهندس"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "en": "Bac+5 Engineering (IT, Civil, Telecoms)",
+        "fr": "Bac+5 Ingénieur (SI, Génie Civil, Télécoms)",
+        "es": "Bac+5 Ingeniería (TI, Obra Civil, Telecom)",
+        "ar": "باك+5 مهندس (معلوميات، هندسة مدنية، اتصالات)"
+      },
+      "positions": 15,
+      "visaSponsored": false,
+      "urgent": false,
+      "publishedAt": "2026-11-23",
+      "deadline": "2026-12-21",
+      "compensation": {
+        "en": "ADM Senior Engineering Scale",
+        "fr": "Grille Ingénieurs ADM",
+        "es": "Escala de Ingeniería ADM",
+        "ar": "سلم أجور المهندسين بشركة الطرق السيارة ADM"
+      },
+      "title": {
+        "en": "Smart Toll Systems, Data Engineers & Highway Infrastructure Leads",
+        "fr": "Ingénieurs Systèmes Péage Intelligent, Data & Infrastructures Autoroutières",
+        "es": "Ingenieros de Peaje Inteligente, Datos e Infraestructuras Viales",
+        "ar": "مهندسو الأداء الذكي جواز والبيانات والبنيات التحتية بالطرق السيارة (ADM)"
+      },
+      "summary": {
+        "en": "Autoroutes du Maroc (ADM) recruits IT, telemetry, and civil infrastructure engineers to modernize automated Jawaz toll corridors and smart traffic systems.",
+        "fr": "Autoroutes du Maroc (ADM) recrute des ingénieurs SI, data et génie civil pour moderniser le télépéage Jawaz et l’exploitation intelligente du réseau.",
+        "es": "Autoroutes du Maroc (ADM) contrata ingenieros de datos, telemetría y obra civil para modernizar el telepeaje Jawaz y la gestión inteligente del tráfico.",
+        "ar": "الشركة الوطنية للطرق السيارة بالمغرب (ADM) توظف مهندسي المعلوميات والبيانات والهندسة المدنية لتحديث الأداء الآلي جواز والشبكة الذكية."
+      },
+      "missions": {
+        "en": [
+          "Architect automated toll-collection, real-time traffic telemetry, and cloud data platforms.",
+          "Supervise highway pavement rehabilitation, bridges, and smart-corridor engineering works.",
+          "Enhance traveler safety and operational availability across 1,800+ km of motorways."
+        ],
+        "fr": [
+          "Concevoir les plateformes de télépéage automatisé, télémétrie trafic et data cloud.",
+          "Superviser la maintenance des chaussées, ouvrages d’art et équipements intelligents.",
+          "Améliorer la sécurité routière et la disponibilité sur plus de 1 800 km d’autoroutes."
+        ],
+        "es": [
+          "Diseñar plataformas de telepeaje automatizado, telemetría de tráfico y datos cloud.",
+          "Supervisar rehabilitación de calzadas, puentes y corredores inteligentes.",
+          "Optimizar la seguridad vial y operatividad en más de 1.800 km de autopistas."
+        ],
+        "ar": [
+          "تصميم منصات الأداء الإلكتروني جواز والقياس الفوري لحركة السير والبيانات السحابية.",
+          "الإشراف على صيانة الطرق والقناطر والتجهيزات الذكية للطرق السيارة.",
+          "تعزيز السلامة الطرقية وجاهزية شبكة تفوق 1,800 كلم."
+        ]
+      },
+      "requirements": {
+        "en": [
+          "State Engineering degree (EHTP, EMI, INPT, ENSIAS or equivalent).",
+          "2–5 years of experience in smart mobility, enterprise IT, or road infrastructure.",
+          "Strong project management and vendor coordination capabilities."
+        ],
+        "fr": [
+          "Diplôme d’Ingénieur d’État (EHTP, EMI, INPT, ENSIAS ou équivalent).",
+          "2 à 5 ans d’expérience en mobilité intelligente, SI ou infrastructures routières.",
+          "Excellentes aptitudes en gestion de projet et pilotage de prestataires."
+        ],
+        "es": [
+          "Ingeniería Estatal (EHTP, EMI, INPT, ENSIAS o equivalente).",
+          "2 a 5 años de experiencia en movilidad inteligente, TI empresarial o infraestructuras.",
+          "Sólida capacidad de gestión de proyectos y coordinación de proveedores."
+        ],
+        "ar": [
+          "دبلوم مهندس دولة (EHTP، EMI، INPT، ENSIAS أو ما يعادلها).",
+          "خبرة من 2 إلى 5 سنوات في التنقل الذكي أو أنظمة المعلومات أو البنيات الطرقية.",
+          "مهارات عالية في إدارة المشاريع وتتبع المزودين."
+        ]
+      },
+      "benefits": {
+        "en": [
+          "National smart-infrastructure leader",
+          "Comprehensive family healthcare & bonus",
+          "Executive engineering training"
+        ],
+        "fr": [
+          "Acteur national de référence en infrastructures",
+          "Mutuelle famille complète et primes annuelles",
+          "Formation continue d’excellence"
+        ],
+        "es": [
+          "Líder nacional en infraestructuras inteligentes",
+          "Seguro médico familiar y primas anuales",
+          "Formación ejecutiva en ingeniería"
+        ],
+        "ar": [
+          "شركة وطنية رائدة في البنيات الذكية",
+          "تغطية صحية عائلية شاملة ومكافآت سنوية",
+          "تكوين هندسي مستمر عالي المستوى"
+        ]
+      }
+    }
+  ]
+}

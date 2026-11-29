@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Visago Design System Tokens
+   Brand palette derived directly from the official Visago VG monogram:
+   - Electric Cobalt Blue (#007BFF → #0052D4)
+   - Deep Midnight Navy (#082454 / #051E48)
+   Built with logical properties and WCAG 2.1 AA+ contrast ratios.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand Palette */
+  --brand-navy-950: #041533;
+  --brand-navy-900: #082454;
+  --brand-navy-800: #0F316E;
+  --brand-navy-700: #17408A;
+
+  --brand-blue-700: #0047BA;
+  --brand-blue-600: #005CE6;
+  --brand-blue-500: #007BFF;
+  --brand-blue-400: #3395FF;
+  --brand-blue-100: #E6F1FF;
+  --brand-blue-50: #F2F7FF;
+
+  /* Surfaces & Neutrals */
+  --surface-canvas: #F6F8FC;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-subtle: #EEF3FA;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+
+  /* Ink / Text (WCAG AA+ >= 4.5:1 on light surfaces) */
+  --ink-primary: #071938;
+  --ink-secondary: #3B4C68;
+  --ink-muted: #5A6B86;
+  --ink-inverse: #FFFFFF;
+
+  /* Borders */
+  --border-subtle: #E1E8F2;
+  --border-strong: #C5D3E6;
+  --border-focus: #0066F5;
+
+  /* Semantic Status Colors */
+  --status-emerald-bg: #ECFDF5;
+  --status-emerald-ink: #047857;
+  --status-emerald-border: #A7F3D0;
+
+  --status-amber-bg: #FFFBEB;
+  --status-amber-ink: #B45309;
+  --status-amber-border: #FDE68A;
+
+  --status-rose-bg: #FEF2F2;
+  --status-rose-ink: #B91C1C;
+  --status-rose-border: #FECACA;
+
+  --status-indigo-bg: #EEF2FF;
+  --status-indigo-ink: #3730A3;
+  --status-indigo-border: #C7D2FE;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: clamp(2rem, 3.8vw, 3.125rem);
+
+  /* Spacing Scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(8, 36, 84, 0.05);
+  --shadow-sm: 0 2px 8px rgba(8, 36, 84, 0.06), 0 1px 2px rgba(8, 36, 84, 0.04);
+  --shadow-md: 0 10px 28px rgba(8, 36, 84, 0.09), 0 2px 6px rgba(8, 36, 84, 0.04);
+  --shadow-lg: 0 22px 48px rgba(4, 21, 51, 0.14), 0 4px 14px rgba(8, 36, 84, 0.06);
+  --shadow-blue: 0 10px 24px rgba(0, 102, 245, 0.24);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 240ms var(--ease-out);
+  --transition-slow: 380ms var(--ease-out);
+
+  /* Layout */
+  --container-max: 1320px;
+  --header-height: 76px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-canvas: #061024;
+  --surface-card: #0C1B38;
+  --surface-elevated: #112449;
+  --surface-subtle: #13284F;
+  --surface-glass: rgba(8, 22, 49, 0.88);
+
+  --ink-primary: #F1F6FF;
+  --ink-secondary: #B9C8E4;
+  --ink-muted: #8FA4C7;
+  --ink-inverse: #041533;
+
+  --border-subtle: rgba(148, 178, 226, 0.16);
+  --border-strong: rgba(148, 178, 226, 0.3);
+  --border-focus: #4DA3FF;
+
+  --brand-blue-100: rgba(0, 123, 255, 0.18);
+  --brand-blue-50: rgba(0, 123, 255, 0.1);
+
+  --status-emerald-bg: rgba(16, 185, 129, 0.14);
+  --status-emerald-ink: #6EE7B7;
+  --status-emerald-border: rgba(16, 185, 129, 0.3);
+
+  --status-amber-bg: rgba(245, 158, 11, 0.14);
+  --status-amber-ink: #FCD34D;
+  --status-amber-border: rgba(245, 158, 11, 0.3);
+
+  --status-rose-bg: rgba(239, 68, 68, 0.15);
+  --status-rose-ink: #FCA5A5;
+  --status-rose-border: rgba(239, 68, 68, 0.32);
+
+  --status-indigo-bg: rgba(99, 102, 241, 0.16);
+  --status-indigo-ink: #C7D2FE;
+  --status-indigo-border: rgba(129, 140, 248, 0.32);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
