@@ -22,6 +22,105 @@ export const NAV_ITEMS = [
 export function initSharedShell({ activePage, pageTitleKey, onLocaleChange }) {
   let locale = detectInitialLocale();
   let theme = window.localStorage.getItem(STORAGE_THEME) || 'light';
+  let siteConfig = null;
+
+  function esc(v) {
+    return String(v ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function safeHref(u) {
+    const s = String(u ?? '').trim();
+    return /^(https?:\/\/|mailto:|tel:|\/|\.\/)/i.test(s) ? s : '';
+  }
+
+  function locField(f) {
+    if (!f) return '';
+    if (typeof f === 'string') return f;
+    return f[locale] || f.ar || f.en || f.fr || '';
+  }
+
+  function applyGlobalConfig() {
+    if (!siteConfig) return;
+    if (siteConfig.theme?.brandBlue && /^#[0-9a-fA-F]{6}$/.test(siteConfig.theme.brandBlue)) {
+      document.documentElement.style.setProperty('--brand-blue-500', siteConfig.theme.brandBlue);
+      document.documentElement.style.setProperty('--brand-blue-600', siteConfig.theme.brandBlue);
+    }
+    if (siteConfig.theme?.brandNavy && /^#[0-9a-fA-F]{6}$/.test(siteConfig.theme.brandNavy)) {
+      document.documentElement.style.setProperty('--brand-navy-900', siteConfig.theme.brandNavy);
+    }
+
+    const existingBar = document.getElementById('site-announcement-bar');
+    const annText = siteConfig.announcement?.enabled ? locField(siteConfig.announcement.text) : '';
+    if (annText) {
+      let bar = existingBar;
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'site-announcement-bar';
+        document.body.prepend(bar);
+      }
+      const style = ['emerald', 'amber', 'rose'].includes(siteConfig.announcement.style)
+        ? ` site-announcement-bar--${siteConfig.announcement.style}`
+        : '';
+      bar.className = `site-announcement-bar${style}`;
+      const href = safeHref(siteConfig.announcement.link);
+      bar.innerHTML = href
+        ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(annText)}</a>`
+        : esc(annText);
+    } else if (existingBar) {
+      existingBar.remove();
+    }
+
+    if (siteConfig.brandName) {
+      document.querySelectorAll('.brand-name').forEach((el) => {
+        el.textContent = siteConfig.brandName;
+      });
+    }
+    if (siteConfig.brandLogo) {
+      document.querySelectorAll('.brand-logo-wrap img').forEach((img) => {
+        img.src = siteConfig.brandLogo.startsWith('http') || siteConfig.brandLogo.startsWith('./')
+          ? siteConfig.brandLogo
+          : `./${siteConfig.brandLogo}`;
+      });
+    }
+    const footerBrandCol = document.querySelector('.footer-brand-row')?.parentElement;
+    if (footerBrandCol) {
+      const tagline = locField(siteConfig.footer?.tagline);
+      const p = footerBrandCol.querySelector('p');
+      if (tagline && p) p.textContent = tagline;
+
+      let socialsWrap = footerBrandCol.querySelector('.footer-socials');
+      const socials = siteConfig.footer?.socials || {};
+      const entries = [
+        ['LinkedIn', socials.linkedin],
+        ['Facebook', socials.facebook],
+        ['Instagram', socials.instagram],
+        ['WhatsApp', socials.whatsapp],
+        ['Telegram', socials.telegram],
+        ['Email', siteConfig.footer?.contactEmail ? `mailto:${siteConfig.footer.contactEmail}` : ''],
+      ].filter(([, href]) => safeHref(href));
+
+      if (entries.length) {
+        if (!socialsWrap) {
+          socialsWrap = document.createElement('div');
+          socialsWrap.className = 'footer-socials';
+          footerBrandCol.appendChild(socialsWrap);
+        }
+        socialsWrap.innerHTML = entries
+          .map(
+            ([label, href]) =>
+              `<a class="footer-social-link" href="${esc(safeHref(href))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
+          )
+          .join('');
+      } else if (socialsWrap) {
+        socialsWrap.remove();
+      }
+    }
+  }
 
   function getSavedCount() {
     try {
@@ -226,10 +325,21 @@ export function initSharedShell({ activePage, pageTitleKey, onLocaleChange }) {
     }
 
     applyTheme();
+    applyGlobalConfig();
   }
 
   renderHeaderFooter();
   onLocaleChange?.(locale);
+
+  fetch('./data/site-config.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((cfg) => {
+      if (cfg) {
+        siteConfig = cfg;
+        applyGlobalConfig();
+      }
+    })
+    .catch(() => {});
 
   return {
     getLocale: () => locale,

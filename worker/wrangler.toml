@@ -1,0 +1,9 @@
+name = "visago-admin-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_OWNER = "dimaannonce10-alt"
+GITHUB_REPO = "visago"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGINS = "https://dimaannonce10-alt.github.io"

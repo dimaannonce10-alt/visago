@@ -1,0 +1,108 @@
+{
+  "brandName": "Visago",
+  "brandLogo": "assets/visago-logo.png",
+  "heroImage": "assets/images/hero-careers.jpg",
+  "adminApiUrl": "",
+  "theme": {
+    "brandBlue": "#007BFF",
+    "brandNavy": "#082454",
+    "defaultMode": "light",
+    "defaultLocale": "ar"
+  },
+  "announcement": {
+    "enabled": false,
+    "style": "brand",
+    "link": "",
+    "text": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    }
+  },
+  "hero": {
+    "eyebrow": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "titleStart": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "titleAccent": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "subtitle": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "captionTitle": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "captionSub": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    }
+  },
+  "seo": {
+    "title": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "description": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    }
+  },
+  "sectors": {
+    "international": "assets/images/sector-international.jpg",
+    "public": "assets/images/sector-public.jpg",
+    "tech": "assets/images/sector-tech.jpg",
+    "healthcare": "assets/images/sector-healthcare.jpg"
+  },
+  "quickSearches": {
+    "ar": ["كندا", "مهندس", "الصحة", "PFE", "لوكسمبورغ", "OCP"],
+    "fr": ["Canada EIMT", "Ingénieur", "Santé", "Stage PFE", "Luxembourg", "OCP"],
+    "en": ["Canada LMIA", "Engineer", "Ministry of Health", "Stage PFE", "Luxembourg", "OCP"],
+    "es": ["Canadá LMIA", "Ingeniero", "Salud", "Prácticas PFE", "Luxemburgo", "OCP"]
+  },
+  "visibility": {
+    "showSectors": true,
+    "showCalculator": true,
+    "showQuickSearches": true
+  },
+  "footer": {
+    "tagline": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "contactEmail": "",
+    "socials": {
+      "linkedin": "",
+      "facebook": "",
+      "instagram": "",
+      "whatsapp": "",
+      "telegram": ""
+    }
+  }
+}

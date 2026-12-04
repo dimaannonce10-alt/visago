@@ -1,0 +1,13 @@
+# Visago Studio (local publisher app, mobile source projects & secrets — never push to public GitHub Pages)
+studio/
+Visago Studio.app/
+VisagoStudio-iOS/
+VisagoStudio-Android/
+Open Visago Studio.command
+*.command
+.studio-secrets.json
+
+# OS & Python
+.DS_Store
+__pycache__/
+*.pyc

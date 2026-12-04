@@ -69,6 +69,7 @@ const state = {
   theme: window.localStorage.getItem(STORAGE_KEYS.theme) || 'light',
   jobs: [],
   meta: { lastSynced: '2026-11-29', source: 'Visago Career Network' },
+  siteConfig: null,
   filters: {
     query: '',
     location: 'all',
@@ -109,6 +110,66 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+function safeHref(url) {
+  const s = String(url ?? '').trim();
+  if (!s) return '';
+  if (/^(https?:\/\/|mailto:|tel:|\/|\.\/)/i.test(s)) return s;
+  return '';
+}
+
+function formatInlineRich(text) {
+  let out = escapeHtml(text);
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+    const clean = safeHref(href.replaceAll('&amp;', '&'));
+    if (!clean) return label;
+    return `<a href="${escapeHtml(clean)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  });
+  return out;
+}
+
+function renderSafeRichText(raw) {
+  if (!raw || !String(raw).trim()) return '';
+  const lines = String(raw).split(/\r?\n/);
+  const blocks = [];
+  let listItems = [];
+
+  const flushList = () => {
+    if (listItems.length) {
+      blocks.push(`<ul>${listItems.map((li) => `<li>${formatInlineRich(li)}</li>`).join('')}</ul>`);
+      listItems = [];
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList();
+      continue;
+    }
+    if (/^[-*•]\s+/.test(line)) {
+      listItems.push(line.replace(/^[-*•]\s+/, ''));
+      continue;
+    }
+    flushList();
+    if (line.startsWith('### ')) {
+      blocks.push(`<h5>${formatInlineRich(line.slice(4))}</h5>`);
+    } else if (line.startsWith('## ')) {
+      blocks.push(`<h4>${formatInlineRich(line.slice(3))}</h4>`);
+    } else if (line.startsWith('> ')) {
+      blocks.push(`<blockquote>${formatInlineRich(line.slice(2))}</blockquote>`);
+    } else {
+      blocks.push(`<p>${formatInlineRich(line)}</p>`);
+    }
+  }
+  flushList();
+  return blocks.join('');
+}
+
+function getVisibleJobs() {
+  return state.jobs.filter((job) => !job.status || job.status === 'published');
+}
+
 function loc(field) {
   if (!field) return '';
   if (typeof field === 'string') return field;
@@ -126,7 +187,7 @@ function matchesCategory(job, category) {
 
 function getFilteredJobs() {
   const q = state.filters.query.trim().toLowerCase();
-  const filtered = state.jobs.filter((job) => {
+  const filtered = getVisibleJobs().filter((job) => {
     if (!matchesCategory(job, state.filters.category)) return false;
     if (state.filters.visaOnly && !job.visaSponsored) return false;
     if (state.filters.location !== 'all' && job.locationKey !== state.filters.location) return false;
@@ -166,7 +227,11 @@ function getFilteredJobs() {
   } else if (state.filters.sort === 'positions') {
     sorted.sort((a, b) => (b.positions || 0) - (a.positions || 0));
   } else {
-    sorted.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+    sorted.sort((a, b) => {
+      const featDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      if (featDiff !== 0) return featDiff;
+      return (b.publishedAt || '').localeCompare(a.publishedAt || '');
+    });
   }
 
   return sorted;
@@ -225,18 +290,153 @@ function applyStaticI18n() {
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === state.locale));
   });
+
+  applySiteConfig();
+}
+
+function applySiteConfig() {
+  const cfg = state.siteConfig;
+  if (!cfg) return;
+
+  // Theme brand colors
+  if (cfg.theme?.brandBlue && /^#[0-9a-fA-F]{6}$/.test(cfg.theme.brandBlue)) {
+    document.documentElement.style.setProperty('--brand-blue-500', cfg.theme.brandBlue);
+    document.documentElement.style.setProperty('--brand-blue-600', cfg.theme.brandBlue);
+  }
+  if (cfg.theme?.brandNavy && /^#[0-9a-fA-F]{6}$/.test(cfg.theme.brandNavy)) {
+    document.documentElement.style.setProperty('--brand-navy-900', cfg.theme.brandNavy);
+  }
+
+  // SEO title & description overrides
+  const seoTitle = loc(cfg.seo?.title);
+  if (seoTitle) document.title = seoTitle;
+  const seoDesc = loc(cfg.seo?.description);
+  if (seoDesc) {
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', seoDesc);
+  }
+
+  // Announcement bar
+  const existingBar = document.getElementById('site-announcement-bar');
+  const annText = cfg.announcement?.enabled ? loc(cfg.announcement.text) : '';
+  if (annText) {
+    let bar = existingBar;
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'site-announcement-bar';
+      document.body.prepend(bar);
+    }
+    const style = ['emerald', 'amber', 'rose'].includes(cfg.announcement.style)
+      ? ` site-announcement-bar--${cfg.announcement.style}`
+      : '';
+    bar.className = `site-announcement-bar${style}`;
+    const cleanLink = safeHref(cfg.announcement.link);
+    if (cleanLink) {
+      bar.innerHTML = `<a href="${escapeHtml(cleanLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(annText)}</a>`;
+    } else {
+      bar.textContent = annText;
+    }
+  } else if (existingBar) {
+    existingBar.remove();
+  }
+
+  // Brand name & logos
+  if (cfg.brandName) {
+    document.querySelectorAll('.brand-name').forEach((el) => {
+      el.textContent = cfg.brandName;
+    });
+  }
+  if (cfg.brandLogo) {
+    document.querySelectorAll('.brand-logo-wrap img, .hero-logo-badge img').forEach((img) => {
+      img.src = cfg.brandLogo;
+    });
+  }
+
+  // Hero visual image
+  if (cfg.heroImage) {
+    const heroImg = document.querySelector('.hero-visual-img');
+    if (heroImg) heroImg.src = cfg.heroImage;
+  }
+
+  // Optional Hero copy overrides
+  const heroMap = [
+    ['[data-i18n="hero.eyebrow"]', cfg.hero?.eyebrow],
+    ['[data-i18n="hero.title.start"]', cfg.hero?.titleStart],
+    ['[data-i18n="hero.title.accent"]', cfg.hero?.titleAccent],
+    ['[data-i18n="hero.subtitle"]', cfg.hero?.subtitle],
+    ['[data-i18n="hero.visual.captionTitle"]', cfg.hero?.captionTitle],
+    ['[data-i18n="hero.visual.captionSub"]', cfg.hero?.captionSub],
+  ];
+  heroMap.forEach(([selector, field]) => {
+    const val = loc(field);
+    if (val) {
+      const el = document.querySelector(selector);
+      if (el) el.textContent = val;
+    }
+  });
+
+  // Section visibility toggles
+  const sectorsSec = document.getElementById('sectors');
+  if (sectorsSec && cfg.visibility && typeof cfg.visibility.showSectors === 'boolean') {
+    sectorsSec.hidden = !cfg.visibility.showSectors;
+  }
+  const calcSec = document.getElementById('salary-simulator');
+  if (calcSec && cfg.visibility && typeof cfg.visibility.showCalculator === 'boolean') {
+    calcSec.hidden = !cfg.visibility.showCalculator;
+  }
+  const quickRow = document.getElementById('quick-tags-list')?.closest('.quick-tags-row');
+  if (quickRow && cfg.visibility && typeof cfg.visibility.showQuickSearches === 'boolean') {
+    quickRow.hidden = !cfg.visibility.showQuickSearches;
+  }
+
+  // Footer tagline & social links
+  const footerTagline = loc(cfg.footer?.tagline);
+  if (footerTagline) {
+    const el = document.querySelector('[data-i18n="footer.tagline"]');
+    if (el) el.textContent = footerTagline;
+  }
+  const footerBrandCol = document.querySelector('.footer-brand-row')?.parentElement;
+  if (footerBrandCol) {
+    let socialsWrap = footerBrandCol.querySelector('.footer-socials');
+    const socials = cfg.footer?.socials || {};
+    const socialEntries = [
+      ['LinkedIn', socials.linkedin],
+      ['Facebook', socials.facebook],
+      ['Instagram', socials.instagram],
+      ['WhatsApp', socials.whatsapp],
+      ['Telegram', socials.telegram],
+      ['Email', cfg.footer?.contactEmail ? `mailto:${cfg.footer.contactEmail}` : ''],
+    ].filter(([, href]) => safeHref(href));
+
+    if (socialEntries.length) {
+      if (!socialsWrap) {
+        socialsWrap = document.createElement('div');
+        socialsWrap.className = 'footer-socials';
+        footerBrandCol.appendChild(socialsWrap);
+      }
+      socialsWrap.innerHTML = socialEntries
+        .map(
+          ([label, href]) =>
+            `<a class="footer-social-link" href="${escapeHtml(safeHref(href))}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+        )
+        .join('');
+    } else if (socialsWrap) {
+      socialsWrap.remove();
+    }
+  }
 }
 
 function renderHeroStats() {
-  const totalSeats = state.jobs.reduce((acc, j) => acc + (j.positions || 1), 0);
-  const totalVisa = state.jobs.filter((j) => j.visaSponsored).length;
+  const visible = getVisibleJobs();
+  const totalSeats = visible.reduce((acc, j) => acc + (j.positions || 1), 0);
+  const totalVisa = visible.filter((j) => j.visaSponsored).length;
 
   const seatsEl = document.getElementById('stat-openings');
   const listingsEl = document.getElementById('stat-listings');
   const visaEl = document.getElementById('stat-visa');
 
   if (seatsEl) seatsEl.textContent = `${formatNumber(state.locale, totalSeats)}+`;
-  if (listingsEl) listingsEl.textContent = formatNumber(state.locale, state.jobs.length);
+  if (listingsEl) listingsEl.textContent = formatNumber(state.locale, visible.length);
   if (visaEl) visaEl.textContent = formatNumber(state.locale, totalVisa);
 
   const syncDateEl = document.getElementById('footer-sync-date');
@@ -246,7 +446,11 @@ function renderHeroStats() {
 function renderQuickSearches() {
   const container = document.getElementById('quick-tags-list');
   if (!container) return;
-  const terms = QUICK_SEARCH_TERMS[state.locale] || QUICK_SEARCH_TERMS.en;
+  const customTerms = state.siteConfig?.quickSearches?.[state.locale];
+  const terms =
+    Array.isArray(customTerms) && customTerms.length
+      ? customTerms
+      : QUICK_SEARCH_TERMS[state.locale] || QUICK_SEARCH_TERMS.en;
   container.innerHTML = terms
     .map(
       (term) =>
@@ -315,12 +519,14 @@ function renderSectors() {
   const grid = document.getElementById('sectors-grid');
   if (!grid) return;
 
+  const visible = getVisibleJobs();
   grid.innerHTML = SECTOR_CARDS.map((card) => {
-    const count = state.jobs.filter((j) => matchesCategory(j, card.id)).length;
+    const count = visible.filter((j) => matchesCategory(j, card.id)).length;
+    const imgSrc = state.siteConfig?.sectors?.[card.id] || card.img;
     return `
       <button type="button" class="sector-card" data-sector-pick="${card.id}">
         <div class="sector-card-media">
-          <img src="${card.img}" alt="${escapeHtml(t(state.locale, card.titleKey))}" loading="lazy" />
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(t(state.locale, card.titleKey))}" loading="lazy" />
           <span class="sector-count-pill">${formatNumber(state.locale, count)}</span>
         </div>
         <div class="sector-card-body">
@@ -340,8 +546,9 @@ function renderCategoryTabs() {
   const tabsEl = document.getElementById('category-tabs');
   if (!tabsEl) return;
 
+  const visible = getVisibleJobs();
   tabsEl.innerHTML = CATEGORIES.map((cat) => {
-    const count = state.jobs.filter((j) => matchesCategory(j, cat.id)).length;
+    const count = visible.filter((j) => matchesCategory(j, cat.id)).length;
     const isSelected = state.filters.category === cat.id;
     return `
       <button
@@ -401,13 +608,22 @@ function renderJobs() {
         ? formatCivilDate(state.locale, job.deadline)
         : t(state.locale, 'card.rolling');
 
+      const avatarHtml = job.logo
+        ? `<div class="org-avatar org-avatar--logo"><img src="${escapeHtml(job.logo)}" alt="${escapeHtml(job.organization)}" loading="lazy" /></div>`
+        : `<div class="org-avatar" style="background: ${escapeHtml(job.brandHue || '#082454')};" aria-hidden="true">${escapeHtml(job.organizationShort)}</div>`;
+
+      const coverHtml = job.image
+        ? `<div class="job-card-cover"><img src="${escapeHtml(job.image)}" alt="${escapeHtml(loc(job.title))}" loading="lazy" /></div>`
+        : '';
+
+      const featuredLabel = state.locale === 'ar' ? 'مميز' : state.locale === 'fr' ? 'À la une' : state.locale === 'es' ? 'Destacado' : 'Featured';
+
       return `
         <article class="job-card" data-job-card="${escapeHtml(job.id)}">
+          ${coverHtml}
           <div class="job-card-top">
             <div class="org-lockup">
-              <div class="org-avatar" style="background: ${escapeHtml(job.brandHue || '#082454')};" aria-hidden="true">
-                ${escapeHtml(job.organizationShort)}
-              </div>
+              ${avatarHtml}
               <div class="org-info">
                 <div class="org-name" title="${escapeHtml(job.organization)}">${escapeHtml(job.organization)}</div>
                 <div class="job-source-tag">${escapeHtml(job.sourceTag)} · ${escapeHtml(formatRelativeDays(state.locale, job.publishedAt))}</div>
@@ -434,6 +650,8 @@ function renderJobs() {
           <p class="job-summary">${escapeHtml(loc(job.summary))}</p>
 
           <div class="badge-row">
+            ${job.featured ? `<span class="badge badge-featured">★ ${escapeHtml(featuredLabel)}</span>` : ''}
+            ${loc(job.customBadge) ? `<span class="badge badge-custom">${escapeHtml(loc(job.customBadge))}</span>` : ''}
             <span class="badge badge-blue">${escapeHtml(loc(job.contract))}</span>
             ${job.visaSponsored
           ? `<span class="badge badge-emerald">${escapeHtml(t(state.locale, 'card.visaSponsored'))}</span>`
@@ -505,11 +723,49 @@ function renderJobDetailDrawer() {
     ? formatCivilDate(state.locale, job.deadline)
     : t(state.locale, 'card.rolling');
 
+  const drawerAvatarHtml = job.logo
+    ? `<div class="org-avatar org-avatar--logo" style="width: 52px; height: 52px;"><img src="${escapeHtml(job.logo)}" alt="${escapeHtml(job.organization)}" /></div>`
+    : `<div class="org-avatar" style="background: ${escapeHtml(job.brandHue || '#082454')}; width: 52px; height: 52px; font-size: 0.95rem;">${escapeHtml(job.organizationShort)}</div>`;
+
+  const drawerCoverHtml = job.image
+    ? `<div class="job-drawer-cover"><img src="${escapeHtml(job.image)}" alt="${escapeHtml(loc(job.title))}" /></div>`
+    : '';
+
+  const bodyText = loc(job.body);
+  const bodyHtml = bodyText ? `<div class="job-body-text">${renderSafeRichText(bodyText)}</div>` : '';
+
+  const customSectionsHtml = Array.isArray(job.customSections)
+    ? job.customSections
+        .map((sec) => {
+          const heading = loc(sec.title);
+          const contentText = loc(sec.content);
+          if (!heading && !contentText) return '';
+          return `
+            <div class="job-custom-section">
+              ${heading ? `<h3 class="detail-section-title">${escapeHtml(heading)}</h3>` : ''}
+              ${contentText ? `<div class="job-body-text">${renderSafeRichText(contentText)}</div>` : ''}
+            </div>
+          `;
+        })
+        .join('')
+    : '';
+
+  const galleryHtml =
+    Array.isArray(job.gallery) && job.gallery.length
+      ? `<div class="job-gallery">${job.gallery
+          .filter(Boolean)
+          .map((src) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(loc(job.title))}" loading="lazy" />`)
+          .join('')}</div>`
+      : '';
+
+  const missionsArr = loc(job.missions) || [];
+  const requirementsArr = loc(job.requirements) || [];
+  const benefitsArr = loc(job.benefits) || [];
+
   content.innerHTML = `
+    ${drawerCoverHtml}
     <div class="org-lockup" style="margin-block-end: var(--space-4);">
-      <div class="org-avatar" style="background: ${escapeHtml(job.brandHue)}; width: 52px; height: 52px; font-size: 0.95rem;">
-        ${escapeHtml(job.organizationShort)}
-      </div>
+      ${drawerAvatarHtml}
       <div class="org-info">
         <div class="org-name" style="font-size: var(--text-sm);">${escapeHtml(job.organization)}</div>
         <div class="job-source-tag">${escapeHtml(job.sourceTag)}</div>
@@ -555,33 +811,45 @@ function renderJobDetailDrawer() {
 
     <h3 class="detail-section-title">${escapeHtml(t(state.locale, 'detail.overview'))}</h3>
     <p style="margin: 0; font-size: var(--text-sm); color: var(--ink-secondary);">${escapeHtml(loc(job.summary))}</p>
+    ${bodyHtml}
+    ${galleryHtml}
+    ${customSectionsHtml}
 
-    <h3 class="detail-section-title">${escapeHtml(t(state.locale, 'detail.missions'))}</h3>
-    <ul class="detail-list">
-      ${(loc(job.missions) || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-    </ul>
+    ${
+      missionsArr.length
+        ? `<h3 class="detail-section-title">${escapeHtml(t(state.locale, 'detail.missions'))}</h3>
+           <ul class="detail-list">${missionsArr.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+        : ''
+    }
 
-    <h3 class="detail-section-title">${escapeHtml(t(state.locale, 'detail.requirements'))}</h3>
-    <ul class="detail-list">
-      ${(loc(job.requirements) || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-    </ul>
+    ${
+      requirementsArr.length
+        ? `<h3 class="detail-section-title">${escapeHtml(t(state.locale, 'detail.requirements'))}</h3>
+           <ul class="detail-list">${requirementsArr.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+        : ''
+    }
 
-    <h3 class="detail-section-title">${escapeHtml(t(state.locale, 'detail.benefits'))}</h3>
-    <div class="perk-pills">
-      ${(loc(job.benefits) || []).map((b) => `<span class="badge badge-neutral">${escapeHtml(b)}</span>`).join('')}
-    </div>
+    ${
+      benefitsArr.length
+        ? `<h3 class="detail-section-title">${escapeHtml(t(state.locale, 'detail.benefits'))}</h3>
+           <div class="perk-pills">${benefitsArr.map((b) => `<span class="badge badge-neutral">${escapeHtml(b)}</span>`).join('')}</div>`
+        : ''
+    }
 
     <p style="margin-block-start: var(--space-6); font-size: 0.78rem; color: var(--ink-muted);">
       ${escapeHtml(t(state.locale, 'detail.sourceNote'))}
     </p>
   `;
 
+  const applyHref = safeHref(job.sourceUrl) || (job.applyEmail ? `mailto:${job.applyEmail}` : '#');
+  const applyLabel = loc(job.ctaLabel) || t(state.locale, 'detail.cta.apply');
+
   footer.innerHTML = `
     <button type="button" class="btn btn-primary" style="flex: 1;" id="open-checklist-btn">
       ${escapeHtml(t(state.locale, 'detail.cta.quickPrep'))}
     </button>
-    <a href="${escapeHtml(job.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy" style="flex: 1;">
-      ${escapeHtml(t(state.locale, 'detail.cta.apply'))}
+    <a href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy" style="flex: 1;">
+      ${escapeHtml(applyLabel)}
     </a>
     <button type="button" class="btn btn-outline" id="detail-bookmark-btn">
       ${escapeHtml(t(state.locale, isSaved ? 'card.saved' : 'card.save'))}
@@ -1058,13 +1326,20 @@ function bindEvents() {
 async function init() {
   bindEvents();
   try {
-    const response = await fetch('./data/jobs.json', { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
-    state.jobs = payload.jobs || [];
-    state.meta = payload.meta || state.meta;
+    const [jobsRes, cfgRes] = await Promise.all([
+      fetch('./data/jobs.json', { cache: 'no-cache' }),
+      fetch('./data/site-config.json', { cache: 'no-cache' }).catch(() => null),
+    ]);
+    if (jobsRes && jobsRes.ok) {
+      const payload = await jobsRes.json();
+      state.jobs = payload.jobs || [];
+      state.meta = payload.meta || state.meta;
+    }
+    if (cfgRes && cfgRes.ok) {
+      state.siteConfig = await cfgRes.json();
+    }
   } catch (err) {
-    console.error('Failed to load jobs.json:', err);
+    console.error('Failed to load site data:', err);
   }
 
   // Deep-link support (?job=...)

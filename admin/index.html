@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Visago Admin — Site Control &amp; Job Link Scraper</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- =================================================================== -->
+  <!-- LOGIN GATE                                                          -->
+  <!-- =================================================================== -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="../assets/visago-logo.png" alt="Visago" class="auth-logo" />
+        <div>
+          <h1>Visago Admin</h1>
+          <p class="muted">Full Website Control &amp; Smart Job Link Scraper</p>
+        </div>
+      </div>
+
+      <div class="auth-mode-banner" id="auth-local-banner" hidden>
+        <div>
+          <strong>Local Server Detected</strong>
+          <p class="muted">You're running locally. Sign in instantly to test &amp; edit local files.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-local-connect">Enter Local Admin</button>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-auth-tab="direct" role="tab" aria-selected="true">
+          Direct GitHub (No Backend)
+        </button>
+        <button type="button" class="auth-tab" data-auth-tab="worker" role="tab" aria-selected="false">
+          Cloudflare Worker
+        </button>
+      </div>
+
+      <!-- TAB 1: DIRECT GITHUB MODE (DEFAULT, ZERO EXTRA ACCOUNTS) -->
+      <form id="direct-login-form" class="stack-md">
+        <div class="form-grid-2">
+          <label class="field">
+            <span>GitHub Repo (owner/repo)</span>
+            <input type="text" id="direct-repo" class="input" value="dimaannonce10-alt/visago" required />
+          </label>
+          <label class="field">
+            <span>Branch</span>
+            <input type="text" id="direct-branch" class="input" value="main" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>GitHub Personal Access Token</span>
+          <input
+            type="password"
+            id="direct-token"
+            class="input"
+            placeholder="github_pat_... or ghp_..."
+            autocomplete="current-password"
+            required
+          />
+          <small class="field-hint">Stored only in this browser — never uploaded. Works on any phone or computer.</small>
+        </label>
+
+        <label class="check-chip" style="align-self:flex-start;">
+          <input type="checkbox" id="direct-remember" checked />
+          <span>Stay signed in on this device</span>
+        </label>
+
+        <div class="auth-error" id="direct-login-error" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="btn-direct-submit">
+          Sign In with GitHub Token
+        </button>
+      </form>
+
+      <!-- TAB 2: CLOUDFLARE WORKER MODE (OPTIONAL) -->
+      <form id="login-form" class="stack-md" hidden>
+        <label class="field">
+          <span>Admin Backend API URL (Cloudflare Worker)</span>
+          <input
+            type="url"
+            id="login-api-url"
+            class="input"
+            placeholder="https://visago-admin-api.yourname.workers.dev"
+            required
+          />
+          <small class="field-hint">Optional: only needed if you deployed <code>worker/</code> on Cloudflare.</small>
+        </label>
+
+        <label class="field">
+          <span>Admin Password</span>
+          <input
+            type="password"
+            id="login-password"
+            class="input"
+            placeholder="Enter your admin password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+
+        <div class="auth-error" id="login-error" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="btn-login-submit">
+          Sign In to Worker Backend
+        </button>
+      </form>
+
+      <details class="setup-accordion">
+        <summary>How to create your GitHub Token (takes 30 seconds)</summary>
+        <ol class="setup-steps">
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;">GitHub → New Fine-Grained Token ↗</a>.</li>
+          <li>Under <strong>Repository access</strong>, select <strong>Only select repositories → <code>visago</code></strong>.</li>
+          <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents → Read and write</strong>.</li>
+          <li>Click <strong>Generate token</strong>, paste it above, and sign in!</li>
+        </ol>
+      </details>
+
+      <div class="auth-footer">
+        <a href="../index.html" class="link-muted">← Back to Visago Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MAIN ADMIN SHELL                                                    -->
+  <!-- =================================================================== -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="admin-sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img src="../assets/visago-logo.png" alt="Visago" class="sidebar-logo" />
+          <div>
+            <div class="sidebar-title">Visago Admin</div>
+            <div class="sidebar-sub" id="sidebar-mode-label">Live CMS</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn mobile-only" id="btn-close-sidebar" aria-label="Close menu">✕</button>
+      </div>
+
+      <button type="button" class="btn-scrape-cta" data-nav="scraper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Paste Job Link &amp; Scrape</span>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <button type="button" class="nav-item is-active" data-nav="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="posts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Posts &amp; Jobs</span>
+          <span class="nav-pill" id="nav-count-posts">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="scholarships">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Scholarships</span>
+          <span class="nav-pill" id="nav-count-scholarships">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="site">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Full Site Control</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="media">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <span>Media Library</span>
+          <span class="nav-pill" id="nav-count-media">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" target="_blank" rel="noopener" class="btn btn-outline btn-full" id="link-open-site">
+          <span>Open Website ↗</span>
+        </a>
+        <button type="button" class="btn btn-ghost btn-full" id="btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btn-open-sidebar" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+            <p class="topbar-sub" id="topbar-subtitle">Overview &amp; quick publishing</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="sync-chip" id="sync-status-chip">Connected</span>
+          <button type="button" class="icon-btn" id="btn-refresh-state" title="Sync latest data from server">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle Dark/Light">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary" id="topbar-new-post-btn">+ New Post</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- =============================================================== -->
+        <!-- VIEW 1: DASHBOARD                                               -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-dashboard">
+          <!-- Quick Scrape Hero -->
+          <div class="card hero-scrape-card">
+            <div class="hero-scrape-text">
+              <span class="eyebrow">Instant Job Offer Importer</span>
+              <h2>Paste any job link and add it to Visago in seconds</h2>
+              <p class="muted">Supports Rekrute, Emploi.ma, Alwadifa, Dreamjob, LinkedIn, Indeed, Greenhouse, Lever, and company career pages.</p>
+            </div>
+            <form class="url-bar" id="dash-quick-scrape-form">
+              <input type="url" id="dash-quick-url" class="input input-lg" placeholder="https://www.rekrute.com/... or any job offer URL" required />
+              <button type="submit" class="btn btn-primary btn-lg">Scrape Job →</button>
+            </form>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Published Posts</span>
+              <strong class="stat-value" id="stat-published">0</strong>
+              <span class="stat-meta" id="stat-drafts">0 drafts</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Visa Sponsored</span>
+              <strong class="stat-value" id="stat-visa">0</strong>
+              <span class="stat-meta">International offers</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Urgent / Featured</span>
+              <strong class="stat-value" id="stat-featured">0</strong>
+              <span class="stat-meta">Pinned &amp; urgent</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Scholarships</span>
+              <strong class="stat-value" id="stat-scholarships">0</strong>
+              <span class="stat-meta" id="stat-last-sync">Last sync: —</span>
+            </div>
+          </div>
+
+          <!-- Recent Posts + Quick Actions -->
+          <div class="grid-2-asym">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Recent Posts</h3>
+                  <p class="muted">Click any post to customize or toggle live status</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-nav="posts">Manage All</button>
+              </div>
+              <div class="recent-list" id="dash-recent-posts"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Quick Controls</h3>
+              </div>
+              <div class="quick-actions-stack">
+                <button type="button" class="quick-action-tile" id="qa-new-post">
+                  <strong>+ Create Custom Post</strong>
+                  <span>Build a post from scratch with custom sections, rich text &amp; cover image</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-nav="scraper">
+                  <strong>🔗 Scrape Job Link</strong>
+                  <span>Extract title, company, salary, deadline, bullets &amp; images automatically</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-nav="site">
+                  <strong>🎨 Full Site Design &amp; Settings</strong>
+                  <span>Colors, hero, announcement bar, sections, footer socials &amp; SEO</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-nav="scholarships">
+                  <strong>🎓 Manage Scholarships</strong>
+                  <span>Add or update international &amp; Moroccan scholarship opportunities</span>
+                </button>
+              </div>
+              <div class="info-note" id="dash-repo-info"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2: SMART JOB LINK SCRAPER                                  -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-scraper" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Smart Job Link Scraper</span>
+                <h2>Paste a Job Offer or Scholarship URL</h2>
+                <p class="muted">Visago fetches the page server-side, parses structured JobPosting JSON-LD, OpenGraph, salary, deadline, missions, requirements, and images.</p>
+              </div>
+            </div>
+
+            <form class="url-bar" id="scrape-form">
+              <input type="url" id="scrape-url-input" class="input input-lg" placeholder="https://example.com/job-offer-link..." required />
+              <button type="submit" class="btn btn-primary btn-lg" id="scrape-submit-btn">Fetch &amp; Scrape</button>
+            </form>
+
+            <div class="options-row">
+              <label class="check-chip">
+                <input type="checkbox" id="opt-download-img" checked />
+                <span>Copy selected image to <code>assets/uploads/</code></span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" id="opt-auto-translate" checked />
+                <span>Auto-translate into AR / FR / EN / ES</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" id="opt-reader-fallback" checked />
+                <span>JS-site smart reader fallback</span>
+              </label>
+              <div class="inline-select">
+                <span class="muted">Save as:</span>
+                <select id="opt-dest-type" class="select select-sm">
+                  <option value="job">Job / Post (Main Board)</option>
+                  <option value="scholarship">Scholarship</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrape Result Workspace -->
+          <div id="scrape-result-panel" hidden>
+            <div class="signals-bar" id="scrape-signals-bar"></div>
+
+            <div class="grid-2-asym">
+              <div class="card">
+                <div class="card-head card-head--wrap">
+                  <div>
+                    <h3>Review &amp; Edit Scraped Data</h3>
+                    <p class="muted" id="scrape-source-meta"></p>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-outline" id="btn-scrape-to-builder">Customize in Post Builder</button>
+                    <button type="button" class="btn btn-primary" id="btn-scrape-publish">Publish Live to Site</button>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span>Job / Post Title</span>
+                    <input type="text" id="sc-title" class="input" />
+                  </label>
+                  <label class="field">
+                    <span>Organization / Company</span>
+                    <input type="text" id="sc-org" class="input" />
+                  </label>
+                  <label class="field">
+                    <span>Location</span>
+                    <input type="text" id="sc-location" class="input" />
+                  </label>
+                  <label class="field">
+                    <span>Salary / Compensation</span>
+                    <input type="text" id="sc-compensation" class="input" />
+                  </label>
+                  <label class="field">
+                    <span>Deadline (YYYY-MM-DD)</span>
+                    <input type="text" id="sc-deadline" class="input" placeholder="2026-12-31" />
+                  </label>
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="sc-category" class="select">
+                      <option value="international">International / Visa</option>
+                      <option value="public">Public / Wadifa</option>
+                      <option value="private">Private Sector</option>
+                      <option value="tech">Tech &amp; IT</option>
+                      <option value="healthcare">Healthcare</option>
+                      <option value="banking">Banking &amp; Finance</option>
+                      <option value="internship">Internship / PFE</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Contract Type</span>
+                    <input type="text" id="sc-contract" class="input" />
+                  </label>
+                  <label class="field">
+                    <span>Diploma / Level</span>
+                    <input type="text" id="sc-diploma" class="input" />
+                  </label>
+                </div>
+
+                <div class="options-row" style="margin-top: 12px;">
+                  <label class="check-chip"><input type="checkbox" id="sc-visa" /> <span>Visa Sponsored</span></label>
+                  <label class="check-chip"><input type="checkbox" id="sc-urgent" /> <span>Urgent</span></label>
+                  <label class="check-chip"><input type="checkbox" id="sc-featured" /> <span>Pin Featured</span></label>
+                  <label class="inline-select">
+                    <span class="muted">Positions:</span>
+                    <input type="number" id="sc-positions" class="input input-xs" min="1" value="1" />
+                  </label>
+                </div>
+
+                <label class="field" style="margin-top: 14px;">
+                  <span>Short Summary (shown on job card)</span>
+                  <textarea id="sc-summary" class="textarea" rows="3"></textarea>
+                </label>
+
+                <label class="field" style="margin-top: 12px;">
+                  <span>Full Description (supports ## headings, **bold**, - bullets)</span>
+                  <textarea id="sc-body" class="textarea" rows="7"></textarea>
+                </label>
+
+                <div class="form-grid-2" style="margin-top: 12px;">
+                  <label class="field">
+                    <span>Missions / Responsibilities (1 per line)</span>
+                    <textarea id="sc-missions" class="textarea" rows="4"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>Requirements / Profile (1 per line)</span>
+                    <textarea id="sc-requirements" class="textarea" rows="4"></textarea>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Scraped Images Selector -->
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Images Found on Page</h3>
+                    <p class="muted">Pick a Cover Image or Organization Logo</p>
+                  </div>
+                </div>
+
+                <div class="selected-thumbs">
+                  <div>
+                    <span class="small-label">Selected Cover</span>
+                    <div class="thumb-frame" id="sc-cover-preview"><span class="muted">None</span></div>
+                  </div>
+                  <div>
+                    <span class="small-label">Selected Logo</span>
+                    <div class="thumb-frame thumb-frame--sq" id="sc-logo-preview"><span class="muted">Auto</span></div>
+                  </div>
+                </div>
+
+                <div class="scraped-gallery" id="sc-images-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 3: POSTS & JOBS + FLEXIBLE POST BUILDER                    -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-posts" hidden>
+          <!-- List Panel -->
+          <div id="posts-list-panel">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input type="search" id="posts-search" class="input" placeholder="Search title, company, or ID..." />
+                <select id="posts-filter-status" class="select">
+                  <option value="all">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Drafts</option>
+                  <option value="hidden">Hidden</option>
+                </select>
+                <select id="posts-filter-cat" class="select">
+                  <option value="all">All Categories</option>
+                  <option value="international">International / Visa</option>
+                  <option value="public">Public / Wadifa</option>
+                  <option value="private">Private</option>
+                  <option value="tech">Tech</option>
+                  <option value="healthcare">Healthcare</option>
+                  <option value="banking">Banking</option>
+                  <option value="internship">Internship / PFE</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline" data-nav="scraper">Paste Link</button>
+                <button type="button" class="btn btn-primary" id="btn-create-post">+ Create Custom Post</button>
+              </div>
+            </div>
+
+            <div class="items-list" id="posts-list-container"></div>
+          </div>
+
+          <!-- Split Post Builder -->
+          <div id="post-editor-panel" hidden>
+            <div class="editor-bar">
+              <button type="button" class="btn btn-ghost" id="btn-back-posts">← Back to Posts</button>
+              <div class="btn-row">
+                <select id="ed-status" class="select select-sm" title="Post visibility status">
+                  <option value="published">🟢 Published (Live)</option>
+                  <option value="draft">🟡 Draft (Admin Only)</option>
+                  <option value="hidden">⚫ Hidden</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-dup-post" hidden>Duplicate</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="btn-del-post" hidden>Delete</button>
+                <button type="button" class="btn btn-primary" id="btn-save-post">Save &amp; Publish</button>
+              </div>
+            </div>
+
+            <div class="builder-split">
+              <!-- Editor Form -->
+              <form class="builder-form" id="post-editor-form">
+                <input type="hidden" id="ed-id" />
+
+                <!-- 1. Media & Brand -->
+                <div class="card">
+                  <div class="card-head">
+                    <h3>1. Cover Image, Logo &amp; Brand Style</h3>
+                  </div>
+                  <div class="media-pair">
+                    <div class="media-box">
+                      <span class="small-label">Cover Banner (optional)</span>
+                      <div class="media-preview" id="ed-cover-preview"><span class="muted">No cover image</span></div>
+                      <input type="text" id="ed-image" class="input input-sm" placeholder="assets/uploads/... or https://..." />
+                      <div class="btn-row-wrap">
+                        <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" id="ed-cover-file" hidden /></label>
+                        <button type="button" class="btn btn-outline btn-xs" id="ed-cover-lib">Library</button>
+                        <button type="button" class="btn btn-outline btn-xs" id="ed-cover-dl">Save Local</button>
+                        <button type="button" class="btn btn-ghost btn-xs" id="ed-cover-clear">Clear</button>
+                      </div>
+                    </div>
+
+                    <div class="media-box">
+                      <span class="small-label">Organization Logo / Badge</span>
+                      <div class="logo-editor-row">
+                        <div class="logo-preview-sq" id="ed-logo-preview">VG</div>
+                        <div class="stack-xs" style="flex:1;">
+                          <input type="text" id="ed-logo" class="input input-sm" placeholder="Logo path or URL" />
+                          <div class="btn-row-wrap">
+                            <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" id="ed-logo-file" hidden /></label>
+                            <button type="button" class="btn btn-outline btn-xs" id="ed-logo-lib">Library</button>
+                            <button type="button" class="btn btn-ghost btn-xs" id="ed-logo-clear">Clear</button>
+                          </div>
+                          <div class="inline-pair">
+                            <label class="field-mini">
+                              <span>Initials</span>
+                              <input type="text" id="ed-org-short" class="input input-xs" maxlength="4" placeholder="VG" />
+                            </label>
+                            <label class="field-mini">
+                              <span>Color</span>
+                              <input type="color" id="ed-brand-hue" class="color-picker" value="#005CE6" />
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. Core Details & CTA -->
+                <div class="card">
+                  <div class="card-head">
+                    <h3>2. Post Settings, Classification &amp; Apply CTA</h3>
+                  </div>
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span>Organization / Employer *</span>
+                      <input type="text" id="ed-org" class="input" required placeholder="e.g. OCP Group, Ministère de la Santé..." />
+                    </label>
+                    <label class="field">
+                      <span>Source Tag</span>
+                      <input type="text" id="ed-source-tag" class="input" placeholder="Visago · Direct Offer" />
+                    </label>
+                    <label class="field">
+                      <span>Apply / Official Link URL</span>
+                      <input type="url" id="ed-source-url" class="input" placeholder="https://..." />
+                    </label>
+                    <label class="field">
+                      <span>Direct Apply Email (optional)</span>
+                      <input type="email" id="ed-apply-email" class="input" placeholder="recrutement@company.com" />
+                    </label>
+                    <label class="field">
+                      <span>Category</span>
+                      <select id="ed-category" class="select">
+                        <option value="international">International / Visa</option>
+                        <option value="public">Public / Wadifa</option>
+                        <option value="private">Private Sector</option>
+                        <option value="tech">Tech &amp; IT</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="banking">Banking &amp; Finance</option>
+                        <option value="internship">Internship / PFE</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Sector Group</span>
+                      <select id="ed-sector" class="select">
+                        <option value="private">Private</option>
+                        <option value="public">Public (Wadifa)</option>
+                        <option value="international">International</option>
+                        <option value="internship">Internship</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Contract Filter Key</span>
+                      <select id="ed-contract-key" class="select">
+                        <option value="cdi">CDI / Full-Time</option>
+                        <option value="concours">Concours Public (Wadifa)</option>
+                        <option value="stage-pfe">Stage PFE / Internship</option>
+                        <option value="cdd">CDD / Fixed-Term</option>
+                        <option value="freelance">Freelance / Mission</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Diploma Filter Key</span>
+                      <select id="ed-diploma-key" class="select">
+                        <option value="bac+5">Bac+5 / Master / Ingénieur</option>
+                        <option value="bac+3">Bac+3 / Licence</option>
+                        <option value="bac+2">Bac+2 / OFPPT / DUT</option>
+                        <option value="bac">Baccalauréat</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Location Filter Key</span>
+                      <input type="text" id="ed-location-key" class="input" placeholder="casablanca / rabat / canada / europe" />
+                    </label>
+                    <label class="field">
+                      <span>Number of Positions</span>
+                      <input type="number" id="ed-positions" class="input" min="1" value="1" />
+                    </label>
+                    <label class="field">
+                      <span>Published Date</span>
+                      <input type="date" id="ed-published" class="input" />
+                    </label>
+                    <label class="field">
+                      <span>Deadline Date (blank = Rolling)</span>
+                      <input type="date" id="ed-deadline" class="input" />
+                    </label>
+                  </div>
+
+                  <div class="options-row" style="margin-top: 12px;">
+                    <label class="check-chip"><input type="checkbox" id="ed-featured" /> <span>★ Pin Featured</span></label>
+                    <label class="check-chip"><input type="checkbox" id="ed-urgent" /> <span>🔥 Urgent</span></label>
+                    <label class="check-chip"><input type="checkbox" id="ed-visa" /> <span>✈️ Visa Sponsored</span></label>
+                  </div>
+                </div>
+
+                <!-- 3. Multilingual Content + Rich Text + Custom Sections -->
+                <div class="card">
+                  <div class="card-head card-head--wrap">
+                    <div>
+                      <h3>3. Multilingual Content &amp; Rich Post Body</h3>
+                      <span class="muted">Edit in any language and auto-translate to all 4</span>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-translate-all-post">
+                      ✨ Auto-Translate All 4 Languages
+                    </button>
+                  </div>
+
+                  <div class="lang-tabs" id="ed-lang-tabs">
+                    <button type="button" class="lang-tab is-active" data-ed-lang="ar">العربية (AR)</button>
+                    <button type="button" class="lang-tab" data-ed-lang="fr">Français (FR)</button>
+                    <button type="button" class="lang-tab" data-ed-lang="en">English (EN)</button>
+                    <button type="button" class="lang-tab" data-ed-lang="es">Español (ES)</button>
+                  </div>
+
+                  <div id="ed-lang-fields" dir="rtl" class="stack-sm">
+                    <label class="field">
+                      <span>Post Title *</span>
+                      <input type="text" id="ed-title" class="input" placeholder="Enter post headline..." />
+                    </label>
+                    <div class="form-grid-2">
+                      <label class="field"><span>Display Location</span><input type="text" id="ed-loc-text" class="input" /></label>
+                      <label class="field"><span>Compensation / Salary</span><input type="text" id="ed-comp-text" class="input" /></label>
+                      <label class="field"><span>Display Contract</span><input type="text" id="ed-contract-text" class="input" /></label>
+                      <label class="field"><span>Display Diploma</span><input type="text" id="ed-diploma-text" class="input" /></label>
+                      <label class="field"><span>Custom Badge Label (optional)</span><input type="text" id="ed-custom-badge" class="input" placeholder="e.g. Exclusive / New / 100% Remote" /></label>
+                      <label class="field"><span>Custom Apply Button Text (optional)</span><input type="text" id="ed-cta-label" class="input" placeholder="Leave empty for default Apply button" /></label>
+                    </div>
+                    <label class="field">
+                      <span>Short Summary (shown on card)</span>
+                      <textarea id="ed-summary" class="textarea" rows="3"></textarea>
+                    </label>
+
+                    <!-- Rich Body with Markdown Toolbar -->
+                    <div class="field">
+                      <div class="field-toolbar-row">
+                        <span>Full Post Body (Rich Formatting)</span>
+                        <div class="fmt-toolbar">
+                          <button type="button" class="fmt-btn" data-fmt="h2" title="Heading">H2</button>
+                          <button type="button" class="fmt-btn" data-fmt="h3" title="Subheading">H3</button>
+                          <button type="button" class="fmt-btn" data-fmt="bold" title="Bold"><strong>B</strong></button>
+                          <button type="button" class="fmt-btn" data-fmt="bullet" title="Bullet list">• List</button>
+                          <button type="button" class="fmt-btn" data-fmt="quote" title="Callout box">❝ Note</button>
+                          <button type="button" class="fmt-btn" data-fmt="link" title="Link">🔗 Link</button>
+                        </div>
+                      </div>
+                      <textarea id="ed-body" class="textarea" rows="6" placeholder="Write the full post the way you want... Use ## Heading, **bold**, - bullet, > callout"></textarea>
+                    </div>
+
+                    <div class="form-grid-3">
+                      <label class="field"><span>Missions (1 per line)</span><textarea id="ed-missions" class="textarea" rows="4"></textarea></label>
+                      <label class="field"><span>Requirements (1 per line)</span><textarea id="ed-requirements" class="textarea" rows="4"></textarea></label>
+                      <label class="field"><span>Benefits / Perks (1 per line)</span><textarea id="ed-benefits" class="textarea" rows="4"></textarea></label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Custom Sections & Gallery ("Add post the way I want") -->
+                <div class="card">
+                  <div class="card-head">
+                    <div>
+                      <h3>4. Custom Sections &amp; Image Gallery</h3>
+                      <span class="muted">Add custom highlighted blocks (e.g. Required Documents, Exam Schedule, How to Apply)</span>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-add-custom-section">+ Add Section</button>
+                  </div>
+                  <div id="ed-custom-sections-list" class="stack-sm"></div>
+
+                  <div class="divider"></div>
+                  <div class="card-head" style="margin-bottom: 8px;">
+                    <span class="small-label">Extra Gallery Images (optional)</span>
+                    <div class="btn-row">
+                      <label class="btn btn-outline btn-xs">+ Upload Photo <input type="file" accept="image/*" id="ed-gallery-file" hidden /></label>
+                      <button type="button" class="btn btn-outline btn-xs" id="ed-gallery-lib">+ From Library</button>
+                    </div>
+                  </div>
+                  <div id="ed-gallery-list" class="gallery-chips"></div>
+                </div>
+              </form>
+
+              <!-- Live Preview Column -->
+              <aside class="builder-preview-col">
+                <div class="card preview-sticky">
+                  <div class="card-head">
+                    <h3>Live Preview</h3>
+                    <div class="lang-mini-tabs" id="preview-lang-tabs">
+                      <button type="button" class="mini-tab is-active" data-prev-lang="ar">AR</button>
+                      <button type="button" class="mini-tab" data-prev-lang="fr">FR</button>
+                      <button type="button" class="mini-tab" data-prev-lang="en">EN</button>
+                      <button type="button" class="mini-tab" data-prev-lang="es">ES</button>
+                    </div>
+                  </div>
+                  <div id="live-card-preview"></div>
+                  <div id="live-drawer-preview" class="drawer-preview-box"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 4: SCHOLARSHIPS MANAGER                                    -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-scholarships" hidden>
+          <div id="schol-list-panel">
+            <div class="toolbar">
+              <h2 style="margin:0; font-size:1.15rem;">Scholarships &amp; Study Grants</h2>
+              <button type="button" class="btn btn-primary" id="btn-new-schol">+ New Scholarship</button>
+            </div>
+            <div class="items-list" id="schol-list-container"></div>
+          </div>
+
+          <div id="schol-editor-panel" hidden>
+            <div class="editor-bar">
+              <button type="button" class="btn btn-ghost" id="btn-back-schol">← Back to Scholarships</button>
+              <div class="btn-row">
+                <button type="button" class="btn btn-danger-outline btn-sm" id="btn-del-schol" hidden>Delete</button>
+                <button type="button" class="btn btn-primary" id="btn-save-schol">Save Scholarship</button>
+              </div>
+            </div>
+            <form class="card stack-md" id="schol-form">
+              <input type="hidden" id="sch-id" />
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Region Filter</span>
+                  <select id="sch-region" class="select">
+                    <option value="europe">Europe</option>
+                    <option value="america">North America</option>
+                    <option value="asia">Asia / Middle East</option>
+                    <option value="morocco">Morocco / Africa</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Official Portal URL *</span>
+                  <input type="url" id="sch-url" class="input" required placeholder="https://..." />
+                </label>
+                <label class="field">
+                  <span>Cover Image Path or URL</span>
+                  <div class="input-with-btns">
+                    <input type="text" id="sch-image" class="input" placeholder="assets/uploads/..." />
+                    <label class="btn btn-outline btn-sm">Upload <input type="file" accept="image/*" id="sch-img-file" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-sm" id="sch-img-lib">Library</button>
+                  </div>
+                </label>
+                <div class="field" style="justify-content:flex-end;">
+                  <label class="check-chip"><input type="checkbox" id="sch-full" checked /> <span>Full Funding Badge</span></label>
+                </div>
+              </div>
+
+              <div class="card-head card-head--wrap" style="margin-bottom:0;">
+                <div class="lang-tabs" id="sch-lang-tabs">
+                  <button type="button" class="lang-tab is-active" data-sch-lang="ar">العربية (AR)</button>
+                  <button type="button" class="lang-tab" data-sch-lang="fr">Français (FR)</button>
+                  <button type="button" class="lang-tab" data-sch-lang="en">English (EN)</button>
+                  <button type="button" class="lang-tab" data-sch-lang="es">Español (ES)</button>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-translate-schol">✨ Auto-Translate All 4</button>
+              </div>
+
+              <div id="sch-lang-fields" dir="rtl" class="form-grid-2">
+                <label class="field"><span>Scholarship Title</span><input type="text" id="sch-title" class="input" /></label>
+                <label class="field"><span>Country / Host</span><input type="text" id="sch-country" class="input" /></label>
+                <label class="field"><span>Funding Label</span><input type="text" id="sch-funding" class="input" /></label>
+                <label class="field"><span>Academic Level</span><input type="text" id="sch-level" class="input" /></label>
+                <label class="field"><span>Application Window / Deadline</span><input type="text" id="sch-window" class="input" /></label>
+                <label class="field" style="grid-column:1/-1;"><span>Description</span><textarea id="sch-desc" class="textarea" rows="3"></textarea></label>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 5: FULL SITE CONTROL                                       -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-site" hidden>
+          <div class="editor-bar">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem;">Full Website Design, Branding &amp; Controls</h2>
+              <p class="muted" style="margin:2px 0 0;">Changes apply live across Visago's homepage and all inner pages</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-save-site-config">Save All Site Changes</button>
+          </div>
+
+          <div class="grid-2-equal">
+            <!-- Brand & Theme Colors -->
+            <div class="card stack-sm">
+              <h3>Brand Identity &amp; Theme Colors</h3>
+              <label class="field">
+                <span>Site Brand Name</span>
+                <input type="text" id="cfg-brand-name" class="input" />
+              </label>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Primary Accent Blue</span>
+                  <div class="color-input-row">
+                    <input type="color" id="cfg-color-blue" class="color-picker" value="#007BFF" />
+                    <input type="text" id="cfg-color-blue-hex" class="input input-sm" value="#007BFF" />
+                  </div>
+                </label>
+                <label class="field">
+                  <span>Brand Deep Navy</span>
+                  <div class="color-input-row">
+                    <input type="color" id="cfg-color-navy" class="color-picker" value="#082454" />
+                    <input type="text" id="cfg-color-navy-hex" class="input input-sm" value="#082454" />
+                  </div>
+                </label>
+              </div>
+              <div class="media-pair">
+                <div class="media-box">
+                  <span class="small-label">Brand Logo</span>
+                  <div class="logo-preview-sq" id="cfg-logo-preview"></div>
+                  <input type="text" id="cfg-brand-logo" class="input input-sm" />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" id="cfg-logo-file" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" data-pick-input="cfg-brand-logo">Library</button>
+                  </div>
+                </div>
+                <div class="media-box">
+                  <span class="small-label">Hero Main Photo</span>
+                  <div class="media-preview" id="cfg-hero-preview"></div>
+                  <input type="text" id="cfg-hero-image" class="input input-sm" />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" id="cfg-hero-file" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" data-pick-input="cfg-hero-image">Library</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Announcement Bar & Section Visibility -->
+            <div class="card stack-sm">
+              <div class="card-head" style="margin-bottom:4px;">
+                <h3>Top Announcement Bar</h3>
+                <label class="check-chip"><input type="checkbox" id="cfg-ann-enabled" /> <span>Show Banner</span></label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Banner Color Style</span>
+                  <select id="cfg-ann-style" class="select">
+                    <option value="brand">Visago Blue / Navy</option>
+                    <option value="emerald">Emerald (Success / Open)</option>
+                    <option value="amber">Amber (Deadline Alert)</option>
+                    <option value="rose">Crimson (Urgent Breaking)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Banner Link (optional)</span>
+                  <input type="url" id="cfg-ann-link" class="input" placeholder="https://..." />
+                </label>
+              </div>
+              <div class="form-grid-2">
+                <label class="field"><span>Arabic Text</span><input type="text" id="cfg-ann-ar" class="input" dir="rtl" /></label>
+                <label class="field"><span>French Text</span><input type="text" id="cfg-ann-fr" class="input" /></label>
+                <label class="field"><span>English Text</span><input type="text" id="cfg-ann-en" class="input" /></label>
+                <label class="field"><span>Spanish Text</span><input type="text" id="cfg-ann-es" class="input" /></label>
+              </div>
+
+              <div class="divider"></div>
+              <h3>Homepage Sections Visibility</h3>
+              <div class="options-row">
+                <label class="check-chip"><input type="checkbox" id="cfg-vis-sectors" checked /> <span>Show Sector Spotlights</span></label>
+                <label class="check-chip"><input type="checkbox" id="cfg-vis-calc" checked /> <span>Show Salary Calculator</span></label>
+                <label class="check-chip"><input type="checkbox" id="cfg-vis-quick" checked /> <span>Show Quick Search Chips</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multilingual Hero Copy, SEO & Quick Searches -->
+          <div class="card stack-sm">
+            <div class="card-head card-head--wrap">
+              <div>
+                <h3>Hero Copy, SEO Metadata &amp; Quick Search Chips</h3>
+                <span class="muted">Leave any text blank to keep Visago's built-in wording</span>
+              </div>
+              <div class="lang-tabs" id="cfg-lang-tabs">
+                <button type="button" class="lang-tab is-active" data-cfg-lang="ar">العربية (AR)</button>
+                <button type="button" class="lang-tab" data-cfg-lang="fr">Français (FR)</button>
+                <button type="button" class="lang-tab" data-cfg-lang="en">English (EN)</button>
+                <button type="button" class="lang-tab" data-cfg-lang="es">Español (ES)</button>
+              </div>
+            </div>
+            <div id="cfg-lang-fields" dir="rtl" class="form-grid-2">
+              <label class="field"><span>Hero Eyebrow Pill</span><input type="text" id="cfg-h-eyebrow" class="input" placeholder="Default" /></label>
+              <label class="field"><span>Hero Title Line 1</span><input type="text" id="cfg-h-titleStart" class="input" placeholder="Default" /></label>
+              <label class="field"><span>Hero Highlighted Line 2</span><input type="text" id="cfg-h-titleAccent" class="input" placeholder="Default" /></label>
+              <label class="field"><span>Hero Photo Caption</span><input type="text" id="cfg-h-captionTitle" class="input" placeholder="Default" /></label>
+              <label class="field" style="grid-column:1/-1;"><span>Hero Subtitle</span><textarea id="cfg-h-subtitle" class="textarea" rows="2" placeholder="Default"></textarea></label>
+              <label class="field"><span>SEO Page Title Override</span><input type="text" id="cfg-seo-title" class="input" placeholder="Default" /></label>
+              <label class="field"><span>Footer Tagline Override</span><input type="text" id="cfg-footer-tagline" class="input" placeholder="Default" /></label>
+              <label class="field" style="grid-column:1/-1;"><span>SEO Meta Description</span><input type="text" id="cfg-seo-desc" class="input" placeholder="Default" /></label>
+              <label class="field" style="grid-column:1/-1;"><span>Quick Search Chips (comma-separated)</span><input type="text" id="cfg-quick-chips" class="input" placeholder="كندا, مهندس, الصحة, PFE..." /></label>
+            </div>
+          </div>
+
+          <!-- Sector Photos + Footer Socials + Admin API URL -->
+          <div class="grid-2-equal">
+            <div class="card stack-sm">
+              <h3>Sector Spotlight Photos</h3>
+              <div class="form-grid-2">
+                <div class="media-box">
+                  <span class="small-label">International / Visa</span>
+                  <div class="media-preview media-preview--sm" id="cfg-sec-international-prev"></div>
+                  <input type="text" id="cfg-sec-international" class="input input-sm" />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" data-sec-up="international" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" data-pick-input="cfg-sec-international">Library</button>
+                  </div>
+                </div>
+                <div class="media-box">
+                  <span class="small-label">Public / Wadifa</span>
+                  <div class="media-preview media-preview--sm" id="cfg-sec-public-prev"></div>
+                  <input type="text" id="cfg-sec-public" class="input input-sm" />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" data-sec-up="public" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" data-pick-input="cfg-sec-public">Library</button>
+                  </div>
+                </div>
+                <div class="media-box">
+                  <span class="small-label">Tech &amp; Engineering</span>
+                  <div class="media-preview media-preview--sm" id="cfg-sec-tech-prev"></div>
+                  <input type="text" id="cfg-sec-tech" class="input input-sm" />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" data-sec-up="tech" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" data-pick-input="cfg-sec-tech">Library</button>
+                  </div>
+                </div>
+                <div class="media-box">
+                  <span class="small-label">Healthcare</span>
+                  <div class="media-preview media-preview--sm" id="cfg-sec-healthcare-prev"></div>
+                  <input type="text" id="cfg-sec-healthcare" class="input input-sm" />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-outline btn-xs">Upload <input type="file" accept="image/*" data-sec-up="healthcare" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" data-pick-input="cfg-sec-healthcare">Library</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card stack-sm">
+              <h3>Footer Contact, Social Links &amp; Admin API</h3>
+              <div class="form-grid-2">
+                <label class="field"><span>Contact Email</span><input type="email" id="cfg-email" class="input" placeholder="contact@visago.ma" /></label>
+                <label class="field"><span>LinkedIn URL</span><input type="url" id="cfg-soc-linkedin" class="input" placeholder="https://linkedin.com/..." /></label>
+                <label class="field"><span>Facebook URL</span><input type="url" id="cfg-soc-facebook" class="input" placeholder="https://facebook.com/..." /></label>
+                <label class="field"><span>Instagram URL</span><input type="url" id="cfg-soc-instagram" class="input" placeholder="https://instagram.com/..." /></label>
+                <label class="field"><span>WhatsApp Link</span><input type="url" id="cfg-soc-whatsapp" class="input" placeholder="https://wa.me/..." /></label>
+                <label class="field"><span>Telegram Channel</span><input type="url" id="cfg-soc-telegram" class="input" placeholder="https://t.me/..." /></label>
+              </div>
+              <div class="divider"></div>
+              <label class="field">
+                <span>Saved Admin Worker URL (auto-fills login on any device)</span>
+                <input type="url" id="cfg-admin-api-url" class="input" placeholder="https://visago-admin-api.yourname.workers.dev" />
+                <small class="field-hint">Only the public Worker URL is stored here — your password &amp; GitHub token stay encrypted on Cloudflare.</small>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 6: MEDIA LIBRARY                                           -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-media" hidden>
+          <div class="grid-2-equal">
+            <div class="card drop-zone" id="media-drop-zone">
+              <strong>Drop images here or choose from your device</strong>
+              <p class="muted">Auto-optimized and uploaded to <code>assets/uploads/</code></p>
+              <label class="btn btn-primary btn-sm">
+                Upload Images
+                <input type="file" accept="image/*" multiple id="media-upload-input" hidden />
+              </label>
+            </div>
+            <div class="card stack-sm">
+              <h3>Copy Image from URL</h3>
+              <p class="muted">Download any remote photo permanently into your Visago repository.</p>
+              <form class="url-bar" id="media-url-form">
+                <input type="url" id="media-url-input" class="input" placeholder="https://.../image.jpg" required />
+                <button type="submit" class="btn btn-primary">Download</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="media-grid" id="media-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Media Picker Modal -->
+  <div class="modal-backdrop" id="media-modal" hidden>
+    <div class="modal-dialog card">
+      <div class="card-head">
+        <h3>Choose Image from Library</h3>
+        <button type="button" class="icon-btn" id="btn-close-media-modal">✕</button>
+      </div>
+      <div class="media-grid media-grid--modal" id="media-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
