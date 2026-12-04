@@ -170,6 +170,74 @@ function getVisibleJobs() {
   return state.jobs.filter((job) => !job.status || job.status === 'published');
 }
 
+function resolveCoverTemplate(job) {
+  const def = state.siteConfig?.defaultCoverTemplate || {
+    preset: 'gradient-bottom',
+    gradient: 'navy',
+    showOrg: true,
+    showBrandMark: true,
+    align: 'start',
+  };
+  const tpl = job.coverTemplate;
+  if (!tpl || !tpl.preset || tpl.preset === 'inherit') {
+    return {
+      preset: def.preset || 'none',
+      gradient: tpl?.gradient || def.gradient || 'navy',
+      titleOverride: tpl?.titleOverride || null,
+      kicker: tpl?.kicker || null,
+      showOrg: tpl?.showOrg ?? def.showOrg ?? true,
+      showBrandMark: tpl?.showBrandMark ?? def.showBrandMark ?? true,
+      align: tpl?.align || def.align || 'start',
+    };
+  }
+  return {
+    preset: tpl.preset,
+    gradient: tpl.gradient || 'navy',
+    titleOverride: tpl.titleOverride || null,
+    kicker: tpl.kicker || null,
+    showOrg: tpl.showOrg !== false,
+    showBrandMark: tpl.showBrandMark !== false,
+    align: tpl.align || 'start',
+  };
+}
+
+function renderCoverMedia(job, variant = 'card') {
+  if (!job.image) return '';
+  const tpl = resolveCoverTemplate(job);
+  const baseClass = variant === 'drawer' ? 'job-drawer-cover' : 'job-card-cover';
+  const altText = loc(job.title) || job.organization || 'Visago';
+
+  if (!tpl.preset || tpl.preset === 'none') {
+    return `<div class="${baseClass}"><img src="${escapeHtml(job.image)}" alt="${escapeHtml(altText)}" loading="${variant === 'card' ? 'lazy' : 'eager'}" /></div>`;
+  }
+
+  const validPresets = new Set(['gradient-bottom', 'visago-brand', 'editorial-split', 'glass-card', 'urgent-breaking']);
+  const preset = validPresets.has(tpl.preset) ? tpl.preset : 'gradient-bottom';
+  const validGrads = new Set(['navy', 'cobalt', 'emerald', 'sunset', 'royal', 'obsidian']);
+  const grad = validGrads.has(tpl.gradient) ? tpl.gradient : 'navy';
+  const alignClass = tpl.align === 'center' ? ' cover-tpl--align-center' : '';
+
+  const overlayTitle = loc(tpl.titleOverride) || loc(job.title);
+  const kickerText = loc(tpl.kicker) || loc(job.customBadge) || loc(job.contract);
+  const brandName = state.siteConfig?.brandName || 'Visago';
+
+  return `
+    <div class="${baseClass} ${baseClass}--tpl">
+      <img src="${escapeHtml(job.image)}" alt="${escapeHtml(altText)}" loading="${variant === 'card' ? 'lazy' : 'eager'}" />
+      <div class="cover-tpl-overlay cover-tpl--${preset} cover-tpl--grad-${grad}${alignClass}">
+        <div class="cover-tpl-top">
+          ${kickerText ? `<span class="cover-tpl-kicker">${escapeHtml(kickerText)}</span>` : '<span></span>'}
+          ${tpl.showBrandMark ? `<span class="cover-tpl-brand">${escapeHtml(brandName)}</span>` : ''}
+        </div>
+        <div class="cover-tpl-bottom">
+          ${overlayTitle ? `<div class="cover-tpl-title">${escapeHtml(overlayTitle)}</div>` : ''}
+          ${tpl.showOrg && job.organization ? `<div class="cover-tpl-org">${escapeHtml(job.organization)}</div>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function loc(field) {
   if (!field) return '';
   if (typeof field === 'string') return field;
@@ -612,9 +680,7 @@ function renderJobs() {
         ? `<div class="org-avatar org-avatar--logo"><img src="${escapeHtml(job.logo)}" alt="${escapeHtml(job.organization)}" loading="lazy" /></div>`
         : `<div class="org-avatar" style="background: ${escapeHtml(job.brandHue || '#082454')};" aria-hidden="true">${escapeHtml(job.organizationShort)}</div>`;
 
-      const coverHtml = job.image
-        ? `<div class="job-card-cover"><img src="${escapeHtml(job.image)}" alt="${escapeHtml(loc(job.title))}" loading="lazy" /></div>`
-        : '';
+      const coverHtml = renderCoverMedia(job, 'card');
 
       const featuredLabel = state.locale === 'ar' ? 'مميز' : state.locale === 'fr' ? 'À la une' : state.locale === 'es' ? 'Destacado' : 'Featured';
 
@@ -727,9 +793,7 @@ function renderJobDetailDrawer() {
     ? `<div class="org-avatar org-avatar--logo" style="width: 52px; height: 52px;"><img src="${escapeHtml(job.logo)}" alt="${escapeHtml(job.organization)}" /></div>`
     : `<div class="org-avatar" style="background: ${escapeHtml(job.brandHue || '#082454')}; width: 52px; height: 52px; font-size: 0.95rem;">${escapeHtml(job.organizationShort)}</div>`;
 
-  const drawerCoverHtml = job.image
-    ? `<div class="job-drawer-cover"><img src="${escapeHtml(job.image)}" alt="${escapeHtml(loc(job.title))}" /></div>`
-    : '';
+  const drawerCoverHtml = renderCoverMedia(job, 'drawer');
 
   const bodyText = loc(job.body);
   const bodyHtml = bodyText ? `<div class="job-body-text">${renderSafeRichText(bodyText)}</div>` : '';

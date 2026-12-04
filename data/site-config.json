@@ -3,6 +3,13 @@
   "brandLogo": "assets/visago-logo.png",
   "heroImage": "assets/images/hero-careers.jpg",
   "adminApiUrl": "",
+  "defaultCoverTemplate": {
+    "preset": "gradient-bottom",
+    "gradient": "navy",
+    "showOrg": true,
+    "showBrandMark": true,
+    "align": "start"
+  },
   "theme": {
     "brandBlue": "#007BFF",
     "brandNavy": "#082454",

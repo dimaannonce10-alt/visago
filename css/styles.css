@@ -2288,12 +2288,17 @@ a {
 }
 
 .job-card-cover {
+  position: relative;
   margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4);
   height: 172px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   overflow: hidden;
   background: var(--surface-subtle);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.job-card-cover--tpl {
+  height: 204px;
 }
 
 .job-card-cover img {
@@ -2309,19 +2314,202 @@ a {
 }
 
 .job-drawer-cover {
+  position: relative;
   margin: 0 0 var(--space-5);
   border-radius: var(--radius-md);
   overflow: hidden;
-  max-height: 240px;
+  height: 220px;
   border: 1px solid var(--border-subtle);
   background: var(--surface-subtle);
 }
 
+.job-drawer-cover--tpl {
+  height: 256px;
+}
+
 .job-drawer-cover img {
   width: 100%;
-  height: 220px;
+  height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* ==========================================================================
+   Branded Cover Image Templates (Gradient + Title Overlays)
+   ========================================================================== */
+
+.cover-tpl-overlay {
+  --tpl-start: rgba(4, 21, 51, 0.94);
+  --tpl-mid: rgba(8, 36, 84, 0.56);
+  --tpl-accent: #007BFF;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 16px;
+  color: #FFFFFF;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 21, 51, 0.14) 0%, var(--tpl-mid) 48%, var(--tpl-start) 100%);
+}
+
+/* Gradient Palettes */
+.cover-tpl--grad-navy {
+  --tpl-start: rgba(4, 21, 51, 0.94);
+  --tpl-mid: rgba(8, 36, 84, 0.52);
+  --tpl-accent: #3395FF;
+}
+.cover-tpl--grad-cobalt {
+  --tpl-start: rgba(5, 34, 94, 0.94);
+  --tpl-mid: rgba(0, 92, 230, 0.55);
+  --tpl-accent: #60A5FA;
+}
+.cover-tpl--grad-emerald {
+  --tpl-start: rgba(4, 47, 46, 0.94);
+  --tpl-mid: rgba(5, 150, 105, 0.52);
+  --tpl-accent: #34D399;
+}
+.cover-tpl--grad-sunset {
+  --tpl-start: rgba(45, 16, 44, 0.94);
+  --tpl-mid: rgba(217, 119, 6, 0.5);
+  --tpl-accent: #FBBF24;
+}
+.cover-tpl--grad-royal {
+  --tpl-start: rgba(15, 23, 66, 0.94);
+  --tpl-mid: rgba(79, 70, 229, 0.54);
+  --tpl-accent: #A5B4FC;
+}
+.cover-tpl--grad-obsidian {
+  --tpl-start: rgba(9, 13, 22, 0.95);
+  --tpl-mid: rgba(15, 23, 42, 0.54);
+  --tpl-accent: #94A3B8;
+}
+
+.cover-tpl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cover-tpl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--tpl-accent);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  max-width: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cover-tpl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(4, 21, 51, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+}
+
+.cover-tpl-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cover-tpl-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.job-drawer-cover .cover-tpl-title {
+  font-size: 1.32rem;
+  -webkit-line-clamp: 3;
+}
+
+.cover-tpl-org {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Alignment */
+.cover-tpl--align-center .cover-tpl-bottom {
+  align-items: center;
+  text-align: center;
+}
+
+/* Preset 2: Visago Branded Banner (Accent Stripe + Rich Wash) */
+.cover-tpl--visago-brand .cover-tpl-bottom {
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid var(--tpl-accent);
+}
+
+/* Preset 3: Editorial Side Split (respects LTR & RTL) */
+.cover-tpl--editorial-split {
+  background: linear-gradient(90deg, var(--tpl-start) 0%, var(--tpl-mid) 58%, rgba(4, 21, 51, 0.08) 100%);
+  justify-content: center;
+  gap: 10px;
+}
+[dir='rtl'] .cover-tpl--editorial-split {
+  background: linear-gradient(270deg, var(--tpl-start) 0%, var(--tpl-mid) 58%, rgba(4, 21, 51, 0.08) 100%);
+}
+.cover-tpl--editorial-split .cover-tpl-bottom {
+  max-width: 78%;
+}
+
+/* Preset 4: Frosted Glass Card */
+.cover-tpl--glass-card {
+  background: linear-gradient(180deg, rgba(4, 21, 51, 0.12) 0%, var(--tpl-mid) 100%);
+}
+.cover-tpl--glass-card .cover-tpl-bottom {
+  background: rgba(8, 22, 49, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-md);
+  padding: 10px 13px;
+}
+
+/* Preset 5: Urgent / Breaking Spotlight */
+.cover-tpl--urgent-breaking {
+  background: linear-gradient(180deg, rgba(159, 18, 57, 0.22) 0%, rgba(159, 18, 57, 0.52) 48%, rgba(4, 21, 51, 0.96) 100%);
+}
+.cover-tpl--urgent-breaking .cover-tpl-kicker {
+  background: #E11D48;
+}
+.cover-tpl--urgent-breaking .cover-tpl-bottom {
+  padding-inline-start: 11px;
+  border-inline-start: 4px solid #FB7185;
 }
 
 .org-avatar--logo {

@@ -676,6 +676,15 @@ async function buildItemFromScrape() {
       benefits: pickLang('benefits'),
       customSections: [],
       gallery: [],
+      coverTemplate: {
+        preset: $('sc-tpl-preset')?.value || 'inherit',
+        gradient: $('sc-tpl-grad')?.value || 'navy',
+        titleOverride: emptyLocalized(),
+        kicker: emptyLocalized(),
+        showOrg: true,
+        showBrandMark: true,
+        align: 'start',
+      },
     },
   };
 }
@@ -842,6 +851,15 @@ function createBlankJob() {
     benefits: ensureLocalizedList(),
     customSections: [],
     gallery: [],
+    coverTemplate: {
+      preset: 'inherit',
+      gradient: 'navy',
+      titleOverride: emptyLocalized(),
+      kicker: emptyLocalized(),
+      showOrg: true,
+      showBrandMark: true,
+      align: 'start',
+    },
   };
 }
 
@@ -864,6 +882,16 @@ function normalizeJobForEditor(raw) {
     ? j.customSections.map((s) => ({ title: ensureLocalized(s.title), content: ensureLocalized(s.content) }))
     : [];
   j.gallery = Array.isArray(j.gallery) ? [...j.gallery] : [];
+  const tpl = j.coverTemplate && typeof j.coverTemplate === 'object' ? j.coverTemplate : {};
+  j.coverTemplate = {
+    preset: tpl.preset || 'inherit',
+    gradient: tpl.gradient || 'navy',
+    titleOverride: ensureLocalized(tpl.titleOverride),
+    kicker: ensureLocalized(tpl.kicker),
+    showOrg: tpl.showOrg !== false,
+    showBrandMark: tpl.showBrandMark !== false,
+    align: tpl.align || 'start',
+  };
   return j;
 }
 
@@ -894,6 +922,14 @@ function openPostBuilder(job = null) {
   $('ed-featured').checked = Boolean(j.featured);
   $('ed-urgent').checked = Boolean(j.urgent);
   $('ed-visa').checked = Boolean(j.visaSponsored);
+
+  // Cover Template controls
+  $('ed-tpl-preset').value = j.coverTemplate.preset || 'inherit';
+  $('ed-tpl-grad').value = j.coverTemplate.gradient || 'navy';
+  $('ed-tpl-align').value = j.coverTemplate.align || 'start';
+  $('ed-tpl-show-org').checked = j.coverTemplate.showOrg !== false;
+  $('ed-tpl-show-brand').checked = j.coverTemplate.showBrandMark !== false;
+  syncTemplatePickerUI();
 
   $('btn-dup-post').hidden = !j.id;
   $('btn-del-post').hidden = !j.id;
@@ -927,8 +963,17 @@ function loadPostLangFields() {
   $('ed-missions').value = (j.missions[l] || []).join('\n');
   $('ed-requirements').value = (j.requirements[l] || []).join('\n');
   $('ed-benefits').value = (j.benefits[l] || []).join('\n');
+  $('ed-tpl-title').value = j.coverTemplate.titleOverride[l] || '';
+  $('ed-tpl-kicker').value = j.coverTemplate.kicker[l] || '';
 
   renderCustomSectionsEditor();
+}
+
+function syncTemplatePickerUI() {
+  const preset = $('ed-tpl-preset').value || 'inherit';
+  const grad = $('ed-tpl-grad').value || 'navy';
+  document.querySelectorAll('[data-tpl-preset]').forEach((b) => b.classList.toggle('is-active', b.dataset.tplPreset === preset));
+  document.querySelectorAll('[data-tpl-grad]').forEach((b) => b.classList.toggle('is-active', b.dataset.tplGrad === grad));
 }
 
 function syncPostFromForm() {
@@ -970,6 +1015,16 @@ function syncPostFromForm() {
   j.missions[l] = $('ed-missions').value.split('\n').map((s) => s.trim()).filter(Boolean);
   j.requirements[l] = $('ed-requirements').value.split('\n').map((s) => s.trim()).filter(Boolean);
   j.benefits[l] = $('ed-benefits').value.split('\n').map((s) => s.trim()).filter(Boolean);
+
+  j.coverTemplate = {
+    preset: $('ed-tpl-preset').value || 'inherit',
+    gradient: $('ed-tpl-grad').value || 'navy',
+    titleOverride: { ...(j.coverTemplate?.titleOverride || emptyLocalized()), [l]: $('ed-tpl-title').value.trim() },
+    kicker: { ...(j.coverTemplate?.kicker || emptyLocalized()), [l]: $('ed-tpl-kicker').value.trim() },
+    showOrg: $('ed-tpl-show-org').checked,
+    showBrandMark: $('ed-tpl-show-brand').checked,
+    align: $('ed-tpl-align').value || 'start',
+  };
 
   return j;
 }
@@ -1056,6 +1111,37 @@ function renderGalleryEditor() {
   });
 }
 
+function resolveEffectiveCoverTemplate(j) {
+  const def = state.siteConfig?.defaultCoverTemplate || {
+    preset: 'gradient-bottom',
+    gradient: 'navy',
+    showOrg: true,
+    showBrandMark: true,
+    align: 'start',
+  };
+  const tpl = j.coverTemplate || {};
+  if (!tpl.preset || tpl.preset === 'inherit') {
+    return {
+      preset: def.preset || 'none',
+      gradient: tpl.gradient || def.gradient || 'navy',
+      titleOverride: tpl.titleOverride || null,
+      kicker: tpl.kicker || null,
+      showOrg: tpl.showOrg ?? def.showOrg ?? true,
+      showBrandMark: tpl.showBrandMark ?? def.showBrandMark ?? true,
+      align: tpl.align || def.align || 'start',
+    };
+  }
+  return {
+    preset: tpl.preset,
+    gradient: tpl.gradient || 'navy',
+    titleOverride: tpl.titleOverride || null,
+    kicker: tpl.kicker || null,
+    showOrg: tpl.showOrg !== false,
+    showBrandMark: tpl.showBrandMark !== false,
+    align: tpl.align || 'start',
+  };
+}
+
 function renderLivePreview() {
   const j = syncPostFromForm();
   if (!j) return;
@@ -1064,7 +1150,34 @@ function renderLivePreview() {
 
   document.querySelectorAll('[data-prev-lang]').forEach((b) => b.classList.toggle('is-active', b.dataset.prevLang === l));
 
-  const coverHtml = j.image ? `<img class="prev-cover" src="${esc(resolveImgSrc(j.image))}" alt="" />` : '';
+  let coverHtml = '';
+  if (j.image) {
+    const tpl = resolveEffectiveCoverTemplate(j);
+    const imgTag = `<img class="prev-cover" src="${esc(resolveImgSrc(j.image))}" alt="" />`;
+    if (!tpl.preset || tpl.preset === 'none') {
+      coverHtml = `<div class="prev-cover-wrap">${imgTag}</div>`;
+    } else {
+      const overlayTitle = loc(tpl.titleOverride, l) || loc(j.title, l) || 'Post Headline Preview';
+      const kickerText = loc(tpl.kicker, l) || loc(j.customBadge, l) || loc(j.contract, l) || 'Visago';
+      const brandName = state.siteConfig?.brandName || 'Visago';
+      const alignCls = tpl.align === 'center' ? ' cover-tpl--align-center' : '';
+      coverHtml = `
+        <div class="prev-cover-wrap">
+          ${imgTag}
+          <div class="cover-tpl-overlay cover-tpl--${esc(tpl.preset)} cover-tpl--grad-${esc(tpl.gradient)}${alignCls}">
+            <div class="cover-tpl-top">
+              ${kickerText ? `<span class="cover-tpl-kicker">${esc(kickerText)}</span>` : '<span></span>'}
+              ${tpl.showBrandMark ? `<span class="cover-tpl-brand">${esc(brandName)}</span>` : ''}
+            </div>
+            <div class="cover-tpl-bottom">
+              <div class="cover-tpl-title">${esc(overlayTitle)}</div>
+              ${tpl.showOrg && j.organization ? `<div class="cover-tpl-org">${esc(j.organization)}</div>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
   const avatarHtml = j.logo
     ? `<div class="prev-avatar"><img src="${esc(resolveImgSrc(j.logo))}" alt="" /></div>`
     : `<div class="prev-avatar" style="background:${esc(j.brandHue || '#082454')}">${esc(j.organizationShort || 'VG')}</div>`;
@@ -1134,6 +1247,191 @@ function insertMarkdownFmt(type) {
   renderLivePreview();
 }
 
+async function exportBrandedPosterPng() {
+  const j = syncPostFromForm();
+  if (!j?.image) {
+    showToast('Upload or choose a Cover Image first to export a branded poster.');
+    return;
+  }
+  const l = state.prevLang;
+  const isRtl = l === 'ar';
+  const tpl = resolveEffectiveCoverTemplate(j);
+  const titleText = loc(tpl.titleOverride, l) || loc(j.title, l) || 'Visago Opportunity';
+  const kickerText = loc(tpl.kicker, l) || loc(j.customBadge, l) || loc(j.contract, l) || 'Visago';
+  const brandName = state.siteConfig?.brandName || 'Visago';
+
+  const palettes = {
+    navy: ['rgba(4,21,51,0.95)', 'rgba(8,36,84,0.52)', '#3395FF'],
+    cobalt: ['rgba(5,34,94,0.95)', 'rgba(0,92,230,0.55)', '#60A5FA'],
+    emerald: ['rgba(4,47,46,0.95)', 'rgba(5,150,105,0.52)', '#34D399'],
+    sunset: ['rgba(45,16,44,0.95)', 'rgba(217,119,6,0.5)', '#FBBF24'],
+    royal: ['rgba(15,23,66,0.95)', 'rgba(79,70,229,0.54)', '#A5B4FC'],
+    obsidian: ['rgba(9,13,22,0.95)', 'rgba(15,23,42,0.54)', '#94A3B8'],
+  };
+  const [cStart, cMid, cAccent] = palettes[tpl.gradient] || palettes.navy;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 675;
+  const ctx = canvas.getContext('2d');
+  ctx.direction = isRtl ? 'rtl' : 'ltr';
+
+  // Load image cleanly with CORS
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  const srcUrl = resolveImgSrc(j.image);
+  try {
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = srcUrl;
+    });
+    const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+  } catch {
+    ctx.fillStyle = '#082454';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Gradient overlay
+  if (tpl.preset !== 'none') {
+    let g;
+    if (tpl.preset === 'editorial-split') {
+      g = isRtl
+        ? ctx.createLinearGradient(canvas.width, 0, 0, 0)
+        : ctx.createLinearGradient(0, 0, canvas.width, 0);
+      g.addColorStop(0, cStart);
+      g.addColorStop(0.58, cMid);
+      g.addColorStop(1, 'rgba(4,21,51,0.08)');
+    } else if (tpl.preset === 'urgent-breaking') {
+      g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      g.addColorStop(0, 'rgba(159,18,57,0.24)');
+      g.addColorStop(0.48, 'rgba(159,18,57,0.56)');
+      g.addColorStop(1, 'rgba(4,21,51,0.96)');
+    } else {
+      g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      g.addColorStop(0, 'rgba(4,21,51,0.14)');
+      g.addColorStop(0.48, cMid);
+      g.addColorStop(1, cStart);
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const pad = 56;
+    const fontFamily = isRtl ? '"Cairo", sans-serif' : '"Plus Jakarta Sans", "Inter", sans-serif';
+
+    // Top kicker pill
+    if (kickerText) {
+      ctx.font = `800 22px ${fontFamily}`;
+      const kw = ctx.measureText(kickerText).width + 40;
+      const kx = isRtl ? canvas.width - pad - kw : pad;
+      ctx.fillStyle = tpl.preset === 'urgent-breaking' ? '#E11D48' : cAccent;
+      ctx.beginPath();
+      ctx.roundRect(kx, pad, kw, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(kickerText, kx + kw / 2, pad + 22);
+    }
+
+    // Top Visago brand watermark
+    if (tpl.showBrandMark) {
+      ctx.font = `800 22px "Plus Jakarta Sans", sans-serif`;
+      const bw = ctx.measureText(brandName).width + 36;
+      const bx = isRtl ? pad : canvas.width - pad - bw;
+      ctx.fillStyle = 'rgba(4,21,51,0.72)';
+      ctx.beginPath();
+      ctx.roundRect(bx, pad, bw, 44, 22);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(brandName, bx + bw / 2, pad + 22);
+    }
+
+    // Word-wrap title (up to 3 lines)
+    ctx.font = `800 50px ${fontFamily}`;
+    const maxW = tpl.preset === 'editorial-split' ? canvas.width * 0.68 : canvas.width - pad * 2 - 24;
+    const words = titleText.split(/\s+/);
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      const test = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur);
+        cur = w;
+        if (lines.length === 2) break;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur && lines.length < 3) lines.push(cur);
+
+    const lineH = 64;
+    const orgSpace = tpl.showOrg && j.organization ? 42 : 0;
+    const blockH = lines.length * lineH + orgSpace;
+    const baseY = canvas.height - pad - blockH;
+
+    // Optional glass box
+    if (tpl.preset === 'glass-card') {
+      ctx.fillStyle = 'rgba(8,22,49,0.68)';
+      ctx.beginPath();
+      ctx.roundRect(pad - 18, baseY - 22, canvas.width - (pad - 18) * 2, blockH + 44, 24);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Optional brand accent bar
+    const hasStripe = tpl.preset === 'visago-brand' || tpl.preset === 'urgent-breaking';
+    if (hasStripe && tpl.align !== 'center') {
+      ctx.fillStyle = tpl.preset === 'urgent-breaking' ? '#FB7185' : cAccent;
+      const sx = isRtl ? canvas.width - pad - 8 : pad;
+      ctx.fillRect(sx, baseY + 6, 8, blockH - 6);
+    }
+
+    const textX =
+      tpl.align === 'center'
+        ? canvas.width / 2
+        : isRtl
+          ? canvas.width - pad - (hasStripe ? 26 : 0)
+          : pad + (hasStripe ? 26 : 0);
+    ctx.textAlign = tpl.align === 'center' ? 'center' : isRtl ? 'right' : 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 14;
+    lines.forEach((ln, idx) => {
+      ctx.fillText(ln, textX, baseY + idx * lineH);
+    });
+
+    if (tpl.showOrg && j.organization) {
+      ctx.font = `600 26px ${fontFamily}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillText(j.organization, textX, baseY + lines.length * lineH + 8);
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  try {
+    const dataUrl = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `visago-poster-${l}-${Date.now().toString().slice(-5)}.png`;
+    a.click();
+    showToast('Branded HD Poster PNG downloaded!');
+  } catch {
+    showToast('External image blocked canvas export — click "Save Local" next to Cover Image first, then export.', 4500);
+  }
+}
+
 async function autoTranslatePostBuilder() {
   const j = syncPostFromForm();
   const src = state.edLang;
@@ -1156,6 +1454,8 @@ async function autoTranslatePostBuilder() {
       missions: j.missions[src],
       requirements: j.requirements[src],
       benefits: j.benefits[src],
+      tplTitle: j.coverTemplate?.titleOverride?.[src] || '',
+      tplKicker: j.coverTemplate?.kicker?.[src] || '',
     };
 
     await Promise.all(
@@ -1163,7 +1463,13 @@ async function autoTranslatePostBuilder() {
         const res = await api('/api/translate', { method: 'POST', body: { source: src, target, fields } });
         const tr = res.translated || {};
         for (const k of Object.keys(fields)) {
-          if (tr[k] !== undefined) j[k][target] = tr[k];
+          if (k === 'tplTitle') {
+            if (tr[k] !== undefined) j.coverTemplate.titleOverride[target] = tr[k];
+          } else if (k === 'tplKicker') {
+            if (tr[k] !== undefined) j.coverTemplate.kicker[target] = tr[k];
+          } else if (tr[k] !== undefined) {
+            j[k][target] = tr[k];
+          }
         }
         // Also translate custom sections
         for (const sec of j.customSections) {
@@ -1385,6 +1691,14 @@ function normalizeSiteConfig(raw) {
     es: c.quickSearches?.es || [],
   };
   c.visibility = { showSectors: true, showCalculator: true, showQuickSearches: true, ...(c.visibility || {}) };
+  c.defaultCoverTemplate = {
+    preset: 'gradient-bottom',
+    gradient: 'navy',
+    showOrg: true,
+    showBrandMark: true,
+    align: 'start',
+    ...(c.defaultCoverTemplate || {}),
+  };
   c.footer = {
     tagline: ensureLocalized(c.footer?.tagline),
     contactEmail: c.footer?.contactEmail || '',
@@ -1416,6 +1730,12 @@ function loadSiteConfigIntoForm() {
   $('cfg-vis-sectors').checked = c.visibility.showSectors !== false;
   $('cfg-vis-calc').checked = c.visibility.showCalculator !== false;
   $('cfg-vis-quick').checked = c.visibility.showQuickSearches !== false;
+
+  $('cfg-tpl-preset').value = c.defaultCoverTemplate.preset || 'gradient-bottom';
+  $('cfg-tpl-grad').value = c.defaultCoverTemplate.gradient || 'navy';
+  $('cfg-tpl-align').value = c.defaultCoverTemplate.align || 'start';
+  $('cfg-tpl-org').checked = c.defaultCoverTemplate.showOrg !== false;
+  $('cfg-tpl-brand').checked = c.defaultCoverTemplate.showBrandMark !== false;
 
   $('cfg-sec-international').value = c.sectors.international;
   $('cfg-sec-public').value = c.sectors.public;
@@ -1477,6 +1797,14 @@ function syncSiteConfigFromForm() {
     showSectors: $('cfg-vis-sectors').checked,
     showCalculator: $('cfg-vis-calc').checked,
     showQuickSearches: $('cfg-vis-quick').checked,
+  };
+
+  c.defaultCoverTemplate = {
+    preset: $('cfg-tpl-preset').value || 'gradient-bottom',
+    gradient: $('cfg-tpl-grad').value || 'navy',
+    align: $('cfg-tpl-align').value || 'start',
+    showOrg: $('cfg-tpl-org').checked,
+    showBrandMark: $('cfg-tpl-brand').checked,
   };
 
   c.hero.eyebrow[l] = $('cfg-h-eyebrow').value.trim();
@@ -1850,6 +2178,23 @@ function bindEvents() {
   document.querySelectorAll('[data-fmt]').forEach((b) => {
     b.addEventListener('click', () => insertMarkdownFmt(b.dataset.fmt));
   });
+
+  // Cover Image Template Picker & Gradient Swatches
+  document.querySelectorAll('[data-tpl-preset]').forEach((b) => {
+    b.addEventListener('click', () => {
+      $('ed-tpl-preset').value = b.dataset.tplPreset;
+      syncTemplatePickerUI();
+      renderLivePreview();
+    });
+  });
+  document.querySelectorAll('[data-tpl-grad]').forEach((b) => {
+    b.addEventListener('click', () => {
+      $('ed-tpl-grad').value = b.dataset.tplGrad;
+      syncTemplatePickerUI();
+      renderLivePreview();
+    });
+  });
+  $('btn-export-poster').addEventListener('click', exportBrandedPosterPng);
 
   $('btn-add-custom-section').addEventListener('click', () => {
     state.editingJob.customSections.push({ title: emptyLocalized(), content: emptyLocalized() });

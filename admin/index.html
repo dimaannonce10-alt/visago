@@ -407,6 +407,29 @@
                     <span class="muted">Positions:</span>
                     <input type="number" id="sc-positions" class="input input-xs" min="1" value="1" />
                   </label>
+                  <label class="inline-select">
+                    <span class="muted">Image Template:</span>
+                    <select id="sc-tpl-preset" class="select select-sm">
+                      <option value="inherit">Site Default</option>
+                      <option value="gradient-bottom">Gradient + Title</option>
+                      <option value="visago-brand">Visago Brand</option>
+                      <option value="editorial-split">Editorial Split</option>
+                      <option value="glass-card">Frosted Glass</option>
+                      <option value="urgent-breaking">Urgent Breaking</option>
+                      <option value="none">Clean Photo Only</option>
+                    </select>
+                  </label>
+                  <label class="inline-select">
+                    <span class="muted">Gradient:</span>
+                    <select id="sc-tpl-grad" class="select select-sm">
+                      <option value="navy">Deep Navy</option>
+                      <option value="cobalt">Electric Blue</option>
+                      <option value="emerald">Emerald</option>
+                      <option value="sunset">Warm Sunset</option>
+                      <option value="royal">Royal Indigo</option>
+                      <option value="obsidian">Dark Obsidian</option>
+                    </select>
+                  </label>
                 </div>
 
                 <label class="field" style="margin-top: 14px;">
@@ -554,6 +577,69 @@
                           </div>
                         </div>
                       </div>
+                    </div>
+                  </div>
+
+                  <!-- Image Cover Template Designer -->
+                  <div class="divider"></div>
+                  <div class="tpl-studio">
+                    <div class="card-head" style="margin-bottom: 10px;">
+                      <div>
+                        <span class="small-label" style="margin-bottom:2px;">Image Overlay Template (Gradient + Title on Photo)</span>
+                        <span class="muted">Automatically renders your title &amp; gradient on top of the uploaded cover photo in AR / FR / EN / ES</span>
+                      </div>
+                      <button type="button" class="btn btn-outline btn-xs" id="btn-export-poster" title="Download this styled cover image as an HD PNG poster">
+                        ⬇ Download Poster PNG
+                      </button>
+                    </div>
+
+                    <input type="hidden" id="ed-tpl-preset" value="inherit" />
+                    <div class="tpl-preset-grid" id="ed-tpl-preset-grid">
+                      <button type="button" class="tpl-preset-btn is-active" data-tpl-preset="inherit">Site Default</button>
+                      <button type="button" class="tpl-preset-btn" data-tpl-preset="gradient-bottom">Gradient + Title</button>
+                      <button type="button" class="tpl-preset-btn" data-tpl-preset="visago-brand">Visago Brand</button>
+                      <button type="button" class="tpl-preset-btn" data-tpl-preset="editorial-split">Editorial Split</button>
+                      <button type="button" class="tpl-preset-btn" data-tpl-preset="glass-card">Frosted Glass</button>
+                      <button type="button" class="tpl-preset-btn" data-tpl-preset="urgent-breaking">Urgent Breaking</button>
+                      <button type="button" class="tpl-preset-btn" data-tpl-preset="none">Clean Photo</button>
+                    </div>
+
+                    <div class="tpl-controls-row">
+                      <div>
+                        <span class="small-label">Gradient Color</span>
+                        <input type="hidden" id="ed-tpl-grad" value="navy" />
+                        <div class="swatch-row" id="ed-tpl-grad-row">
+                          <button type="button" class="grad-swatch grad-swatch--navy is-active" data-tpl-grad="navy" title="Deep Visago Navy"></button>
+                          <button type="button" class="grad-swatch grad-swatch--cobalt" data-tpl-grad="cobalt" title="Electric Cobalt Blue"></button>
+                          <button type="button" class="grad-swatch grad-swatch--emerald" data-tpl-grad="emerald" title="Emerald Green"></button>
+                          <button type="button" class="grad-swatch grad-swatch--sunset" data-tpl-grad="sunset" title="Warm Sunset"></button>
+                          <button type="button" class="grad-swatch grad-swatch--royal" data-tpl-grad="royal" title="Royal Indigo"></button>
+                          <button type="button" class="grad-swatch grad-swatch--obsidian" data-tpl-grad="obsidian" title="Dark Obsidian"></button>
+                        </div>
+                      </div>
+
+                      <div class="options-row" style="margin-top:0;">
+                        <label class="inline-select">
+                          <span class="muted">Align:</span>
+                          <select id="ed-tpl-align" class="select select-sm">
+                            <option value="start">Edge (RTL/LTR)</option>
+                            <option value="center">Centered</option>
+                          </select>
+                        </label>
+                        <label class="check-chip"><input type="checkbox" id="ed-tpl-show-org" checked /> <span>Show Employer</span></label>
+                        <label class="check-chip"><input type="checkbox" id="ed-tpl-show-brand" checked /> <span>Visago Watermark</span></label>
+                      </div>
+                    </div>
+
+                    <div class="form-grid-2" style="margin-top: 10px;">
+                      <label class="field">
+                        <span>Custom Title on Image (optional · current language)</span>
+                        <input type="text" id="ed-tpl-title" class="input input-sm" placeholder="Leave blank to auto-use the Post Title" />
+                      </label>
+                      <label class="field">
+                        <span>Top Pill / Kicker on Image (optional · current language)</span>
+                        <input type="text" id="ed-tpl-kicker" class="input input-sm" placeholder="Leave blank to auto-use Contract / Badge" />
+                      </label>
                     </div>
                   </div>
                 </div>
@@ -912,6 +998,44 @@
                 <label class="check-chip"><input type="checkbox" id="cfg-vis-sectors" checked /> <span>Show Sector Spotlights</span></label>
                 <label class="check-chip"><input type="checkbox" id="cfg-vis-calc" checked /> <span>Show Salary Calculator</span></label>
                 <label class="check-chip"><input type="checkbox" id="cfg-vis-quick" checked /> <span>Show Quick Search Chips</span></label>
+              </div>
+
+              <div class="divider"></div>
+              <h3>Default Cover Image Template (All Posts with Photo)</h3>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Default Template Style</span>
+                  <select id="cfg-tpl-preset" class="select">
+                    <option value="gradient-bottom">Gradient + Title</option>
+                    <option value="visago-brand">Visago Brand Banner</option>
+                    <option value="editorial-split">Editorial Side Split</option>
+                    <option value="glass-card">Frosted Glass Card</option>
+                    <option value="urgent-breaking">Urgent Breaking Spotlight</option>
+                    <option value="none">Clean Photo Only (No Overlay)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Default Gradient Color</span>
+                  <select id="cfg-tpl-grad" class="select">
+                    <option value="navy">Deep Visago Navy</option>
+                    <option value="cobalt">Electric Cobalt Blue</option>
+                    <option value="emerald">Emerald Green</option>
+                    <option value="sunset">Warm Sunset</option>
+                    <option value="royal">Royal Indigo</option>
+                    <option value="obsidian">Dark Obsidian</option>
+                  </select>
+                </label>
+              </div>
+              <div class="options-row">
+                <label class="inline-select">
+                  <span class="muted">Align:</span>
+                  <select id="cfg-tpl-align" class="select select-sm">
+                    <option value="start">Edge (RTL/LTR)</option>
+                    <option value="center">Centered</option>
+                  </select>
+                </label>
+                <label class="check-chip"><input type="checkbox" id="cfg-tpl-org" checked /> <span>Show Employer</span></label>
+                <label class="check-chip"><input type="checkbox" id="cfg-tpl-brand" checked /> <span>Show Visago Watermark</span></label>
               </div>
             </div>
           </div>
