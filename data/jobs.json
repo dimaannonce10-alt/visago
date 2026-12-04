@@ -1,16 +1,144 @@
 {
   "meta": {
     "source": "Visago Career Network",
-    "lastSynced": "2026-11-29",
+    "lastSynced": "2026-12-04",
     "languages": [
       "ar",
       "fr",
       "en",
       "es"
     ],
-    "totalListings": 22
+    "totalListings": 23
   },
   "jobs": [
+    {
+      "id": "visago-ot-equipment-manager-at-apm-te-871828",
+      "status": "published",
+      "sourceUrl": "https://www.linkedin.com/jobs/view/4497239679/",
+      "sourceTag": "Visago · linkedin.com",
+      "category": "tech",
+      "sectorGroup": "private",
+      "organization": "APM",
+      "organizationShort": "L",
+      "brandHue": "#005CE6",
+      "image": "",
+      "logo": "assets/uploads/20261204231037-logo.jpg",
+      "locationKey": "tangier",
+      "location": {
+        "ar": "طنجة، المغرب",
+        "fr": "Tangier, Morocco",
+        "en": "Tangier, Morocco",
+        "es": "Tánger, Marruecos"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "ar": "CDI / بدوام كامل",
+        "fr": "CDI / Full-Time",
+        "en": "CDI / Full-Time",
+        "es": "CDI / Tiempo completo"
+      },
+      "diplomaKey": "bac+5",
+      "diploma": {
+        "ar": "بكالوريا+5 / ماجستير / مهندس",
+        "fr": "Bac+5 / Master / Ingénieur",
+        "en": "Bac+5 / Master / Engineer",
+        "es": "Bac+5 / Máster / Ingeniero"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-04",
+      "deadline": "",
+      "compensation": {
+        "ar": "تنافسية / حسب الملف الشخصي",
+        "fr": "Competitive / According to profile",
+        "en": "Competitive / According to profile",
+        "es": "Competitivo / Según perfil"
+      },
+      "title": {
+        "ar": "مدير معدات العمليات التشغيلية بشركة APM Terminals – منطقة طنجة الحضرية | وظائف لينكد إن",
+        "fr": "OT Equipment Manager at APM Terminals — Tangier Metropolitan Area | LinkedIn Jobs",
+        "en": "OT Equipment Manager at APM Terminals — Tangier Metropolitan Area | LinkedIn Jobs",
+        "es": "Responsable de Equipos OT en APM Terminals — Área Metropolitana de Tánger | Empleos en LinkedIn"
+      },
+      "summary": {
+        "ar": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)",
+        "fr": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)",
+        "en": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)",
+        "es": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)"
+      },
+      "body": {
+        "ar": "APM Terminalsمنطقة طنجة الحضرية\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n* لا ينطبق \n* دوام كامل \n* النقل والخدمات اللوجستية وسلسلة التوريد والتخزين\n\nتزيد الإحالات من فرصك في إجراء المقابلات في APM Terminals بمقدار 2x\n\nانظر من تعرفه\n\n## وظائف مماثلة\n\n* مدير أنظمة OT\n\n### مدير أنظمة التكنولوجيا التشغيلية\n\n#### محطات APM\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أيام   \n* مشرف صيانة\n\n### مشرف صيانة\n\n#### يازاكي المغرب\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 11 ساعة   \n* قائد الصيانة\n\n### قائد الصيانة\n\n#### أبتيف\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوعين   \n* مشرف صيانة\n\n### مشرف صيانة\n\n#### شركة لير\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوعين   \n* مشرفو الخدمة (M / F) OTIS MAROC\n\n### مشرفو الخدمة (رجال / رجال) أوتيس المغرب\n\n#### شركة اوتيس للمصاعد\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أشهر   \n* مديرو مشاريع المعدات الجديدة (M / F) أوتيس المغرب\n\n### مديرو مشاريع المعدات الجديدة (M/F) أوتيس المغرب\n\n#### شركة اوتيس للمصاعد\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أشهر   \n* مهندس صيانة\n\n### مهندس صيانة\n\n#### أبتيف\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* مدير البنية التحتية لتكنولوجيا المعلومات\n\n### مدير البنية التحتية لتكنولوجيا المعلومات\n\n#### ايه بي مولر - ميرسك\n\nمنطقة طنجة الحضرية\n\nمنذ يومين   \n* محلل الصيانة\n\n### محلل الصيانة\n\n#### ايه بي مولر - ميرسك\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* مشرف هندسة\n\n### مشرف هندسة\n\n#### اتصال TE\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ شهر واحد   \n* فني صيانة\n\n### فني صيانة\n\n#### فاليو\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوعين   \n* فريق النشر السريع BIM - أخصائي موثوقية AM\n\n### فريق النشر السريع BIM - متخصص في موثوقية AM\n\n#### محطات APM\n\nمنطقة طنجة الحضرية\n\nمنذ أسبوع واحد   \n* مهندس صيانة\n\n### مهندس صيانة\n\n#### التنقل\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ يومين   \n* مدير إطلاق المشروع\n\n### مدير إطلاق المشروع\n\n#### اتصال TE\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ شهر واحد   \n* سيد القطر\n\n### سيد الساحبة\n\n#### سفيتزر\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أيام   \n* فني صيانة\n\n### فني صيانة\n\n#### إجمالي الطاقات\n\nمنطقة طنجة الحضرية\n\nمنذ 7 ساعات   \n* رئيس مركز الزيارة الفنية – طنجة\n\n### رئيس مركز الزيارة الفنية – طنجة\n\n#### اس جي اس\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 4 أسابيع   \n* مهندس رئيسي – الدرجة الأولى\n\n### كبير المهندسين - الدرجة الأولى\n\n#### سفيتزر\n\nمنطقة طنجة الحضرية\n\nمنذ أسبوع واحد   \n* مهندس إنتاج\n\n### مهندس إنتاج\n\n#### ORAU A.Ş.\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 3 أيام   \n* قائد هندسة التصنيع\n\n### قائد هندسة التصنيع\n\n#### التنقل\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 4 أيام   \n* مدير سلسلة التوريد\n\n### مدير سلسلة التوريد\n\n#### جينثيرم\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* منسق العمليات\n\n### منسق العمليات\n\n#### اس جي اس\n\nمنطقة طنجة الحضرية\n\nمنذ شهرين   \n* قائد المشتريات والمرافق\n\n### قائد المشتريات والمرافق\n\n#### مجموعة إكسبليو\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ يوم واحد   \n*مهندس عمليات\n\n### مهندس العمليات\n\n#### فيرجينت\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* مدير أعمال (M/F)\n\n### مدير أعمال (رجال/نساء)\n\n#### مجموعة برتراندت\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 8 أشهر   \n* مشرفو المرافق الجدد (M / F) OTIS MAROC\n\n### مشرفو المرافق الجدد (رجال/نساء) أوتيس المغرب\n\n#### شركة اوتيس للمصاعد\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أشهر   \n* مشرف التخطيط\n\n### مشرف التخطيط\n\n#### ايه بي مولر - ميرسك\n\nمنطقة طنجة الحضرية\n\nمنذ 4 أيام\n\n## شاهد الناس أيضا\n\n## اكتشف أهم المحتوى على LinkedIn\n\nابحث عن المشاركات والرؤى المنسقة للمواضيع ذات الصلة، كل ذلك في مكان واحد.\n\nعرض المحتوى الأعلى",
+        "fr": "APM TerminalsTangier Metropolitan Area\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n*    Not Applicable \n*    Full-time \n*    Transportation, Logistics, Supply Chain and Storage \n\nReferrals increase your chances of interviewing at APM Terminals by 2x\n\nSee who you know\n\n## Similar jobs\n\n*   OT Systems Manager\n\n### OT Systems Manager\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n3 days ago   \n*   Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Yazaki Morocco\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n11 hours ago   \n*   Maintenance Leader\n\n### Maintenance Leader\n\n#### Aptiv\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n*   Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Lear Corporation\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n*   SUPERVISEURS SERVICE (H/F) OTIS MAROC\n\n### SUPERVISEURS SERVICE (H/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n*   NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n### NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n*   Maintenance Engineer\n\n### Maintenance Engineer\n\n#### Aptiv\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   IT Infrastructure Manager\n\n### IT Infrastructure Manager\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n2 days ago   \n*   Maintenance Analyst\n\n### Maintenance Analyst\n\n#### A.P. Moller - Maersk\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   Supervisor Engineering\n\n### Supervisor Engineering\n\n#### TE Connectivity\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n*   Maintenance Technician\n\n### Maintenance Technician\n\n#### Valeo\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n*   BIM Rapid Deployment Team - AM Reliability Specialist\n\n### BIM Rapid Deployment Team - AM Reliability Specialist\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n1 week ago   \n*   Maintenance Engineer\n\n### Maintenance Engineer\n\n#### OPmobility\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 days ago   \n*   Project Launch Manager\n\n### Project Launch Manager\n\n#### TE Connectivity\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n*   Tug Master\n\n### Tug Master\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n3 days ago   \n*   TECHNICIEN MAINTENANCE\n\n### TECHNICIEN MAINTENANCE\n\n#### TotalEnergies\n\nTangier Metropolitan Area\n\n7 hours ago   \n*   Chef de centre de visite technique – Tanger\n\n### Chef de centre de visite technique – Tanger\n\n#### SGS\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n4 weeks ago   \n*   Chief Engineer – 1st Class\n\n### Chief Engineer – 1st Class\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n1 week ago   \n*   Production Engineer\n\n### Production Engineer\n\n#### ORAU A.Ş.\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n3 days ago   \n*   Manufacturing Engineering Lead\n\n### Manufacturing Engineering Lead\n\n#### OPmobility\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n4 days ago   \n*   Supply Chain Manager\n\n### Supply Chain Manager\n\n#### Gentherm\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   Operations Coordinator\n\n### Operations Coordinator\n\n#### SGS\n\nTangier Metropolitan Area\n\n2 months ago   \n*   Procurement & Facilities Lead\n\n### Procurement & Facilities Lead\n\n#### Expleo Group\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 day ago   \n*   Process Engineer\n\n### Process Engineer\n\n#### Versigent\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   Chargé(e) d’affaires (H/F)\n\n### Chargé(e) d’affaires (H/F)\n\n#### Bertrandt Group\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n8 months ago   \n*   SUPERVISEURS NOUVELLE INSTALLATION (H/F) OTIS MAROC\n\n### SUPERVISEURS NOUVELLE INSTALLATION (H/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n*   Planning Supervisor\n\n### Planning Supervisor\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n4 days ago   \n\n## People also viewed\n\n## Explore top content on LinkedIn\n\nFind curated posts and insights for relevant topics all in one place.\n\nView top content",
+        "en": "APM TerminalsTangier Metropolitan Area\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n* Not Applicable \n* Full-time \n* Transportation, Logistics, Supply Chain and Storage\n\nReferrals increase your chances of interviewing at APM Terminals by 2x\n\nSee who you know\n\n## Similar jobs\n\n*OT Systems Manager\n\n### OT Systems Manager\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n3 days ago   \n* Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Yazaki Morocco\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n11 hours ago   \n* Maintenance Leader\n\n### Maintenance Leader\n\n#### Aptiv\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n* Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Lear Corporation\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n* SERVICE SUPERVISORS (M/F) OTIS MAROC\n\n### SERVICE SUPERVISORS (M/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n* NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n### NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n* Maintenance Engineer\n\n### Maintenance Engineer\n\n#### Aptiv\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* IT Infrastructure Manager\n\n### IT Infrastructure Manager\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n2 days ago   \n* Maintenance Analyst\n\n### Maintenance Analyst\n\n#### A.P. Moller - Maersk\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* Supervisor Engineering\n\n### Supervisor Engineering\n\n#### TE Connectivity\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n* Maintenance Technician\n\n### Maintenance Technician\n\n#### Valeo\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n* BIM Rapid Deployment Team - AM Reliability Specialist\n\n### BIM Rapid Deployment Team - AM Reliability Specialist\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n1 week ago   \n* Maintenance Engineer\n\n### Maintenance Engineer\n\n#### OPmobility\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 days ago   \n* Project Launch Manager\n\n### Project Launch Manager\n\n#### TE Connectivity\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n*Tug Master\n\n### Tug Master\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n3 days ago   \n* MAINTENANCE TECHNICIAN\n\n### MAINTENANCE TECHNICIAN\n\n#### TotalEnergies\n\nTangier Metropolitan Area\n\n7 hours ago   \n* Head of technical visit center – Tangier\n\n### Head of technical visit center – Tangier\n\n#### SGS\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n4 weeks ago   \n* Chief Engineer – 1st Class\n\n### Chief Engineer – 1st Class\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n1 week ago   \n* Production Engineer\n\n### Production Engineer\n\n#### ORAU A.Ş.\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n3 days ago   \n* Manufacturing Engineering Lead\n\n### Manufacturing Engineering Lead\n\n#### OPmobility\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n4 days ago   \n*Supply Chain Manager\n\n### Supply Chain Manager\n\n#### Gentherm\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* Operations Coordinator\n\n### Operations Coordinator\n\n#### SGS\n\nTangier Metropolitan Area\n\n2 months ago   \n* Procurement & Facilities Lead\n\n### Procurement & Facilities Lead\n\n#### Expleo Group\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 day ago   \n*Process Engineer\n\n### Process Engineer\n\n#### Versigent\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* Business manager (M/F)\n\n### Business manager (M/F)\n\n#### Bertrandt Group\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n8 months ago   \n* NEW FACILITY SUPERVISORS (M/F) OTIS MAROC\n\n### NEW FACILITY SUPERVISORS (M/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n* Planning Supervisor\n\n### Planning Supervisor\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n4 days ago\n\n## People also viewed\n\n## Explore top content on LinkedIn\n\nFind curated posts and insights for relevant topics all in one place.\n\nView top content",
+        "es": "APM TerminalsÁrea Metropolitana de Tánger\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n* No Aplica \n* Tiempo completo \n* Transporte, Logística, Cadena de Suministro y Almacenamiento\n\nLas referencias aumentan al doble sus posibilidades de entrevistar en APM Terminals\n\nver a quien conoces\n\n## Trabajos similares\n\n*Gerente de Sistemas OT\n\n### Gerente de sistemas OT\n\n#### Terminales APM\n\nÁrea Metropolitana de Tánger\n\nHace 3 días   \n*Supervisor de mantenimiento\n\n### Supervisor de mantenimiento\n\n#### Yazaki Marruecos\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 11 horas   \n*Líder de mantenimiento\n\n### Líder de mantenimiento\n\n#### Apto\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 2 semanas   \n*Supervisor de mantenimiento\n\n### Supervisor de mantenimiento\n\n#### Corporación Lear\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 2 semanas   \n* SUPERVISORES DE SERVICIO (H/M) OTIS MAROC\n\n### SUPERVISORES DE SERVICIO (H/M) OTIS MAROC\n\n#### Otis ascensor Co.\n\nÁrea Metropolitana de Tánger\n\nhace 3 meses   \n* DIRECTORES DE PROYECTO DE EQUIPOS NUEVOS (M/F) OTIS MARRUECOS\n\n### DIRECTORES DE PROYECTO DE EQUIPOS NUEVOS (H/M) OTIS MARRUECOS\n\n#### Otis ascensor Co.\n\nÁrea Metropolitana de Tánger\n\nhace 3 meses   \n*Ingeniero de mantenimiento\n\n### Ingeniero de mantenimiento\n\n#### Apto\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Gerente de Infraestructura TI\n\n### Gerente de Infraestructura TI\n\n#### AP Moller - Maersk\n\nÁrea Metropolitana de Tánger\n\nHace 2 días   \n* Analista de Mantenimiento\n\n### Analista de mantenimiento\n\n#### AP Moller - Maersk\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Supervisor de Ingeniería\n\n### Supervisor de Ingeniería\n\n#### Conectividad TE\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 1 mes   \n*Técnico de mantenimiento\n\n### Técnico de mantenimiento\n\n#### Valeo\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 2 semanas   \n* Equipo de implementación rápida BIM - Especialista en confiabilidad AM\n\n### Equipo de implementación rápida de BIM - Especialista en confiabilidad AM\n\n#### Terminales APM\n\nÁrea Metropolitana de Tánger\n\nHace 1 semana   \n*Ingeniero de mantenimiento\n\n### Ingeniero de mantenimiento\n\n#### OPmovilidad\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 2 días   \n* Responsable de Lanzamiento de Proyectos\n\n### Gerente de lanzamiento de proyectos\n\n#### Conectividad TE\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 1 mes   \n* Maestro remolcador\n\n### Maestro remolcador\n\n#### Suiza\n\nÁrea Metropolitana de Tánger\n\nHace 3 días   \n*TÉCNICO DE MANTENIMIENTO\n\n### TÉCNICO DE MANTENIMIENTO\n\n#### Energías Totales\n\nÁrea Metropolitana de Tánger\n\nhace 7 horas   \n* Responsable del centro de visitas técnicas – Tánger\n\n### Responsable del centro de visitas técnicas – Tánger\n\n#### SGS\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 4 semanas   \n* Ingeniero Jefe - 1ra Clase\n\n### Ingeniero jefe - 1.ª clase\n\n#### Suiza\n\nÁrea Metropolitana de Tánger\n\nHace 1 semana   \n*Ingeniero de producción\n\n### Ingeniero de producción\n\n#### ORAU A.Ş.\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 3 días   \n* Líder de Ingeniería de Manufactura\n\n### Líder de ingeniería de fabricación\n\n#### OPmovilidad\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 4 días   \n*Gerente de Cadena de Suministro\n\n### Gerente de cadena de suministro\n\n#### Gentherm\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Coordinador de Operaciones\n\n### Coordinador de Operaciones\n\n#### SGS\n\nÁrea Metropolitana de Tánger\n\nhace 2 meses   \n* Líder de Adquisiciones e Instalaciones\n\n### Líder de adquisiciones e instalaciones\n\n#### Grupo Expleo\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 día   \n*Ingeniero de Procesos\n\n### Ingeniero de procesos\n\n#### Versigente\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Gerente de Negocios (H/M)\n\n### Gerente comercial (H/M)\n\n#### Grupo Bertrandt\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 8 meses   \n* NUEVOS SUPERVISORES DE INSTALACIONES (M/F) OTIS MAROC\n\n### NUEVOS SUPERVISORES DE INSTALACIONES (H/M) OTIS MAROC\n\n#### Otis ascensor Co.\n\nÁrea Metropolitana de Tánger\n\nhace 3 meses   \n*Supervisor de Planificación\n\n### Supervisor de planificación\n\n#### AP Moller - Maersk\n\nÁrea Metropolitana de Tánger\n\nHace 4 días\n\n## La gente también vio\n\n## Explora el contenido principal en LinkedIn\n\nEncuentre publicaciones seleccionadas e información valiosa sobre temas relevantes, todo en un solo lugar.\n\nVer contenido principal"
+      },
+      "missions": {
+        "ar": [
+          "غير قابل للتطبيق",
+          "النقل والخدمات اللوجستية وسلسلة التوريد والتخزين",
+          "مدير أنظمة OT",
+          "مشرف صيانة",
+          "قائد الصيانة",
+          "مشرف صيانة",
+          "مشرفو الخدمة (M / F) OTIS MAROC",
+          "مديرو مشاريع المعدات الجديدة (M / F) أوتيس المغرب"
+        ],
+        "fr": [
+          "Not Applicable",
+          "Transportation, Logistics, Supply Chain and Storage",
+          "OT Systems Manager",
+          "Maintenance Supervisor",
+          "Maintenance Leader",
+          "Maintenance Supervisor",
+          "SUPERVISEURS SERVICE (H/F) OTIS MAROC",
+          "NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO"
+        ],
+        "en": [
+          "Not Applicable",
+          "Transportation, Logistics, Supply Chain and Storage",
+          "OT Systems Manager",
+          "Maintenance Supervisor",
+          "Maintenance Leader",
+          "Maintenance Supervisor",
+          "SERVICE SUPERVISORS (M/F) OTIS MAROC",
+          "NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO"
+        ],
+        "es": [
+          "No aplicable",
+          "Transporte, Logística, Cadena de Suministro y Almacenamiento",
+          "Gerente de Sistemas OT",
+          "supervisor de mantenimiento",
+          "Líder de Mantenimiento",
+          "supervisor de mantenimiento",
+          "SUPERVISORES DE SERVICIO (H/M) OTIS MAROC",
+          "DIRECTORES DE PROYECTO DE EQUIPOS NUEVOS (H/M) OTIS MARRUECOS"
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "سيد الساحبة"
+        ],
+        "fr": [
+          "Tug Master"
+        ],
+        "en": [
+          "Tug Master"
+        ],
+        "es": [
+          "Maestro remolcador"
+        ]
+      },
+      "benefits": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "customSections": [],
+      "gallery": []
+    },
     {
       "id": "visago-msps-sante-2026",
       "sourceUrl": "https://www.sante.gov.ma/",
