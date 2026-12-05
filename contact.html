@@ -28,23 +28,27 @@
           <form class="content-card" id="contact-form">
             <div class="form-group">
               <label class="form-label" for="c-name" style="display:block;margin-block-end:6px;" data-pt="guides.letterName"></label>
-              <input id="c-name" class="number-input" style="font-family:inherit;font-weight:500;" type="text" required />
+              <input id="c-name" name="name" class="number-input" style="font-family:inherit;font-weight:500;" type="text" required />
             </div>
             <div class="form-group">
-              <label class="form-label" for="c-email" style="display:block;margin-block-end:6px;">Email</label>
-              <input id="c-email" class="number-input" style="font-family:inherit;font-weight:500;" type="email" placeholder="name@example.com" required />
+              <label class="form-label" for="c-email" style="display:block;margin-block-end:6px;" id="c-email-label">Email</label>
+              <input id="c-email" name="email" class="number-input" style="font-family:inherit;font-weight:500;" type="email" placeholder="name@example.com" required />
             </div>
             <div class="form-group">
-              <label class="form-label" for="c-msg" style="display:block;margin-block-end:6px;">Message</label>
-              <textarea id="c-msg" class="form-textarea" required></textarea>
+              <label class="form-label" for="c-subject" style="display:block;margin-block-end:6px;" id="c-subject-label">Subject</label>
+              <select id="c-subject" name="subject" class="number-input" style="font-family:inherit;font-weight:500;"></select>
             </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;" data-pt="contact.sendBtn"></button>
-            <p style="margin: var(--space-4) 0 0; font-size: var(--text-xs); color: var(--ink-muted);">
-              📧 contact@visago.careers · 📍 Casablanca &amp; Rabat, Morocco
-            </p>
+            <div class="form-group">
+              <label class="form-label" for="c-msg" style="display:block;margin-block-end:6px;" id="c-msg-label">Message</label>
+              <textarea id="c-msg" name="message" class="form-textarea" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="c-submit-btn" style="width: 100%;" data-pt="contact.sendBtn"></button>
+            <div id="contact-status-box" hidden style="margin-top: var(--space-4); padding: 12px 14px; border-radius: var(--radius-md); font-size: var(--text-sm);"></div>
+            <div id="contact-direct-info" style="margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-subtle); font-size: var(--text-xs); color: var(--ink-muted); display: flex; flex-direction: column; gap: 6px;"></div>
           </form>
 
           <div>
+            <div class="content-card" id="contact-channels-card" style="margin-bottom: var(--space-5);"></div>
             <h2 style="margin: 0 0 var(--space-4); font-family: var(--font-display);" data-pt="contact.faqTitle"></h2>
             <div id="contact-faq-list"></div>
           </div>

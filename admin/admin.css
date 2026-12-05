@@ -867,6 +867,115 @@ code {
   padding: 20px;
 }
 .modal-dialog { width: 100%; max-width: 820px; }
+.modal-dialog--share { max-width: 680px; max-height: 92vh; overflow-y: auto; }
+
+/* Analytics & Performance Gauges, Bars & Activity */
+.gauge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gauge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.gauge-ring {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  border: 5px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.gauge-ring--good { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+.gauge-ring--mid { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+.gauge-ring--bad { border-color: var(--rose); color: var(--rose); background: var(--rose-soft); }
+
+.vitals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.vital-pill {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vital-pill span { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+.vital-pill strong { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+
+.bar-row { display: flex; flex-direction: column; gap: 4px; }
+.bar-row-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+.bar-track { height: 8px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--navy), var(--blue)); transition: width 300ms ease; }
+.bar-fill--emerald { background: linear-gradient(90deg, #047857, #10B981); }
+
+.endpoint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.activity-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+/* Social Share Kit Modal */
+.share-url-box {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.share-url-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.share-launch-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #FFF;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+.share-pill:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.share-pill--wa { background: #16A34A; }
+.share-pill--tg { background: #0284C7; }
+.share-pill--fb { background: #1D4ED8; }
+.share-pill--li { background: #0A66C2; }
+.share-pill--x { background: #0F172A; }
+
+@media (max-width: 680px) {
+  .gauge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* Toast */
 .toast {

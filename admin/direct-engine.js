@@ -1064,5 +1064,38 @@ export async function directApi(cfg, path, options = {}) {
     return ghDeleteFile(cfg, rel, `Admin: delete ${rel}`);
   }
 
+  if (method === 'GET' && path === '/api/analytics') {
+    const [repoRes, commitsRes, buildsRes] = await Promise.all([
+      ghFetch(cfg, `/repos/${cfg.owner}/${cfg.repo}`).catch(() => null),
+      ghFetch(cfg, `/repos/${cfg.owner}/${cfg.repo}/commits?sha=${encodeURIComponent(cfg.branch)}&per_page=12`).catch(() => null),
+      ghFetch(cfg, `/repos/${cfg.owner}/${cfg.repo}/pages/builds?per_page=5`).catch(() => null),
+    ]);
+    const repoInfo = repoRes && repoRes.ok ? await repoRes.json() : {};
+    const commitsRaw = commitsRes && commitsRes.ok ? await commitsRes.json() : [];
+    const buildsRaw = buildsRes && buildsRes.ok ? await buildsRes.json() : [];
+    return {
+      ok: true,
+      repoSizeKb: repoInfo.size || 0,
+      defaultBranch: repoInfo.default_branch || cfg.branch,
+      pushedAt: repoInfo.pushed_at || '',
+      commits: Array.isArray(commitsRaw)
+        ? commitsRaw.map((c) => ({
+            sha: (c.sha || '').slice(0, 7),
+            message: (c.commit?.message || '').split('\n')[0],
+            date: c.commit?.author?.date || '',
+            author: c.commit?.author?.name || c.author?.login || 'Admin',
+          }))
+        : [],
+      pagesBuilds: Array.isArray(buildsRaw)
+        ? buildsRaw.map((b) => ({
+            status: b.status || 'unknown',
+            createdAt: b.created_at || '',
+            durationMs: b.duration || 0,
+            error: b.error?.message || '',
+          }))
+        : [],
+    };
+  }
+
   throw new Error(`Unsupported direct API route: ${method} ${path}`);
 }

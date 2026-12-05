@@ -21,8 +21,9 @@ const VIEW_META = {
   scraper: ['Smart Job Link Scraper', 'Paste any job offer URL to scrape, translate & publish'],
   posts: ['Posts & Jobs', 'Create custom posts, manage drafts, pin & reorder'],
   scholarships: ['Scholarships', 'Manage international & Moroccan study grants'],
-  site: ['Full Site Control', 'Branding, theme colors, hero, banners, visibility, socials & SEO'],
+  site: ['Full Site Control', 'Branding, theme colors, hero, banners, contact, legal & SEO'],
   media: ['Media Library', 'Upload, download & manage images hosted on Visago'],
+  analytics: ['Analytics & Speed', 'Live PageSpeed Core Web Vitals, uptime, data health & traffic'],
 };
 
 const state = {
@@ -58,6 +59,14 @@ const state = {
 
   // Media picker callback
   mediaPickCallback: null,
+
+  // Social Share Kit state
+  shareJob: null,
+  shareLang: 'ar',
+  sharePlatform: 'facebook',
+
+  // Analytics telemetry cache
+  analyticsRemote: null,
 };
 
 // ============================================================================
@@ -332,6 +341,7 @@ async function refreshState(silent = false) {
     renderScholList();
     renderMediaLibrary();
     loadSiteConfigIntoForm();
+    renderAnalyticsView();
     if (!silent) setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
   } catch (err) {
     setSyncStatus('Sync Error', true);
@@ -364,6 +374,12 @@ function switchView(viewName) {
   // Close mobile sidebar
   $('admin-sidebar').classList.remove('is-open');
   $('mobile-backdrop').hidden = true;
+
+  if (viewName === 'analytics') {
+    renderAnalyticsView();
+    loadRemoteAnalytics();
+    runEndpointHealthCheck();
+  }
 }
 
 function applyTheme(theme) {
@@ -744,6 +760,7 @@ function renderPostsList() {
             <button type="button" class="btn btn-ghost btn-xs" data-move-up="${esc(j.id)}" title="Move Up">↑</button>
             <button type="button" class="btn btn-ghost btn-xs" data-move-down="${esc(j.id)}" title="Move Down">↓</button>
             <button type="button" class="btn btn-outline btn-xs" data-toggle-pub="${esc(j.id)}">${st === 'published' ? 'Unpublish' : 'Publish'}</button>
+            <button type="button" class="btn btn-outline btn-xs" data-share-job="${esc(j.id)}" title="Get ready-to-post social share kit">Share</button>
             <button type="button" class="btn btn-primary btn-xs" data-edit-job="${esc(j.id)}">Edit</button>
             <button type="button" class="btn btn-danger-outline btn-xs" data-del-job="${esc(j.id)}">Delete</button>
           </div>
@@ -756,6 +773,13 @@ function renderPostsList() {
     b.addEventListener('click', () => {
       const job = state.jobs.find((x) => x.id === b.dataset.editJob);
       if (job) openPostBuilder(job);
+    });
+  });
+
+  container.querySelectorAll('[data-share-job]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const job = state.jobs.find((x) => x.id === b.dataset.shareJob);
+      if (job) openShareKitModal(job, false);
     });
   });
 
@@ -1522,11 +1546,15 @@ async function savePostBuilder() {
   try {
     const endpoint = j.id ? `/api/jobs/${encodeURIComponent(j.id)}` : '/api/jobs';
     const method = j.id ? 'PUT' : 'POST';
-    await api(endpoint, { method, body: j });
+    const res = await api(endpoint, { method, body: j });
+    const savedJob = res.job || j;
     await refreshState(true);
     $('post-editor-panel').hidden = true;
     $('posts-list-panel').hidden = false;
     showToast('Post saved & committed to Visago!');
+    if ((savedJob.status || 'published') === 'published') {
+      openShareKitModal(savedJob, true);
+    }
   } catch (err) {
     showToast(`Save failed: ${err.message}`, 4500);
   } finally {
@@ -1701,8 +1729,23 @@ function normalizeSiteConfig(raw) {
   };
   c.footer = {
     tagline: ensureLocalized(c.footer?.tagline),
-    contactEmail: c.footer?.contactEmail || '',
+    contactEmail: c.footer?.contactEmail || 'dimaannonce10@gmail.com',
     socials: { linkedin: '', facebook: '', instagram: '', whatsapp: '', telegram: '', ...(c.footer?.socials || {}) },
+  };
+  c.contact = {
+    email: c.contact?.email || c.footer.contactEmail || 'dimaannonce10@gmail.com',
+    location: c.contact?.location || 'Casablanca & Rabat, Morocco',
+    formEndpoint: c.contact?.formEndpoint || '',
+    responseTime: c.contact?.responseTime || '24–48 hours',
+  };
+  c.legal = {
+    lastUpdated: c.legal?.lastUpdated || todayIso(),
+    privacyExtra: ensureLocalized(c.legal?.privacyExtra),
+    termsExtra: ensureLocalized(c.legal?.termsExtra),
+  };
+  c.analytics = {
+    ga4Id: c.analytics?.ga4Id || '',
+    goatCounterCode: c.analytics?.goatCounterCode || '',
   };
   return c;
 }
@@ -1748,7 +1791,13 @@ function loadSiteConfigIntoForm() {
   $('cfg-soc-instagram').value = c.footer.socials.instagram || '';
   $('cfg-soc-whatsapp').value = c.footer.socials.whatsapp || '';
   $('cfg-soc-telegram').value = c.footer.socials.telegram || '';
+  $('cfg-contact-location').value = c.contact.location || '';
+  $('cfg-contact-response').value = c.contact.responseTime || '';
+  $('cfg-contact-endpoint').value = c.contact.formEndpoint || '';
+  $('cfg-legal-updated').value = c.legal.lastUpdated || todayIso();
   $('cfg-admin-api-url').value = c.adminApiUrl || state.apiBase || '';
+  if ($('an-ga4-id')) $('an-ga4-id').value = c.analytics.ga4Id || '';
+  if ($('an-gc-code')) $('an-gc-code').value = c.analytics.goatCounterCode || '';
 
   loadSiteLangFields();
   refreshSiteMediaPreviews();
@@ -1831,6 +1880,16 @@ function syncSiteConfigFromForm() {
     instagram: $('cfg-soc-instagram').value.trim(),
     whatsapp: $('cfg-soc-whatsapp').value.trim(),
     telegram: $('cfg-soc-telegram').value.trim(),
+  };
+  c.contact = {
+    email: c.footer.contactEmail || 'dimaannonce10@gmail.com',
+    location: $('cfg-contact-location').value.trim() || 'Casablanca & Rabat, Morocco',
+    formEndpoint: $('cfg-contact-endpoint').value.trim(),
+    responseTime: $('cfg-contact-response').value.trim() || '24–48 hours',
+  };
+  c.legal = {
+    ...(c.legal || {}),
+    lastUpdated: $('cfg-legal-updated').value || todayIso(),
   };
   return c;
 }
@@ -2099,10 +2158,12 @@ function bindEvents() {
         showToast('Scholarship scraped & published live!');
         switchView('scholarships');
       } else {
-        await api('/api/jobs', { method: 'POST', body: built.item });
+        const res = await api('/api/jobs', { method: 'POST', body: built.item });
+        const savedJob = res.job || built.item;
         await refreshState(true);
         showToast('Job offer scraped, translated & published live!');
         switchView('posts');
+        openShareKitModal(savedJob, true);
       }
       $('scrape-result-panel').hidden = true;
       $('scrape-url-input').value = '';
@@ -2505,6 +2566,616 @@ function bindEvents() {
   $('media-modal').addEventListener('click', (e) => {
     if (e.target.id === 'media-modal') $('media-modal').hidden = true;
   });
+
+  // Social Share Kit Modal bindings
+  $('btn-close-share-modal').addEventListener('click', () => ($('share-modal').hidden = true));
+  $('share-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'share-modal') $('share-modal').hidden = true;
+  });
+  document.querySelectorAll('[data-share-lang]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.shareLang = b.dataset.shareLang;
+      renderShareKitModal();
+    });
+  });
+  document.querySelectorAll('[data-share-platform]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.sharePlatform = b.dataset.sharePlatform;
+      renderShareKitModal();
+    });
+  });
+  $('btn-copy-share-url').addEventListener('click', async () => {
+    const u = $('share-direct-url').value;
+    try {
+      await navigator.clipboard.writeText(u);
+      showToast('Direct post link copied!');
+    } catch {
+      $('share-direct-url').select();
+      showToast('Press Cmd/Ctrl+C to copy link.');
+    }
+  });
+  $('btn-copy-share-caption').addEventListener('click', async () => {
+    const txt = $('share-caption-box').value;
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast('Ready-to-post caption + link copied!');
+    } catch {
+      $('share-caption-box').select();
+      showToast('Press Cmd/Ctrl+C to copy post.');
+    }
+  });
+  $('share-caption-box').addEventListener('input', updateShareLaunchLinks);
+  $('btn-share-download-poster').addEventListener('click', () => {
+    if (!state.shareJob) return;
+    const prevEditing = state.editingJob;
+    const prevLang = state.prevLang;
+    state.editingJob = normalizeJobForEditor(state.shareJob);
+    state.prevLang = state.shareLang;
+    exportBrandedPosterPngFromJob(state.editingJob, state.shareLang).finally(() => {
+      state.editingJob = prevEditing;
+      state.prevLang = prevLang;
+    });
+  });
+
+  // Analytics & Performance bindings
+  $('btn-run-perf-audit').addEventListener('click', runLivePageSpeedAudit);
+  $('btn-ping-endpoints').addEventListener('click', runEndpointHealthCheck);
+  $('btn-refresh-analytics').addEventListener('click', () => {
+    renderAnalyticsView();
+    loadRemoteAnalytics();
+    runEndpointHealthCheck();
+  });
+  $('btn-save-analytics').addEventListener('click', async () => {
+    const cfg = syncSiteConfigFromForm();
+    cfg.analytics = {
+      ga4Id: $('an-ga4-id').value.trim(),
+      goatCounterCode: $('an-gc-code').value.trim().replace(/[^a-zA-Z0-9-]/g, ''),
+    };
+    const btn = $('btn-save-analytics');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    setSyncStatus('Saving analytics IDs...', true);
+    try {
+      await api('/api/site-config', { method: 'PUT', body: cfg });
+      await refreshState(true);
+      showToast('Live visitor tracking saved across all 10 pages!');
+    } catch (err) {
+      showToast(err.message, 4000);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Save Tracking IDs to Site';
+      setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+    }
+  });
+}
+
+// ============================================================================
+// READY-TO-POST SOCIAL SHARE KIT (Auto-opened after Publishing)
+// ============================================================================
+
+function getLiveSiteBaseUrl() {
+  if (state.repo?.liveUrl) return state.repo.liveUrl.replace(/\/+$/, '') + '/';
+  if (state.directCfg?.owner && state.directCfg?.repo) {
+    return `https://${state.directCfg.owner}.github.io/${state.directCfg.repo}/`;
+  }
+  return 'https://dimaannonce10-alt.github.io/visago/';
+}
+
+function getPostShareUrl(job, lang = 'ar') {
+  const base = getLiveSiteBaseUrl();
+  return `${base}?lang=${encodeURIComponent(lang)}&job=${encodeURIComponent(job.id)}`;
+}
+
+function buildSocialPostText(job, platform, lang) {
+  const url = getPostShareUrl(job, lang);
+  const title = loc(job.title, lang) || job.organization || 'New Opportunity';
+  const org = job.organization || '';
+  const location = loc(job.location, lang) || '';
+  const comp = loc(job.compensation, lang) || '';
+  const contract = loc(job.contract, lang) || '';
+  const summary = loc(job.summary, lang) || '';
+  const deadline = job.deadline || '';
+  const brand = state.siteConfig?.brandName || 'Visago';
+
+  const copy = {
+    ar: {
+      badge: job.visaSponsored ? '✈️ فرصة عمل بالخارج (فيزا)' : job.category === 'public' ? '🏛️ مباراة الوظيفة العمومية' : '💼 عرض عمل جديد',
+      org: 'المؤسسة',
+      loc: 'المكان',
+      sal: 'الراتب/التعويض',
+      dl: 'آخر أجل',
+      cta: '👇 التفاصيل الكاملة وطريقة التقديم عبر الرابط:',
+      tags: job.visaSponsored ? '#وظائف #عمل_بالخارج #فيزا #فرص_عمل #المغرب #Visago' : '#وظائف #المغرب #مباريات #الوظيفة_العمومية #توظيف #Visago',
+    },
+    fr: {
+      badge: job.visaSponsored ? '✈️ Offre Internationale (Visa)' : job.category === 'public' ? '🏛️ Concours Public (Wadifa)' : '💼 Nouvelle Offre d’Emploi',
+      org: 'Employeur',
+      loc: 'Lieu',
+      sal: 'Rémunération',
+      dl: 'Date limite',
+      cta: '👇 Tous les détails et lien officiel pour postuler :',
+      tags: job.visaSponsored ? '#Emploi #Visa #Recrutement #Canada #Europe #Maroc #Visago' : '#EmploiMaroc #Recrutement #Wadifa #Concours #Carrière #Visago',
+    },
+    en: {
+      badge: job.visaSponsored ? '✈️ Visa-Sponsored Opportunity' : '💼 New Career Opportunity',
+      org: 'Employer',
+      loc: 'Location',
+      sal: 'Compensation',
+      dl: 'Deadline',
+      cta: '👇 Full details & official application link:',
+      tags: job.visaSponsored ? '#Hiring #VisaSponsorship #Relocation #JobsAbroad #Careers #Visago' : '#Hiring #Jobs #MoroccoJobs #Careers #Opportunities #Visago',
+    },
+    es: {
+      badge: job.visaSponsored ? '✈️ Oferta Internacional (Visa)' : '💼 Nueva Oferta de Empleo',
+      org: 'Empresa',
+      loc: 'Ubicación',
+      sal: 'Salario',
+      dl: 'Fecha límite',
+      cta: '👇 Todos los detalles y enlace oficial para postular:',
+      tags: '#Empleo #Trabajo #Oportunidades #Carreras #Visago',
+    },
+  }[lang] || {};
+
+  if (platform === 'whatsapp') {
+    const lines = [
+      `${copy.badge}`,
+      `*${title}*`,
+      org ? `🏢 ${copy.org}: ${org}` : '',
+      location ? `📍 ${copy.loc}: ${location}` : '',
+      comp ? `💰 ${copy.sal}: ${comp}` : '',
+      deadline ? `📅 ${copy.dl}: ${deadline}` : '',
+      '',
+      copy.cta,
+      url,
+    ].filter((x) => x !== '');
+    return lines.join('\n');
+  }
+
+  if (platform === 'twitter') {
+    const shortTitle = title.length > 95 ? title.slice(0, 92) + '...' : title;
+    const meta = [org, location].filter(Boolean).join(' · ');
+    return `${copy.badge}\n${shortTitle}${meta ? `\n${meta}` : ''}\n\n🔗 ${url}\n\n${copy.tags.split(' ').slice(0, 4).join(' ')}`;
+  }
+
+  if (platform === 'instagram') {
+    const lines = [
+      `${copy.badge} 🔥`,
+      `${title}`,
+      '',
+      org ? `🏢 ${copy.org}: ${org}` : '',
+      location ? `📍 ${copy.loc}: ${location}` : '',
+      contract ? `📄 ${contract}` : '',
+      comp ? `💰 ${copy.sal}: ${comp}` : '',
+      deadline ? `⏰ ${copy.dl}: ${deadline}` : '',
+      '',
+      summary ? `${summary.slice(0, 220)}` : '',
+      '',
+      `${copy.cta}`,
+      `🔗 ${url}`,
+      `(${brand})`,
+      '',
+      copy.tags,
+    ].filter((x) => x !== '');
+    return lines.join('\n');
+  }
+
+  // Default: Facebook / LinkedIn
+  const lines = [
+    `${copy.badge}`,
+    `${title}`,
+    '',
+    summary ? summary : '',
+    '',
+    org ? `🏢 ${copy.org}: ${org}` : '',
+    location ? `📍 ${copy.loc}: ${location}` : '',
+    contract ? `📄 ${contract}` : '',
+    comp ? `💰 ${copy.sal}: ${comp}` : '',
+    deadline ? `📅 ${copy.dl}: ${deadline}` : '',
+    '',
+    copy.cta,
+    url,
+    '',
+    copy.tags,
+  ].filter((x) => x !== '');
+  return lines.join('\n');
+}
+
+function updateShareLaunchLinks() {
+  const url = $('share-direct-url').value;
+  const text = $('share-caption-box').value;
+  $('launch-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  $('launch-telegram').href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  $('launch-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`;
+  $('launch-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  $('launch-twitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+}
+
+function renderShareKitModal() {
+  const j = state.shareJob;
+  if (!j) return;
+  const l = state.shareLang;
+  const p = state.sharePlatform;
+
+  document.querySelectorAll('[data-share-lang]').forEach((b) => b.classList.toggle('is-active', b.dataset.shareLang === l));
+  document.querySelectorAll('[data-share-platform]').forEach((b) => b.classList.toggle('is-active', b.dataset.sharePlatform === p));
+
+  const url = getPostShareUrl(j, l);
+  $('share-direct-url').value = url;
+  $('btn-open-share-url').href = url;
+
+  const box = $('share-caption-box');
+  box.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+  box.value = buildSocialPostText(j, p, l);
+  $('btn-share-download-poster').hidden = !j.image;
+  updateShareLaunchLinks();
+}
+
+function openShareKitModal(job, justPublished = false) {
+  state.shareJob = job;
+  state.shareLang = 'ar';
+  state.sharePlatform = 'facebook';
+  $('share-modal-badge').textContent = justPublished ? '🎉 Published Live to Visago' : 'Social Share Kit';
+  $('share-modal-heading').textContent = justPublished
+    ? 'Post Published! Ready to Share Everywhere'
+    : 'Share Post on Other Platforms';
+  renderShareKitModal();
+  $('share-modal').hidden = false;
+}
+
+async function exportBrandedPosterPngFromJob(job, lang) {
+  // Reuse exportBrandedPosterPng by temporarily setting preview language & job
+  const prevId = $('ed-id').value;
+  if (!prevId && state.editingJob === job) {
+    return exportBrandedPosterPng();
+  }
+  const orig = state.editingJob;
+  state.editingJob = job;
+  state.prevLang = lang;
+  // Build poster directly from job object without reading form inputs
+  const isRtl = lang === 'ar';
+  const tpl = resolveEffectiveCoverTemplate(job);
+  const titleText = loc(tpl.titleOverride, lang) || loc(job.title, lang) || 'Visago Opportunity';
+  const kickerText = loc(tpl.kicker, lang) || loc(job.customBadge, lang) || loc(job.contract, lang) || 'Visago';
+  const brandName = state.siteConfig?.brandName || 'Visago';
+  const palettes = {
+    navy: ['rgba(4,21,51,0.95)', 'rgba(8,36,84,0.52)', '#3395FF'],
+    cobalt: ['rgba(5,34,94,0.95)', 'rgba(0,92,230,0.55)', '#60A5FA'],
+    emerald: ['rgba(4,47,46,0.95)', 'rgba(5,150,105,0.52)', '#34D399'],
+    sunset: ['rgba(45,16,44,0.95)', 'rgba(217,119,6,0.5)', '#FBBF24'],
+    royal: ['rgba(15,23,66,0.95)', 'rgba(79,70,229,0.54)', '#A5B4FC'],
+    obsidian: ['rgba(9,13,22,0.95)', 'rgba(15,23,42,0.54)', '#94A3B8'],
+  };
+  const [cStart, cMid, cAccent] = palettes[tpl.gradient] || palettes.navy;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 675;
+  const ctx = canvas.getContext('2d');
+  ctx.direction = isRtl ? 'rtl' : 'ltr';
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  try {
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = resolveImgSrc(job.image);
+    });
+    const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+    ctx.drawImage(img, (canvas.width - img.width * scale) / 2, (canvas.height - img.height * scale) / 2, img.width * scale, img.height * scale);
+  } catch {
+    ctx.fillStyle = '#082454';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  g.addColorStop(0, 'rgba(4,21,51,0.16)');
+  g.addColorStop(0.5, cMid);
+  g.addColorStop(1, cStart);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const pad = 56;
+  const ff = isRtl ? '"Cairo", sans-serif' : '"Plus Jakarta Sans", "Inter", sans-serif';
+  if (kickerText) {
+    ctx.font = `800 22px ${ff}`;
+    const kw = ctx.measureText(kickerText).width + 40;
+    const kx = isRtl ? canvas.width - pad - kw : pad;
+    ctx.fillStyle = cAccent;
+    ctx.beginPath();
+    ctx.roundRect(kx, pad, kw, 44, 22);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(kickerText, kx + kw / 2, pad + 22);
+  }
+  ctx.font = `800 22px "Plus Jakarta Sans", sans-serif`;
+  const bw = ctx.measureText(brandName).width + 36;
+  const bx = isRtl ? pad : canvas.width - pad - bw;
+  ctx.fillStyle = 'rgba(4,21,51,0.75)';
+  ctx.beginPath();
+  ctx.roundRect(bx, pad, bw, 44, 22);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(brandName, bx + bw / 2, pad + 22);
+
+  ctx.font = `800 48px ${ff}`;
+  ctx.textAlign = isRtl ? 'right' : 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = '#FFFFFF';
+  const words = titleText.split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const t = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(t).width > canvas.width - pad * 2 && cur) {
+      lines.push(cur);
+      cur = w;
+      if (lines.length === 2) break;
+    } else cur = t;
+  }
+  if (cur && lines.length < 3) lines.push(cur);
+  const baseY = canvas.height - pad - lines.length * 62 - 38;
+  const tx = isRtl ? canvas.width - pad : pad;
+  lines.forEach((ln, i) => ctx.fillText(ln, tx, baseY + i * 62));
+  if (job.organization) {
+    ctx.font = `600 26px ${ff}`;
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillText(job.organization, tx, baseY + lines.length * 62 + 8);
+  }
+  state.editingJob = orig;
+  try {
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `visago-share-${lang}-${Date.now().toString().slice(-5)}.png`;
+    a.click();
+    showToast('Branded Poster PNG downloaded!');
+  } catch {
+    showToast('External image blocked PNG export — upload or save it locally first.', 4000);
+  }
+}
+
+// ============================================================================
+// VIEW 7: ANALYTICS & PERFORMANCE MONITOR
+// ============================================================================
+
+function renderAnalyticsView() {
+  if (!$('an-total-seats')) return;
+  const all = state.jobs;
+  const published = all.filter((j) => !j.status || j.status === 'published');
+  const totalSeats = published.reduce((sum, j) => sum + (Number(j.positions) || 1), 0);
+  $('an-total-seats').textContent = `${totalSeats.toLocaleString()}+`;
+  $('an-active-posts').textContent = `${published.length} live · ${all.length - published.length} draft/hidden`;
+
+  // Completeness metrics
+  const with4Langs = all.filter((j) => LANGS.every((l) => j.title?.[l])).length;
+  const withImages = all.filter((j) => Boolean(j.image)).length;
+  const withLinks = all.filter((j) => Boolean(j.sourceUrl || j.applyEmail)).length;
+  const withDeadlines = all.filter((j) => Boolean(j.deadline)).length;
+  const qualityPct = all.length
+    ? Math.round(((with4Langs + withLinks + withDeadlines) / (all.length * 3)) * 100)
+    : 100;
+  $('an-quality-score').textContent = `${qualityPct}%`;
+  $('an-quality-meta').textContent = `${withImages}/${all.length} with cover photos`;
+
+  // Expiring / Expired watchlist
+  const today = todayIso();
+  const soonDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  const watchlist = published
+    .filter((j) => j.deadline && j.deadline <= soonDate)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline));
+  $('an-expiring-count').textContent = String(watchlist.length);
+
+  const dlHost = $('an-deadline-list');
+  if (!watchlist.length) {
+    dlHost.innerHTML = `<div class="endpoint-row"><span>✅ All published posts have healthy upcoming or rolling deadlines.</span></div>`;
+  } else {
+    dlHost.innerHTML = watchlist
+      .slice(0, 8)
+      .map((j) => {
+        const expired = j.deadline < today;
+        return `
+          <div class="endpoint-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(loc(j.title, 'ar') || loc(j.title, 'en'))}</div>
+              <span class="badge ${expired ? 'badge-rose' : 'badge-draft'}">${expired ? 'Expired' : 'Closing Soon'} · ${esc(j.deadline)}</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" data-an-edit="${esc(j.id)}">Edit</button>
+          </div>
+        `;
+      })
+      .join('');
+    dlHost.querySelectorAll('[data-an-edit]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const job = state.jobs.find((x) => x.id === b.dataset.anEdit);
+        if (job) {
+          switchView('posts');
+          openPostBuilder(job);
+        }
+      });
+    });
+  }
+
+  // Category distribution bars
+  const cats = [
+    ['international', 'International / Visa'],
+    ['public', 'Public / Wadifa'],
+    ['tech', 'Tech & IT'],
+    ['healthcare', 'Healthcare'],
+    ['banking', 'Banking & Finance'],
+    ['private', 'Private Sector'],
+    ['internship', 'Internship / PFE'],
+  ];
+  const maxCat = Math.max(1, ...cats.map(([k]) => published.filter((j) => j.category === k).length));
+  $('an-category-bars').innerHTML = cats
+    .map(([k, label]) => {
+      const n = published.filter((j) => j.category === k).length;
+      const pct = Math.round((n / maxCat) * 100);
+      return `
+        <div class="bar-row">
+          <div class="bar-row-head"><span>${esc(label)}</span><span>${n}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    })
+    .join('');
+
+  // Data completeness bars
+  const checks = [
+    ['4-Language Titles (AR/FR/EN/ES)', with4Langs, all.length],
+    ['Valid Apply Links / Emails', withLinks, all.length],
+    ['Structured Deadlines Set', withDeadlines, all.length],
+    ['Custom Cover Images Uploaded', withImages, all.length],
+  ];
+  $('an-completeness-bars').innerHTML = checks
+    .map(([label, n, tot]) => {
+      const pct = tot ? Math.round((n / tot) * 100) : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-row-head"><span>${esc(label)}</span><span>${n}/${tot} (${pct}%)</span></div>
+          <div class="bar-track"><div class="bar-fill bar-fill--emerald" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    })
+    .join('');
+
+  // GoatCounter quick dashboard link
+  const gcCode = state.siteConfig?.analytics?.goatCounterCode;
+  if ($('an-gc-dash-link')) {
+    $('an-gc-dash-link').href = gcCode ? `https://${gcCode}.goatcounter.com/` : 'https://www.goatcounter.com/';
+  }
+}
+
+async function loadRemoteAnalytics() {
+  const feedEl = $('an-activity-feed');
+  if (!feedEl) return;
+  if (state.mode !== 'direct') {
+    $('an-deploy-status').textContent = state.mode === 'local' ? 'Local Dev' : 'Worker Live';
+    feedEl.innerHTML = `<p class="muted">GitHub deploy feed is available in Direct GitHub Mode.</p>`;
+    return;
+  }
+  feedEl.innerHTML = `<p class="muted">Loading live GitHub Pages status &amp; commits...</p>`;
+  try {
+    const data = await api('/api/analytics');
+    state.analyticsRemote = data;
+    const latestBuild = data.pagesBuilds?.[0];
+    $('an-deploy-status').textContent = latestBuild ? `${latestBuild.status.toUpperCase()}` : 'ACTIVE';
+    $('an-repo-size').textContent = `Repo: ${(data.repoSizeKb / 1024).toFixed(2)} MB · ${data.defaultBranch}`;
+
+    const rows = (data.commits || []).slice(0, 8);
+    if (!rows.length) {
+      feedEl.innerHTML = `<p class="muted">No recent commits found.</p>`;
+      return;
+    }
+    feedEl.innerHTML = rows
+      .map(
+        (c) => `
+        <div class="activity-row">
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.message)}</div>
+            <span class="muted" style="font-size:11.5px;"><code>${esc(c.sha)}</code> · ${esc(c.date ? c.date.slice(0, 16).replace('T', ' ') : '')}</span>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+  } catch (err) {
+    feedEl.innerHTML = `<p class="muted">Could not load GitHub activity: ${esc(err.message)}</p>`;
+  }
+}
+
+async function runEndpointHealthCheck() {
+  const host = $('an-endpoints-list');
+  if (!host) return;
+  const base = getLiveSiteBaseUrl();
+  const targets = [
+    ['Homepage (index.html)', `${base}index.html`],
+    ['Jobs Feed (data/jobs.json)', `${base}data/jobs.json`],
+    ['Site Config (site-config.json)', `${base}data/site-config.json`],
+    ['Monetag Service Worker (sw.js)', `${base}sw.js`],
+    ['Privacy Policy (privacy.html)', `${base}privacy.html`],
+    ['Terms of Use (terms.html)', `${base}terms.html`],
+    ['Contact Us (contact.html)', `${base}contact.html`],
+  ];
+  host.innerHTML = `<p class="muted">Pinging live site endpoints...</p>`;
+
+  const results = await Promise.all(
+    targets.map(async ([label, url]) => {
+      const t0 = performance.now();
+      try {
+        const res = await fetch(`${url}?_ping=${Date.now()}`, { cache: 'no-store' });
+        const ms = Math.round(performance.now() - t0);
+        const bytes = Number(res.headers.get('content-length') || 0);
+        return { label, ok: res.ok, status: res.status, ms, bytes };
+      } catch {
+        return { label, ok: false, status: 'ERR', ms: Math.round(performance.now() - t0), bytes: 0 };
+      }
+    })
+  );
+
+  host.innerHTML = results
+    .map(
+      (r) => `
+      <div class="endpoint-row">
+        <span>${esc(r.label)}</span>
+        <div class="btn-row" style="gap:6px;">
+          <span class="muted" style="font-family:var(--font-mono);font-size:11.5px;">${r.ms}ms</span>
+          <span class="badge ${r.ok ? 'badge-live' : 'badge-rose'}">${r.ok ? `OK ${r.status}` : r.status}</span>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+async function runLivePageSpeedAudit() {
+  const btn = $('btn-run-perf-audit');
+  const strategy = $('perf-strategy').value || 'mobile';
+  const targetUrl = getLiveSiteBaseUrl();
+  btn.disabled = true;
+  btn.textContent = 'Auditing (15–25s)...';
+  $('perf-audit-meta').textContent = `Running live Google Lighthouse (${strategy}) on ${targetUrl}...`;
+
+  try {
+    const apiUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(targetUrl)}&strategy=${strategy}&category=performance&category=seo&category=accessibility&category=best-practices`;
+    const res = await fetch(apiUrl);
+    if (!res.ok) throw new Error(`PageSpeed API returned HTTP ${res.status}`);
+    const data = await res.json();
+    const cats = data.lighthouseResult?.categories || {};
+    const audits = data.lighthouseResult?.audits || {};
+
+    const scoreRing = (catObj, label) => {
+      const s = typeof catObj?.score === 'number' ? Math.round(catObj.score * 100) : null;
+      const cls = s === null ? '' : s >= 90 ? 'gauge-ring--good' : s >= 50 ? 'gauge-ring--mid' : 'gauge-ring--bad';
+      return `<div class="gauge-card"><div class="gauge-ring ${cls}">${s ?? '—'}</div><span>${label}</span></div>`;
+    };
+
+    $('perf-gauges').innerHTML = [
+      scoreRing(cats.performance, 'Performance'),
+      scoreRing(cats.seo, 'SEO'),
+      scoreRing(cats.accessibility, 'Accessibility'),
+      scoreRing(cats['best-practices'], 'Best Practices'),
+    ].join('');
+
+    const vitals = [
+      ['LCP (Largest Paint)', audits['largest-contentful-paint']?.displayValue || '—'],
+      ['FCP (First Paint)', audits['first-contentful-paint']?.displayValue || '—'],
+      ['CLS (Layout Shift)', audits['cumulative-layout-shift']?.displayValue || '—'],
+      ['Speed Index', audits['speed-index']?.displayValue || '—'],
+      ['Blocking Time', audits['total-blocking-time']?.displayValue || '—'],
+    ];
+    $('perf-vitals').innerHTML = vitals
+      .map(([k, v]) => `<div class="vital-pill"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`)
+      .join('');
+
+    $('perf-audit-meta').textContent = `Audited ${targetUrl} (${strategy}) at ${new Date().toLocaleTimeString()}`;
+    showToast('Live PageSpeed & SEO Audit complete!');
+  } catch (err) {
+    $('perf-audit-meta').textContent = `Audit note: ${err.message} (Google rate-limits anonymous audits occasionally — try again in a minute).`;
+    showToast(`PageSpeed audit failed: ${err.message}`, 4500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⚡ Run Live Speed & SEO Audit';
+  }
 }
 
 async function init() {

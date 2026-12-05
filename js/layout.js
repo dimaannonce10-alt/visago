@@ -120,6 +120,31 @@ export function initSharedShell({ activePage, pageTitleKey, onLocaleChange }) {
         socialsWrap.remove();
       }
     }
+
+    // Optional Analytics configured in /admin/
+    if (siteConfig.analytics && !window.__visagoAnalyticsLoaded) {
+      const ga4 = String(siteConfig.analytics.ga4Id || '').trim();
+      const gc = String(siteConfig.analytics.goatCounterCode || '').trim().replace(/[^a-zA-Z0-9-]/g, '');
+      if (/^G-[A-Z0-9]{4,}$/i.test(ga4)) {
+        window.__visagoAnalyticsLoaded = true;
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', ga4);
+      }
+      if (gc) {
+        window.__visagoAnalyticsLoaded = true;
+        const g = document.createElement('script');
+        g.async = true;
+        g.src = '//gc.zgo.at/count.js';
+        g.setAttribute('data-goatcounter', `https://${gc}.goatcounter.com/count`);
+        document.head.appendChild(g);
+      }
+    }
   }
 
   function getSavedCount() {

@@ -103,7 +103,7 @@
       "en": "",
       "es": ""
     },
-    "contactEmail": "",
+    "contactEmail": "dimaannonce10@gmail.com",
     "socials": {
       "linkedin": "",
       "facebook": "",
@@ -111,5 +111,30 @@
       "whatsapp": "",
       "telegram": ""
     }
+  },
+  "contact": {
+    "email": "dimaannonce10@gmail.com",
+    "location": "Casablanca & Rabat, Morocco",
+    "formEndpoint": "",
+    "responseTime": "24–48 hours"
+  },
+  "legal": {
+    "lastUpdated": "2026-12-05",
+    "privacyExtra": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    },
+    "termsExtra": {
+      "ar": "",
+      "fr": "",
+      "en": "",
+      "es": ""
+    }
+  },
+  "analytics": {
+    "ga4Id": "",
+    "goatCounterCode": ""
   }
 }

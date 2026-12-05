@@ -182,6 +182,11 @@
           <span>Media Library</span>
           <span class="nav-pill" id="nav-count-media">0</span>
         </button>
+
+        <button type="button" class="nav-item" data-nav="analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Analytics &amp; Speed</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -1122,6 +1127,19 @@
                 <label class="field"><span>Telegram Channel</span><input type="url" id="cfg-soc-telegram" class="input" placeholder="https://t.me/..." /></label>
               </div>
               <div class="divider"></div>
+              <h3>Contact Us &amp; Legal Pages (Privacy Policy &amp; Terms)</h3>
+              <div class="form-grid-2">
+                <label class="field"><span>Office / Location</span><input type="text" id="cfg-contact-location" class="input" placeholder="Casablanca & Rabat, Morocco" /></label>
+                <label class="field"><span>Response Time Label</span><input type="text" id="cfg-contact-response" class="input" placeholder="24–48 hours" /></label>
+                <label class="field"><span>Custom Form Endpoint (optional Formspree)</span><input type="url" id="cfg-contact-endpoint" class="input" placeholder="Blank = auto FormSubmit to your email" /></label>
+                <label class="field"><span>Legal Last Updated Date</span><input type="date" id="cfg-legal-updated" class="input" /></label>
+              </div>
+              <div class="btn-row-wrap" style="margin-top:4px;">
+                <a href="../privacy.html" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Preview Privacy Policy ↗</a>
+                <a href="../terms.html" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Preview Terms of Use ↗</a>
+                <a href="../contact.html" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Preview Contact Us ↗</a>
+              </div>
+              <div class="divider"></div>
               <label class="field">
                 <span>Saved Admin Worker URL (auto-fills login on any device)</span>
                 <input type="url" id="cfg-admin-api-url" class="input" placeholder="https://visago-admin-api.yourname.workers.dev" />
@@ -1156,6 +1174,138 @@
 
           <div class="media-grid" id="media-grid"></div>
         </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 7: ANALYTICS & SITE PERFORMANCE MONITOR                    -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-analytics" hidden>
+          <div class="editor-bar">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem;">Site Performance, Data Health &amp; Traffic Tools</h2>
+              <p class="muted" style="margin:2px 0 0;">Live PageSpeed Core Web Vitals, endpoint uptime, content insights, and visitor analytics</p>
+            </div>
+            <div class="btn-row">
+              <select id="perf-strategy" class="select select-sm">
+                <option value="mobile">📱 Mobile Audit</option>
+                <option value="desktop">💻 Desktop Audit</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="btn-run-perf-audit">⚡ Run Live Speed &amp; SEO Audit</button>
+            </div>
+          </div>
+
+          <!-- Top KPI Strip -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total Open Positions</span>
+              <strong class="stat-value" id="an-total-seats">0</strong>
+              <span class="stat-meta" id="an-active-posts">0 live listings</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Data Completeness</span>
+              <strong class="stat-value" id="an-quality-score">0%</strong>
+              <span class="stat-meta" id="an-quality-meta">4 langs · links · images</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Expiring / Expired</span>
+              <strong class="stat-value" id="an-expiring-count">0</strong>
+              <span class="stat-meta">Needs deadline review</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">GitHub Pages Status</span>
+              <strong class="stat-value" id="an-deploy-status" style="font-size:1.25rem;">—</strong>
+              <span class="stat-meta" id="an-repo-size">Repo size: —</span>
+            </div>
+          </div>
+
+          <!-- PageSpeed Core Web Vitals + Endpoint Health -->
+          <div class="grid-2-asym">
+            <div class="card stack-sm">
+              <div class="card-head" style="margin-bottom:4px;">
+                <div>
+                  <h3>Live Google PageSpeed &amp; Core Web Vitals</h3>
+                  <p class="muted" id="perf-audit-meta">Click "Run Live Speed &amp; SEO Audit" to inspect your live Visago site</p>
+                </div>
+              </div>
+              <div class="gauge-grid" id="perf-gauges">
+                <div class="gauge-card"><div class="gauge-ring">—</div><span>Performance</span></div>
+                <div class="gauge-card"><div class="gauge-ring">—</div><span>SEO</span></div>
+                <div class="gauge-card"><div class="gauge-ring">—</div><span>Accessibility</span></div>
+                <div class="gauge-card"><div class="gauge-ring">—</div><span>Best Practices</span></div>
+              </div>
+              <div class="vitals-grid" id="perf-vitals"></div>
+            </div>
+
+            <div class="card stack-sm">
+              <div class="card-head" style="margin-bottom:4px;">
+                <div>
+                  <h3>Live Endpoints &amp; Ads Health</h3>
+                  <p class="muted">Real-time HTTP check of critical files</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-xs" id="btn-ping-endpoints">Check Now</button>
+              </div>
+              <div id="an-endpoints-list" class="stack-xs"></div>
+            </div>
+          </div>
+
+          <!-- Content Breakdown Charts + Deadline Watchlist -->
+          <div class="grid-2-equal">
+            <div class="card stack-sm">
+              <h3>Posts by Category &amp; Data Health</h3>
+              <div id="an-category-bars" class="stack-xs"></div>
+              <div class="divider"></div>
+              <div id="an-completeness-bars" class="stack-xs"></div>
+            </div>
+
+            <div class="card stack-sm">
+              <div class="card-head" style="margin-bottom:4px;">
+                <div>
+                  <h3>Deadline Watchlist (Expired &amp; Next 7 Days)</h3>
+                  <p class="muted">Keep listings fresh so visitors don't hit closed offers</p>
+                </div>
+              </div>
+              <div id="an-deadline-list" class="stack-xs"></div>
+            </div>
+          </div>
+
+          <!-- Live Traffic Tracking (GA4 / GoatCounter) + Publishing Activity -->
+          <div class="grid-2-equal">
+            <div class="card stack-sm">
+              <div class="card-head" style="margin-bottom:4px;">
+                <div>
+                  <h3>Live Visitor Analytics Integration</h3>
+                  <p class="muted">Paste your free GA4 or GoatCounter ID to track real-time visitors across all 10 pages</p>
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Google Analytics 4 Measurement ID</span>
+                  <input type="text" id="an-ga4-id" class="input" placeholder="G-XXXXXXXXXX" />
+                </label>
+                <label class="field">
+                  <span>GoatCounter Site Code (Free, No Cookies)</span>
+                  <input type="text" id="an-gc-code" class="input" placeholder="e.g. visago" />
+                </label>
+              </div>
+              <div class="btn-row-wrap">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-save-analytics">Save Tracking IDs to Site</button>
+                <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Google Analytics ↗</a>
+                <a href="https://publishers.monetag.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Monetag Revenue ↗</a>
+                <a id="an-gc-dash-link" href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GoatCounter ↗</a>
+              </div>
+            </div>
+
+            <div class="card stack-sm">
+              <div class="card-head" style="margin-bottom:4px;">
+                <div>
+                  <h3>Recent Publishing &amp; Deployment Activity</h3>
+                  <p class="muted">Live commits &amp; GitHub Pages build log</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-xs" id="btn-refresh-analytics">Refresh</button>
+              </div>
+              <div id="an-activity-feed" class="stack-xs"></div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -1168,6 +1318,65 @@
         <button type="button" class="icon-btn" id="btn-close-media-modal">✕</button>
       </div>
       <div class="media-grid media-grid--modal" id="media-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Ready-to-Post Social Share Kit Modal (shown automatically after publishing!) -->
+  <div class="modal-backdrop" id="share-modal" hidden>
+    <div class="modal-dialog modal-dialog--share card stack-md">
+      <div class="card-head" style="margin-bottom:0;">
+        <div>
+          <span class="eyebrow" id="share-modal-badge">Published Live</span>
+          <h3 id="share-modal-heading" style="font-size:1.18rem;">Ready to Share on Other Platforms</h3>
+          <p class="muted" id="share-modal-sub">Copy the post with your direct Visago link and share it anywhere in 1 click</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-share-modal" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Direct Post URL Bar -->
+      <div class="share-url-box">
+        <div class="share-url-head">
+          <span class="small-label" style="margin:0;">Direct Post Link</span>
+          <div class="lang-mini-tabs" id="share-lang-tabs">
+            <button type="button" class="mini-tab is-active" data-share-lang="ar">AR</button>
+            <button type="button" class="mini-tab" data-share-lang="fr">FR</button>
+            <button type="button" class="mini-tab" data-share-lang="en">EN</button>
+            <button type="button" class="mini-tab" data-share-lang="es">ES</button>
+          </div>
+        </div>
+        <div class="url-bar">
+          <input type="text" id="share-direct-url" class="input input-sm" readonly />
+          <button type="button" class="btn btn-outline btn-sm" id="btn-copy-share-url">Copy Link</button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="btn-open-share-url">Open ↗</a>
+        </div>
+      </div>
+
+      <!-- Platform Caption Tabs -->
+      <div class="stack-xs">
+        <div class="lang-tabs" id="share-platform-tabs" style="margin-bottom:0;">
+          <button type="button" class="lang-tab is-active" data-share-platform="facebook">Facebook / LinkedIn</button>
+          <button type="button" class="lang-tab" data-share-platform="whatsapp">WhatsApp / Telegram</button>
+          <button type="button" class="lang-tab" data-share-platform="twitter">X (Twitter)</button>
+          <button type="button" class="lang-tab" data-share-platform="instagram">Instagram</button>
+        </div>
+        <textarea id="share-caption-box" class="textarea" rows="8" dir="rtl"></textarea>
+        <div class="btn-row-wrap">
+          <button type="button" class="btn btn-primary" id="btn-copy-share-caption">📋 Copy Ready Post + Link</button>
+          <button type="button" class="btn btn-outline" id="btn-share-download-poster" hidden>⬇ Download Poster PNG</button>
+        </div>
+      </div>
+
+      <!-- 1-Click Share Launchers -->
+      <div>
+        <span class="small-label">Post Directly To</span>
+        <div class="share-launch-grid">
+          <a id="launch-whatsapp" href="#" target="_blank" rel="noopener" class="share-pill share-pill--wa">WhatsApp ↗</a>
+          <a id="launch-telegram" href="#" target="_blank" rel="noopener" class="share-pill share-pill--tg">Telegram ↗</a>
+          <a id="launch-facebook" href="#" target="_blank" rel="noopener" class="share-pill share-pill--fb">Facebook ↗</a>
+          <a id="launch-linkedin" href="#" target="_blank" rel="noopener" class="share-pill share-pill--li">LinkedIn ↗</a>
+          <a id="launch-twitter" href="#" target="_blank" rel="noopener" class="share-pill share-pill--x">X / Twitter ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 
