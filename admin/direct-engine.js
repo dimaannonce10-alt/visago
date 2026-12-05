@@ -855,6 +855,189 @@ async function downloadRemoteImageDirect(cfg, rawUrl, prefix = 'imported') {
 // Unified Router matching the Worker & Local API Surface
 // ============================================================================
 
+async function fetchRawViaProxy(targetUrl) {
+  const proxies = [
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+    `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+  ];
+  for (const pUrl of proxies) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      const res = await fetch(pUrl, { signal: controller.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const txt = await res.text();
+        if (txt && txt.length > 120) return txt.slice(0, 750000);
+      }
+    } catch {
+      // try next proxy
+    }
+  }
+  return '';
+}
+
+function normalizeUrlKey(u) {
+  try {
+    const p = new URL(u);
+    p.hash = '';
+    const cleanPath = p.pathname.replace(/\/+$/, '') || '/';
+    return `${p.origin.toLowerCase()}${cleanPath}${p.search}`;
+  } catch {
+    return String(u || '').trim();
+  }
+}
+
+export async function discoverSiteLinksDirect(rawUrl, options = {}) {
+  const baseUrl = validatePublicUrl(rawUrl);
+  const parsedBase = new URL(baseUrl);
+  const baseHost = parsedBase.hostname.replace(/^www\./, '').toLowerCase();
+  const sameDomainOnly = options.sameDomainOnly !== false;
+  const maxLinks = Math.min(100, Math.max(5, Number(options.maxLinks) || 60));
+
+  const [rawText, readerMd] = await Promise.all([
+    fetchRawViaProxy(baseUrl),
+    fetchViaJinaReader(baseUrl),
+  ]);
+
+  if (!rawText && !readerMd) {
+    throw new Error('Could not reach this site to scan its links. Try a category/RSS page or paste individual links.');
+  }
+
+  const candidates = new Map(); // normalizedUrl -> { url, title, score, source }
+  const noisePathRe = /\/(login|signin|sign-in|signup|sign-up|register|logout|account|profile|cart|checkout|privacy|terms|cookie|contact|about|faq|help|wp-login|wp-admin|feed|rss|tag|tags|author|category|categories|page\/\d+|search|sitemap|share|sharer)(\/|$|\?)/i;
+  const noiseExtRe = /\.(jpg|jpeg|png|gif|webp|svg|ico|pdf|zip|rar|mp4|mp3|css|js|xml|json)(\?|$)/i;
+  const socialHostRe = /(facebook\.com|twitter\.com|x\.com|instagram\.com|youtube\.com|tiktok\.com|wa\.me|whatsapp\.com|t\.me|telegram\.me|pinterest\.com|mailto:|javascript:)/i;
+  const jobUrlRe = /(job|offre|offer|emploi|concours|wadifa|recrut|stage|pfe|career|vacanc|opportunit|bourse|scholarship|annonce|post|position|hiring|apply|202\d)/i;
+  const jobTitleRe = /(recrut|concours|emploi|offre|stage|pfe|job|hiring|engineer|ing[eé]nieur|d[eé]veloppeur|infirmier|technicien|comptable|commercial|manager|assistant|directeur|bourse|scholarship|مباراة|توظيف|وظيفة|عرض عمل|تدريب|مهندس|تقني|ممرض|منحة)/i;
+
+  const baseNorm = normalizeUrlKey(baseUrl);
+
+  const addCandidate = (candidateUrl, title = '', bonus = 0, source = 'html') => {
+    const abs = resolveAbsUrl(baseUrl, candidateUrl);
+    if (!abs) return;
+    if (socialHostRe.test(abs) || noiseExtRe.test(abs)) return;
+    let parsed;
+    try {
+      parsed = new URL(abs);
+    } catch {
+      return;
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return;
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    if (sameDomainOnly && host !== baseHost && !host.endsWith(`.${baseHost}`)) return;
+
+    const norm = normalizeUrlKey(abs);
+    if (norm === baseNorm) return;
+    if (noisePathRe.test(parsed.pathname)) return;
+    if (parsed.pathname === '/' && !parsed.search) return;
+
+    const cleanTitle = cleanWs(title).slice(0, 180);
+    let score = bonus;
+    const segs = parsed.pathname.split('/').filter(Boolean);
+    if (segs.length >= 2) score += 2;
+    if (jobUrlRe.test(parsed.pathname + parsed.search)) score += 4;
+    if (/\d{3,}/.test(parsed.pathname + parsed.search)) score += 2;
+    if (cleanTitle.length >= 16 && cleanTitle.length <= 150) score += 3;
+    if (jobTitleRe.test(cleanTitle)) score += 4;
+    if (cleanTitle.length > 0 && cleanTitle.length < 8) score -= 3;
+    if (/^(next|prev|previous|suivant|précédent|lire la suite|read more|voir plus|المزيد|التالي|السابق|accueil|home|\d+)$/i.test(cleanTitle)) {
+      score -= 5;
+    }
+
+    const existing = candidates.get(norm);
+    if (!existing) {
+      candidates.set(norm, { url: abs, title: cleanTitle || parsed.pathname, score, source });
+    } else {
+      if (score > existing.score) existing.score = score;
+      if (cleanTitle.length > existing.title.length && cleanTitle.length <= 150) {
+        existing.title = cleanTitle;
+      }
+    }
+  };
+
+  // 1. Parse RSS / Atom / Sitemap XML directly if present
+  if (rawText && /<(rss|feed|urlset)\b/i.test(rawText.slice(0, 1200))) {
+    const itemRe = /<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+    let m;
+    while ((m = itemRe.exec(rawText))) {
+      const block = m[2];
+      const t = (block.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i) || [])[1] || '';
+      const l =
+        (block.match(/<link[^>]*href=["']([^"']+)["']/i) || [])[1] ||
+        (block.match(/<link[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/link>/i) || [])[1] ||
+        '';
+      if (l) addCandidate(l.trim(), t, 8, 'rss');
+    }
+    const locRe = /<loc[^>]*>([\s\S]*?)<\/loc>/gi;
+    while ((m = locRe.exec(rawText))) {
+      addCandidate(m[1].trim(), '', 5, 'sitemap');
+    }
+  }
+
+  // 2. Parse HTML DOM (JSON-LD ItemList, articles, headings, cards, links)
+  if (rawText && typeof DOMParser !== 'undefined' && /<html|<body|<a\s/i.test(rawText)) {
+    const doc = new DOMParser().parseFromString(rawText, 'text/html');
+
+    // JSON-LD ItemList / JobPosting
+    doc.querySelectorAll('script[type*="ld+json"]').forEach((sc) => {
+      try {
+        const parsed = JSON.parse(sc.textContent || '');
+        const walk = (n) => {
+          if (!n) return;
+          if (Array.isArray(n)) return n.forEach(walk);
+          if (typeof n !== 'object') return;
+          if (n.url && (n.name || n.title || /JobPosting|ListItem|Article/i.test(String(n['@type'] || '')))) {
+            addCandidate(n.url, n.title || n.name || '', 8, 'json-ld');
+          }
+          if (n.item && typeof n.item === 'object') walk(n.item);
+          if (Array.isArray(n.itemListElement)) n.itemListElement.forEach(walk);
+          if (Array.isArray(n['@graph'])) n['@graph'].forEach(walk);
+        };
+        walk(parsed);
+      } catch {}
+    });
+
+    // Remove nav / footer / header chrome before scanning main anchors
+    doc.querySelectorAll('nav, footer, header, script, style').forEach((el) => el.remove());
+
+    doc.querySelectorAll('a[href]').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#')) return;
+      const inArticle = Boolean(a.closest('article, .job, .offer, .post, .card, .listing, [class*="job"], [class*="offre"], [class*="post"], [class*="item"]'));
+      const inHeading = Boolean(a.closest('h1, h2, h3, h4') || a.querySelector('h1, h2, h3, h4'));
+      const headingText = a.querySelector('h1, h2, h3, h4')?.textContent || a.getAttribute('title') || a.textContent || '';
+      const bonus = (inArticle ? 3 : 0) + (inHeading ? 4 : 0);
+      addCandidate(href, headingText, bonus, inArticle || inHeading ? 'card' : 'html');
+    });
+  }
+
+  // 3. Parse Jina Reader Markdown links (catches JS-rendered SPA job boards!)
+  if (readerMd) {
+    const mdIdx = readerMd.indexOf('Markdown Content:');
+    const mdBody = mdIdx >= 0 ? readerMd.slice(mdIdx + 17) : readerMd;
+    const linkRe = /\[([^\]]{4,180})\]\((https?:\/\/[^)\s]+)\)/g;
+    let m;
+    while ((m = linkRe.exec(mdBody))) {
+      const txt = m[1].replace(/[*_#`]/g, '').trim();
+      if (txt.startsWith('!')) continue;
+      addCandidate(m[2], txt, 3, 'reader');
+    }
+  }
+
+  const list = Array.from(candidates.values())
+    .filter((item) => item.score >= 1)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, maxLinks);
+
+  return {
+    siteUrl: baseUrl,
+    host: baseHost,
+    totalFound: list.length,
+    links: list,
+  };
+}
+
 export async function directApi(cfg, path, options = {}) {
   const method = (options.method || 'GET').toUpperCase();
   const body = options.body || {};
@@ -887,6 +1070,53 @@ export async function directApi(cfg, path, options = {}) {
   if (method === 'POST' && path === '/api/scrape') {
     const extracted = await scrapeUrlDirect(body.url, { useReaderFallback: body.useReaderFallback !== false });
     return { ok: true, extracted };
+  }
+
+  if (method === 'POST' && path === '/api/discover') {
+    const discovered = await discoverSiteLinksDirect(body.url, {
+      sameDomainOnly: body.sameDomainOnly !== false,
+      maxLinks: body.maxLinks || 60,
+    });
+    return { ok: true, ...discovered };
+  }
+
+  if (method === 'POST' && path === '/api/jobs/batch') {
+    const incoming = Array.isArray(body.jobs) ? body.jobs : [];
+    if (!incoming.length) throw new Error('No posts provided in batch.');
+    const prepared = incoming.map((raw, i) => {
+      const job = { ...raw };
+      if (!job.id) {
+        const base = job.title?.en || job.title?.fr || job.title?.ar || job.organization || 'post';
+        job.id = `visago-${slugify(base, 28)}-${Date.now().toString().slice(-5)}${i}`;
+      }
+      if (!job.publishedAt) job.publishedAt = todayIso();
+      if (!job.status) job.status = 'published';
+      return job;
+    });
+
+    const sourceHost = body.sourceHost || 'bulk-import';
+    const { data: updated } = await ghUpdateJson(
+      cfg,
+      'data/jobs.json',
+      { meta: { source: 'Visago Career Network', languages: ['ar', 'fr', 'en', 'es'] }, jobs: [] },
+      (payload) => {
+        const existing = Array.isArray(payload.jobs) ? payload.jobs : [];
+        const existingUrls = new Set(existing.map((j) => normalizeUrlKey(j.sourceUrl || '')));
+        const existingIds = new Set(existing.map((j) => j.id));
+        const toInsert = prepared.filter((j) => {
+          if (existingIds.has(j.id)) return false;
+          if (j.sourceUrl && existingUrls.has(normalizeUrlKey(j.sourceUrl))) return false;
+          return true;
+        });
+        const jobs = [...toInsert, ...existing];
+        return {
+          meta: { ...(payload.meta || {}), lastSynced: todayIso(), languages: ['ar', 'fr', 'en', 'es'], totalListings: jobs.length },
+          jobs,
+        };
+      },
+      `Admin: bulk import ${prepared.length} posts from ${sourceHost}`
+    );
+    return { ok: true, jobs: prepared, totalListings: updated.jobs.length };
   }
 
   if (method === 'POST' && path === '/api/translate') {

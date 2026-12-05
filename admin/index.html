@@ -160,6 +160,11 @@
           <span>Dashboard</span>
         </button>
 
+        <button type="button" class="nav-item" data-nav="crawler">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Whole-Site Scraper</span>
+        </button>
+
         <button type="button" class="nav-item" data-nav="posts">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
           <span>Posts &amp; Jobs</span>
@@ -1198,6 +1203,173 @@
           </div>
 
           <div class="media-grid" id="media-grid"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 8: WHOLE-SITE BULK SCRAPER & AUTO-POST CREATOR             -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-crawler" hidden>
+          <div class="card stack-md">
+            <div class="card-head card-head--wrap" style="margin-bottom:0;">
+              <div>
+                <span class="eyebrow">Whole-Site Bulk Importer</span>
+                <h2>Paste a Website Link &amp; Scrape All Its Posts to Visago</h2>
+                <p class="muted">Scans a full job board, category page, careers page, RSS feed, or sitemap, finds every offer link, scrapes full details &amp; images, translates into AR / FR / EN / ES, and creates all posts in 1 click.</p>
+              </div>
+              <div class="lang-tabs" style="margin-bottom:0;">
+                <button type="button" class="lang-tab is-active" data-crawl-mode="site">Scan Whole Site URL</button>
+                <button type="button" class="lang-tab" data-crawl-mode="list">Paste List of Links</button>
+              </div>
+            </div>
+
+            <!-- Mode A: Scan Whole Site -->
+            <form id="crawl-site-form" class="stack-sm">
+              <div class="url-bar">
+                <input
+                  type="url"
+                  id="crawl-site-url"
+                  class="input input-lg"
+                  placeholder="https://www.alwadifa-maroc.com/ or https://www.rekrute.com/offres.html or RSS/Sitemap URL"
+                  required
+                />
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-crawl-scan">🔍 Scan Site</button>
+              </div>
+              <div class="options-row" style="margin-top:0;">
+                <label class="check-chip"><input type="checkbox" id="crawl-same-domain" checked /> <span>Same domain only</span></label>
+                <label class="inline-select">
+                  <span class="muted">Max links to discover:</span>
+                  <select id="crawl-max-links" class="select select-sm">
+                    <option value="20">20 links</option>
+                    <option value="40" selected>40 links</option>
+                    <option value="60">60 links</option>
+                    <option value="100">100 links</option>
+                  </select>
+                </label>
+              </div>
+            </form>
+
+            <!-- Mode B: Paste List of Links -->
+            <form id="crawl-list-form" class="stack-sm" hidden>
+              <label class="field">
+                <span>Paste Job / Post URLs (one link per line)</span>
+                <textarea id="crawl-urls-textarea" class="textarea" rows="5" placeholder="https://example.com/job-1&#10;https://example.com/job-2&#10;https://example.com/job-3"></textarea>
+              </label>
+              <div>
+                <button type="submit" class="btn btn-primary">Load Links into Import Queue</button>
+              </div>
+            </form>
+
+            <div class="divider" style="margin:2px 0;"></div>
+
+            <!-- Batch Import Settings -->
+            <div class="stack-sm">
+              <span class="small-label" style="margin:0;">Bulk Post Creation Settings</span>
+              <div class="form-grid-3">
+                <label class="field">
+                  <span>Post Status</span>
+                  <select id="crawl-opt-status" class="select select-sm">
+                    <option value="published">🟢 Publish Live Immediately</option>
+                    <option value="draft">🟡 Save as Drafts (Review First)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Category</span>
+                  <select id="crawl-opt-category" class="select select-sm">
+                    <option value="auto">✨ Auto-Detect per Post</option>
+                    <option value="international">International / Visa</option>
+                    <option value="public">Public / Wadifa</option>
+                    <option value="private">Private Sector</option>
+                    <option value="tech">Tech &amp; IT</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="banking">Banking &amp; Finance</option>
+                    <option value="internship">Internship / PFE</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Cover Image Template &amp; Gradient</span>
+                  <div class="inline-pair" style="gap:6px;flex-wrap:nowrap;">
+                    <select id="crawl-opt-tpl" class="select select-sm">
+                      <option value="inherit">Site Default</option>
+                      <option value="gradient-bottom">Gradient + Title</option>
+                      <option value="visago-brand">Visago Brand</option>
+                      <option value="editorial-split">Editorial Split</option>
+                      <option value="glass-card">Frosted Glass</option>
+                      <option value="urgent-breaking">Urgent Breaking</option>
+                      <option value="none">Clean Photo</option>
+                    </select>
+                    <select id="crawl-opt-grad" class="select select-sm">
+                      <option value="navy">Navy</option>
+                      <option value="cobalt">Blue</option>
+                      <option value="emerald">Emerald</option>
+                      <option value="sunset">Sunset</option>
+                      <option value="royal">Indigo</option>
+                      <option value="obsidian">Obsidian</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+
+              <div class="options-row" style="margin-top:0;">
+                <label class="check-chip"><input type="checkbox" id="crawl-opt-translate" checked /> <span>Auto-translate AR / FR / EN / ES</span></label>
+                <label class="check-chip"><input type="checkbox" id="crawl-opt-dl-img" checked /> <span>Copy scraped cover image to <code>assets/uploads/</code></span></label>
+                <label class="check-chip"><input type="checkbox" id="crawl-opt-skip-dups" checked /> <span>Skip posts already on Visago</span></label>
+              </div>
+
+              <!-- Optional Shared Fallback Cover Photo -->
+              <div class="fallback-cover-bar">
+                <div class="btn-row" style="flex:1;min-width:220px;">
+                  <span class="small-label" style="margin:0;">Fallback Cover Image (used if a scraped post has no photo):</span>
+                  <input type="text" id="crawl-fallback-cover" class="input input-sm" style="max-width:280px;" placeholder="Optional: upload or pick from library..." />
+                </div>
+                <div class="btn-row-wrap">
+                  <label class="btn btn-outline btn-xs">⬆ Upload <input type="file" accept="image/*" id="crawl-fallback-file" hidden /></label>
+                  <button type="button" class="btn btn-outline btn-xs" id="crawl-fallback-lib">Library</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="crawl-fallback-clear">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discovered Links Checklist -->
+          <div class="card stack-sm" id="crawl-results-card" hidden>
+            <div class="card-head card-head--wrap" style="margin-bottom:0;">
+              <div>
+                <h3 id="crawl-results-title">Discovered Links (0)</h3>
+                <p class="muted" id="crawl-results-meta">Select the offers you want Visago to scrape and turn into posts</p>
+              </div>
+              <div class="btn-row-wrap">
+                <input type="search" id="crawl-filter-input" class="input input-sm" style="width:190px;" placeholder="Filter links..." />
+                <button type="button" class="btn btn-outline btn-xs" id="btn-crawl-select-top10">Top 10 New</button>
+                <button type="button" class="btn btn-outline btn-xs" id="btn-crawl-select-all">Select All New</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-crawl-select-none">Clear</button>
+                <button type="button" class="btn btn-primary" id="btn-crawl-run">🚀 Scrape &amp; Create Selected Posts</button>
+                <button type="button" class="btn btn-danger-outline" id="btn-crawl-stop" hidden>⏹ Stop</button>
+              </div>
+            </div>
+
+            <!-- Live Progress Bar -->
+            <div id="crawl-progress-wrap" class="stack-xs" hidden>
+              <div class="bar-row-head">
+                <strong id="crawl-progress-label">Preparing batch...</strong>
+                <span id="crawl-progress-pct">0%</span>
+              </div>
+              <div class="bar-track" style="height:10px;"><div class="bar-fill bar-fill--emerald" id="crawl-progress-bar" style="width:0%;"></div></div>
+            </div>
+
+            <div class="crawl-links-list" id="crawl-links-list"></div>
+          </div>
+
+          <!-- Created Posts Summary & Share List -->
+          <div class="card stack-sm" id="crawl-created-card" hidden>
+            <div class="card-head" style="margin-bottom:0;">
+              <div>
+                <h3 id="crawl-created-title">Created Posts</h3>
+                <p class="muted">Committed in one batch to your Visago site — share or edit any post below</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-nav="posts">View All Posts →</button>
+            </div>
+            <div class="items-list" id="crawl-created-list"></div>
+          </div>
         </section>
 
         <!-- =============================================================== -->

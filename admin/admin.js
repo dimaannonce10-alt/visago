@@ -3,7 +3,7 @@
  * Connects to the Cloudflare Worker backend (live GitHub Pages) OR local studio server.
  */
 
-import { directApi, verifyDirectGitHub } from './direct-engine.js';
+import { directApi, verifyDirectGitHub, discoverSiteLinksDirect } from './direct-engine.js';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {
@@ -19,6 +19,7 @@ const STORAGE = {
 const VIEW_META = {
   dashboard: ['Dashboard', 'Live site overview & quick job link scraper'],
   scraper: ['Smart Job Link Scraper', 'Paste any job offer URL to scrape, translate & publish'],
+  crawler: ['Whole-Site Bulk Scraper', 'Scan a whole site, feed, or link list and bulk-create posts'],
   posts: ['Posts & Jobs', 'Create custom posts, manage drafts, pin & reorder'],
   scholarships: ['Scholarships', 'Manage international & Moroccan study grants'],
   site: ['Full Site Control', 'Branding, theme colors, hero, banners, contact, legal & SEO'],
@@ -67,6 +68,12 @@ const state = {
 
   // Analytics telemetry cache
   analyticsRemote: null,
+
+  // Whole-Site Bulk Scraper state
+  crawlLinks: [],
+  crawlHost: '',
+  crawlRunning: false,
+  crawlAbort: false,
 };
 
 // ============================================================================
@@ -2716,6 +2723,101 @@ function bindEvents() {
   // Analytics & Performance bindings
   $('btn-run-perf-audit').addEventListener('click', runLivePageSpeedAudit);
   $('btn-ping-endpoints').addEventListener('click', runEndpointHealthCheck);
+
+  // Whole-Site Bulk Scraper bindings
+  document.querySelectorAll('[data-crawl-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.crawlMode;
+      document.querySelectorAll('[data-crawl-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.crawlMode === m));
+      $('crawl-site-form').hidden = m !== 'site';
+      $('crawl-list-form').hidden = m !== 'list';
+    });
+  });
+
+  $('crawl-site-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = $('crawl-site-url').value.trim();
+    if (u) await scanWholeSite(u);
+  });
+
+  $('crawl-list-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lines = $('crawl-urls-textarea')
+      .value.split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => /^https?:\/\//i.test(l));
+    if (!lines.length) {
+      showToast('Paste at least one valid http:// or https:// URL.');
+      return;
+    }
+    const existingUrls = buildExistingUrlSet();
+    const seen = new Set();
+    state.crawlHost = 'manual-batch';
+    state.crawlLinks = [];
+    for (const url of lines) {
+      const key = normLink(url);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const already = existingUrls.has(key);
+      state.crawlLinks.push({
+        url,
+        title: url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 90),
+        source: 'manual',
+        alreadyImported: already,
+        selected: !already,
+        status: 'idle',
+        statusNote: '',
+      });
+    }
+    $('crawl-results-card').hidden = false;
+    $('crawl-created-card').hidden = true;
+    renderCrawlLinks();
+    showToast(`Loaded ${state.crawlLinks.length} links into import queue.`);
+  });
+
+  $('crawl-filter-input').addEventListener('input', renderCrawlLinks);
+  $('btn-crawl-select-top10').addEventListener('click', () => {
+    let picked = 0;
+    state.crawlLinks.forEach((item) => {
+      if (!item.alreadyImported && picked < 10) {
+        item.selected = true;
+        picked++;
+      } else {
+        item.selected = false;
+      }
+    });
+    renderCrawlLinks();
+  });
+  $('btn-crawl-select-all').addEventListener('click', () => {
+    const skipDups = $('crawl-opt-skip-dups').checked;
+    state.crawlLinks.forEach((item) => {
+      item.selected = skipDups ? !item.alreadyImported : true;
+    });
+    renderCrawlLinks();
+  });
+  $('btn-crawl-select-none').addEventListener('click', () => {
+    state.crawlLinks.forEach((item) => (item.selected = false));
+    renderCrawlLinks();
+  });
+
+  $('crawl-fallback-file').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      $('crawl-fallback-cover').value = await uploadFile(f);
+    } catch (err) {
+      showToast(err.message, 4000);
+    }
+    e.target.value = '';
+  });
+  $('crawl-fallback-lib').addEventListener('click', () => openMediaPicker((p) => ($('crawl-fallback-cover').value = p)));
+  $('crawl-fallback-clear').addEventListener('click', () => ($('crawl-fallback-cover').value = ''));
+
+  $('btn-crawl-run').addEventListener('click', runBulkCrawlImport);
+  $('btn-crawl-stop').addEventListener('click', () => {
+    state.crawlAbort = true;
+    showToast('Stopping after current link...');
+  });
   $('btn-refresh-analytics').addEventListener('click', () => {
     renderAnalyticsView();
     loadRemoteAnalytics();
@@ -3272,6 +3374,371 @@ async function runLivePageSpeedAudit() {
     btn.disabled = false;
     btn.textContent = '⚡ Run Live Speed & SEO Audit';
   }
+}
+
+// ============================================================================
+// VIEW 8: WHOLE-SITE BULK SCRAPER & AUTO-POST CREATOR
+// ============================================================================
+
+function normLink(u) {
+  try {
+    const p = new URL(u);
+    p.hash = '';
+    return `${p.origin.toLowerCase()}${p.pathname.replace(/\/+$/, '') || '/'}${p.search}`;
+  } catch {
+    return String(u || '').trim().toLowerCase();
+  }
+}
+
+function buildExistingUrlSet() {
+  return new Set(state.jobs.map((j) => normLink(j.sourceUrl || '')).filter(Boolean));
+}
+
+async function scanWholeSite(siteUrl) {
+  const btn = $('btn-crawl-scan');
+  btn.disabled = true;
+  btn.textContent = 'Scanning site...';
+  setSyncStatus('Scanning site for links...', true);
+
+  try {
+    const payload = {
+      url: siteUrl,
+      sameDomainOnly: $('crawl-same-domain').checked,
+      maxLinks: Number($('crawl-max-links').value) || 40,
+    };
+    const res =
+      state.mode === 'direct'
+        ? await api('/api/discover', { method: 'POST', body: payload })
+        : await discoverSiteLinksDirect(payload.url, payload);
+
+    const existingUrls = buildExistingUrlSet();
+    state.crawlHost = res.host || 'site-import';
+    let autoSelected = 0;
+    state.crawlLinks = (res.links || []).map((item) => {
+      const already = existingUrls.has(normLink(item.url));
+      const selectNow = !already && autoSelected < 10;
+      if (selectNow) autoSelected++;
+      return {
+        url: item.url,
+        title: item.title || item.url,
+        source: item.source || 'html',
+        alreadyImported: already,
+        selected: selectNow,
+        status: 'idle',
+        statusNote: '',
+      };
+    });
+
+    $('crawl-results-card').hidden = false;
+    $('crawl-created-card').hidden = true;
+    $('crawl-progress-wrap').hidden = true;
+    renderCrawlLinks();
+
+    if (!state.crawlLinks.length) {
+      showToast('No post links found on that page — try a category/offers listing page or RSS feed URL.', 4500);
+    } else {
+      showToast(`Found ${state.crawlLinks.length} links on ${state.crawlHost}! Top ${autoSelected} new offers selected.`);
+    }
+  } catch (err) {
+    showToast(`Site scan failed: ${err.message}`, 4500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔍 Scan Site';
+    setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+  }
+}
+
+function renderCrawlLinks() {
+  const q = ($('crawl-filter-input')?.value || '').trim().toLowerCase();
+  const listEl = $('crawl-links-list');
+  const selectedCount = state.crawlLinks.filter((i) => i.selected).length;
+  const newCount = state.crawlLinks.filter((i) => !i.alreadyImported).length;
+
+  $('crawl-results-title').textContent = `Discovered Links (${state.crawlLinks.length}) · ${selectedCount} Selected`;
+  $('crawl-results-meta').textContent = `${newCount} new offers · ${state.crawlLinks.length - newCount} already on Visago`;
+  $('btn-crawl-run').textContent = `🚀 Scrape & Create ${selectedCount} Post${selectedCount === 1 ? '' : 's'}`;
+  $('btn-crawl-run').disabled = state.crawlRunning || selectedCount === 0;
+
+  const visible = state.crawlLinks
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => !q || item.title.toLowerCase().includes(q) || item.url.toLowerCase().includes(q));
+
+  if (!visible.length) {
+    listEl.innerHTML = `<p class="muted">No links match your filter.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = visible
+    .map(({ item, idx }) => {
+      const rowCls = item.status === 'done' ? ' is-done' : item.status === 'error' ? ' is-err' : '';
+      const statusBadge =
+        item.status === 'working'
+          ? `<span class="badge badge-draft">⏳ ${esc(item.statusNote || 'Scraping...')}</span>`
+          : item.status === 'done'
+            ? `<span class="badge badge-live">✓ Ready</span>`
+            : item.status === 'error'
+              ? `<span class="badge badge-rose">✗ ${esc(item.statusNote || 'Failed')}</span>`
+              : item.alreadyImported
+                ? `<span class="badge badge-hidden">Already on Visago</span>`
+                : `<span class="badge badge-blue">${esc(item.source)}</span>`;
+      return `
+        <label class="crawl-link-row${rowCls}" style="cursor:pointer;">
+          <input type="checkbox" data-crawl-chk="${idx}" ${item.selected ? 'checked' : ''} ${state.crawlRunning ? 'disabled' : ''} />
+          <div class="crawl-link-main">
+            <div class="crawl-link-title">${esc(item.title)}</div>
+            <div class="crawl-link-url">${esc(item.url)}</div>
+          </div>
+          ${statusBadge}
+        </label>
+      `;
+    })
+    .join('');
+
+  listEl.querySelectorAll('[data-crawl-chk]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      state.crawlLinks[Number(cb.dataset.crawlChk)].selected = cb.checked;
+      renderCrawlLinks();
+    });
+  });
+}
+
+async function scrapeAndBuildBulkJob(url, opts) {
+  const res = await api('/api/scrape', { method: 'POST', body: { url, useReaderFallback: true } });
+  const ex = res.extracted;
+  const srcLang = ex.detectedLang || 'en';
+
+  let coverPath = ex.selectedCover || ex.coverImage || '';
+  let logoPath = ex.selectedLogo || ex.logo || '';
+
+  if (opts.downloadImg) {
+    if (coverPath && /^https?:\/\//i.test(coverPath)) {
+      try {
+        const r = await api('/api/download-image', { method: 'POST', body: { url: coverPath, prefix: 'bulk' } });
+        coverPath = r.path || coverPath;
+      } catch {}
+    }
+    if (logoPath && /^https?:\/\//i.test(logoPath)) {
+      try {
+        const r = await api('/api/download-image', { method: 'POST', body: { url: logoPath, prefix: 'logo' } });
+        logoPath = r.path || logoPath;
+      } catch {}
+    }
+  }
+  if (!coverPath && opts.fallbackCover) {
+    coverPath = opts.fallbackCover;
+  }
+
+  const fields = {
+    title: ex.title || 'New Opportunity',
+    location: ex.location || 'Morocco',
+    compensation: ex.compensation || 'Competitive',
+    contract: ex.contract || 'CDI / Full-Time',
+    diploma: ex.diploma || 'Bac+3',
+    summary: ex.summary || '',
+    body: ex.body || '',
+    missions: Array.isArray(ex.missions) ? ex.missions : [],
+    requirements: Array.isArray(ex.requirements) ? ex.requirements : [],
+    benefits: Array.isArray(ex.benefits) ? ex.benefits : [],
+  };
+
+  const byLang = { [srcLang]: fields };
+  if (opts.autoTranslate) {
+    await Promise.all(
+      LANGS.filter((l) => l !== srcLang).map(async (target) => {
+        try {
+          const tr = await api('/api/translate', { method: 'POST', body: { source: srcLang, target, fields } });
+          byLang[target] = tr.translated || fields;
+        } catch {
+          byLang[target] = fields;
+        }
+      })
+    );
+  } else {
+    for (const l of LANGS) byLang[l] = fields;
+  }
+
+  const pickLang = (k) => ({ ar: byLang.ar[k], fr: byLang.fr[k], en: byLang.en[k], es: byLang.es[k] });
+  const cat = opts.category === 'auto' ? (ex.category || 'private') : opts.category;
+  const sectorGroup =
+    cat === 'public' ? 'public' : cat === 'international' ? 'international' : cat === 'internship' ? 'internship' : 'private';
+
+  return {
+    id: '',
+    status: opts.status,
+    sourceUrl: ex.sourceUrl || url,
+    sourceTag: ex.sourceTag || `Visago · ${ex.host || state.crawlHost}`,
+    category: cat,
+    sectorGroup,
+    organization: ex.organization || state.crawlHost || 'Employer',
+    organizationShort: (ex.organizationShort || 'VG').slice(0, 4).toUpperCase(),
+    brandHue: '#005CE6',
+    image: coverPath,
+    logo: logoPath,
+    locationKey: ex.locationKey || 'casablanca',
+    location: pickLang('location'),
+    contractKey: ex.contractKey || 'cdi',
+    contract: pickLang('contract'),
+    diplomaKey: ex.diplomaKey || 'bac+3',
+    diploma: pickLang('diploma'),
+    positions: Math.max(1, Number(ex.positions) || 1),
+    visaSponsored: Boolean(ex.visaSponsored),
+    urgent: false,
+    featured: false,
+    publishedAt: todayIso(),
+    deadline: ex.deadline || '',
+    compensation: pickLang('compensation'),
+    title: pickLang('title'),
+    summary: pickLang('summary'),
+    body: pickLang('body'),
+    missions: pickLang('missions'),
+    requirements: pickLang('requirements'),
+    benefits: pickLang('benefits'),
+    customSections: [],
+    gallery: [],
+    coverTemplate: {
+      preset: opts.tplPreset,
+      gradient: opts.tplGrad,
+      titleOverride: emptyLocalized(),
+      kicker: emptyLocalized(),
+      showOrg: true,
+      showBrandMark: true,
+      align: 'start',
+    },
+  };
+}
+
+async function runBulkCrawlImport() {
+  const queue = state.crawlLinks.filter((i) => i.selected);
+  if (!queue.length || state.crawlRunning) return;
+
+  const opts = {
+    status: $('crawl-opt-status').value || 'published',
+    category: $('crawl-opt-category').value || 'auto',
+    tplPreset: $('crawl-opt-tpl').value || 'inherit',
+    tplGrad: $('crawl-opt-grad').value || 'navy',
+    autoTranslate: $('crawl-opt-translate').checked,
+    downloadImg: $('crawl-opt-dl-img').checked,
+    fallbackCover: $('crawl-fallback-cover').value.trim(),
+  };
+
+  state.crawlRunning = true;
+  state.crawlAbort = false;
+  $('btn-crawl-stop').hidden = false;
+  $('crawl-progress-wrap').hidden = false;
+  $('crawl-created-card').hidden = true;
+  renderCrawlLinks();
+
+  const builtJobs = [];
+  let doneCount = 0;
+
+  for (const item of queue) {
+    if (state.crawlAbort) break;
+    item.status = 'working';
+    item.statusNote = opts.autoTranslate ? 'Scraping & translating...' : 'Scraping...';
+    const pct = Math.round((doneCount / queue.length) * 90);
+    $('crawl-progress-label').textContent = `Processing ${doneCount + 1} / ${queue.length}: ${item.title.slice(0, 60)}`;
+    $('crawl-progress-pct').textContent = `${pct}%`;
+    $('crawl-progress-bar').style.width = `${pct}%`;
+    setSyncStatus(`Bulk scraping ${doneCount + 1}/${queue.length}...`, true);
+    renderCrawlLinks();
+
+    try {
+      const job = await scrapeAndBuildBulkJob(item.url, opts);
+      builtJobs.push(job);
+      item.status = 'done';
+      item.alreadyImported = true;
+      item.selected = false;
+    } catch (err) {
+      item.status = 'error';
+      item.statusNote = (err.message || 'Scrape error').slice(0, 48);
+    }
+    doneCount++;
+    renderCrawlLinks();
+  }
+
+  let savedJobs = [];
+  if (builtJobs.length) {
+    $('crawl-progress-label').textContent = `Committing ${builtJobs.length} new posts to Visago...`;
+    $('crawl-progress-pct').textContent = '95%';
+    $('crawl-progress-bar').style.width = '95%';
+    setSyncStatus(`Saving ${builtJobs.length} posts...`, true);
+
+    try {
+      if (state.mode === 'direct') {
+        const batchRes = await api('/api/jobs/batch', {
+          method: 'POST',
+          body: { jobs: builtJobs, sourceHost: state.crawlHost },
+        });
+        savedJobs = batchRes.jobs || builtJobs;
+      } else {
+        for (const job of builtJobs) {
+          const r = await api('/api/jobs', { method: 'POST', body: job });
+          savedJobs.push(r.job || job);
+        }
+      }
+      await refreshState(true);
+      $('crawl-progress-label').textContent = `Done! Created ${savedJobs.length} post${savedJobs.length === 1 ? '' : 's'} on Visago.`;
+      $('crawl-progress-pct').textContent = '100%';
+      $('crawl-progress-bar').style.width = '100%';
+      showToast(`Bulk import complete: ${savedJobs.length} posts created!`);
+      renderCrawlCreatedList(savedJobs);
+    } catch (err) {
+      showToast(`Batch commit failed: ${err.message}`, 4500);
+    }
+  } else {
+    $('crawl-progress-label').textContent = 'No posts were created (check errors above).';
+  }
+
+  state.crawlRunning = false;
+  $('btn-crawl-stop').hidden = true;
+  setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+  renderCrawlLinks();
+}
+
+function renderCrawlCreatedList(createdJobs) {
+  const card = $('crawl-created-card');
+  const listEl = $('crawl-created-list');
+  $('crawl-created-title').textContent = `🎉 Created ${createdJobs.length} New Post${createdJobs.length === 1 ? '' : 's'}`;
+  listEl.innerHTML = createdJobs
+    .map(
+      (j) => `
+      <div class="item-row">
+        <div class="item-row-left">
+          <div class="item-thumb">${j.image ? `<img src="${esc(resolveImgSrc(j.image))}" alt="" />` : esc(j.organizationShort || 'VG')}</div>
+          <div class="item-meta">
+            <div class="item-title">${esc(loc(j.title, 'ar') || loc(j.title, 'en'))}</div>
+            <div class="item-sub">
+              <span>${esc(j.organization)}</span>
+              <span class="badge ${j.status === 'published' ? 'badge-live' : 'badge-draft'}">${esc(j.status || 'published')}</span>
+              <span class="badge badge-blue">${esc(j.category)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-xs" data-bulk-share="${esc(j.id)}">Share Post + Link</button>
+          <button type="button" class="btn btn-outline btn-xs" data-bulk-edit="${esc(j.id)}">Edit</button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  listEl.querySelectorAll('[data-bulk-share]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const found = state.jobs.find((x) => x.id === b.dataset.bulkShare) || createdJobs.find((x) => x.id === b.dataset.bulkShare);
+      if (found) openShareKitModal(found, true);
+    });
+  });
+  listEl.querySelectorAll('[data-bulk-edit]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const found = state.jobs.find((x) => x.id === b.dataset.bulkEdit);
+      if (found) {
+        switchView('posts');
+        openPostBuilder(found);
+      }
+    });
+  });
+  card.hidden = false;
 }
 
 async function init() {
