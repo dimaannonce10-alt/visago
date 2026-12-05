@@ -459,26 +459,51 @@
                 </div>
               </div>
 
-              <!-- Scraped Images Selector -->
-              <div class="card">
-                <div class="card-head">
+              <!-- Scraped & Custom Images Selector -->
+              <div class="card stack-sm">
+                <div class="card-head" style="margin-bottom: 0;">
                   <div>
-                    <h3>Images Found on Page</h3>
-                    <p class="muted">Pick a Cover Image or Organization Logo</p>
+                    <h3>Cover Image &amp; Logo</h3>
+                    <p class="muted">Upload your own image, pick from Media Library, or select from the scraped page below</p>
                   </div>
                 </div>
 
-                <div class="selected-thumbs">
-                  <div>
-                    <span class="small-label">Selected Cover</span>
-                    <div class="thumb-frame" id="sc-cover-preview"><span class="muted">None</span></div>
-                  </div>
-                  <div>
-                    <span class="small-label">Selected Logo</span>
-                    <div class="thumb-frame thumb-frame--sq" id="sc-logo-preview"><span class="muted">Auto</span></div>
+                <!-- Selected Cover (with Upload / Library / URL / Clear + Live Template Preview) -->
+                <div class="media-box">
+                  <span class="small-label">Selected Cover Image (Live Template Preview)</span>
+                  <div class="thumb-frame thumb-frame--tall" id="sc-cover-preview"><span class="muted">No cover image selected</span></div>
+                  <input type="text" id="sc-cover-url" class="input input-sm" placeholder="Upload, pick below, or paste image URL..." />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-primary btn-xs">
+                      ⬆ Upload Cover
+                      <input type="file" accept="image/*" id="sc-cover-file" hidden />
+                    </label>
+                    <button type="button" class="btn btn-outline btn-xs" id="sc-cover-lib">Library</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="sc-cover-clear">Clear</button>
                   </div>
                 </div>
 
+                <!-- Selected Logo (with Upload / Library / Clear) -->
+                <div class="media-box">
+                  <span class="small-label">Organization Logo (optional)</span>
+                  <div class="logo-editor-row">
+                    <div class="thumb-frame thumb-frame--sq" style="width:68px;height:68px;flex-shrink:0;" id="sc-logo-preview"><span class="muted">Auto</span></div>
+                    <div class="stack-xs" style="flex:1;">
+                      <input type="text" id="sc-logo-url" class="input input-sm" placeholder="Upload logo, pick below, or paste URL..." />
+                      <div class="btn-row-wrap">
+                        <label class="btn btn-outline btn-xs">
+                          ⬆ Upload Logo
+                          <input type="file" accept="image/*" id="sc-logo-file" hidden />
+                        </label>
+                        <button type="button" class="btn btn-outline btn-xs" id="sc-logo-lib">Library</button>
+                        <button type="button" class="btn btn-ghost btn-xs" id="sc-logo-clear">Clear</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="divider" style="margin: 4px 0;"></div>
+                <span class="small-label" style="margin-bottom: 0;">Images Scraped from Link (click to select)</span>
                 <div class="scraped-gallery" id="sc-images-grid"></div>
               </div>
             </div>

@@ -518,17 +518,55 @@ async function runScrape(url) {
 function renderScrapedImages() {
   const coverBox = $('sc-cover-preview');
   const logoBox = $('sc-logo-preview');
-  coverBox.innerHTML = state.scrapedCover
-    ? `<img src="${esc(state.scrapedCover)}" alt="Cover" />`
-    : `<span class="muted">None</span>`;
+  if ($('sc-cover-url') && $('sc-cover-url').value !== state.scrapedCover) {
+    $('sc-cover-url').value = state.scrapedCover || '';
+  }
+  if ($('sc-logo-url') && $('sc-logo-url').value !== state.scrapedLogo) {
+    $('sc-logo-url').value = state.scrapedLogo || '';
+  }
+
+  if (state.scrapedCover) {
+    const defTpl = state.siteConfig?.defaultCoverTemplate || { preset: 'gradient-bottom', gradient: 'navy', showOrg: true, showBrandMark: true, align: 'start' };
+    const chosenPreset = $('sc-tpl-preset')?.value || 'inherit';
+    const preset = chosenPreset === 'inherit' ? (defTpl.preset || 'gradient-bottom') : chosenPreset;
+    const grad = $('sc-tpl-grad')?.value || defTpl.gradient || 'navy';
+    const titlePreview = $('sc-title')?.value.trim() || state.scraped?.title || 'Post Title';
+    const orgPreview = $('sc-org')?.value.trim() || state.scraped?.organization || '';
+    const kickerPreview = $('sc-contract')?.value.trim() || 'Visago';
+    const brandName = state.siteConfig?.brandName || 'Visago';
+    const isRtl = (state.scraped?.detectedLang || 'ar') === 'ar';
+
+    coverBox.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+    const imgHtml = `<img src="${esc(resolveImgSrc(state.scrapedCover))}" alt="Cover" />`;
+    if (preset === 'none') {
+      coverBox.innerHTML = imgHtml;
+    } else {
+      coverBox.innerHTML = `
+        ${imgHtml}
+        <div class="cover-tpl-overlay cover-tpl--${esc(preset)} cover-tpl--grad-${esc(grad)}">
+          <div class="cover-tpl-top">
+            <span class="cover-tpl-kicker">${esc(kickerPreview)}</span>
+            <span class="cover-tpl-brand">${esc(brandName)}</span>
+          </div>
+          <div class="cover-tpl-bottom">
+            <div class="cover-tpl-title">${esc(titlePreview)}</div>
+            ${orgPreview ? `<div class="cover-tpl-org">${esc(orgPreview)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    coverBox.innerHTML = `<span class="muted">No cover image selected</span>`;
+  }
+
   logoBox.innerHTML = state.scrapedLogo
-    ? `<img src="${esc(state.scrapedLogo)}" alt="Logo" />`
-    : `<span class="muted">Auto initials</span>`;
+    ? `<img src="${esc(resolveImgSrc(state.scrapedLogo))}" alt="Logo" />`
+    : `<span class="muted">Auto</span>`;
 
   const grid = $('sc-images-grid');
   const imgs = state.scraped?.images || [];
   if (!imgs.length) {
-    grid.innerHTML = `<p class="muted" style="grid-column:1/-1;">No images detected on this page. You can upload one in the Post Builder.</p>`;
+    grid.innerHTML = `<p class="muted" style="grid-column:1/-1;">No images detected on this page — use <strong>⬆ Upload Cover</strong> or <strong>Library</strong> above!</p>`;
     return;
   }
   grid.innerHTML = imgs
@@ -2143,6 +2181,64 @@ function bindEvents() {
     e.preventDefault();
     const u = $('scrape-url-input').value.trim();
     if (u) runScrape(u);
+  });
+
+  // Scraper custom Cover / Logo upload, Library picker, manual URL & live template preview
+  $('sc-cover-file').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      state.scrapedCover = await uploadFile(f);
+      renderScrapedImages();
+    } catch (err) {
+      showToast(err.message, 4000);
+    }
+    e.target.value = '';
+  });
+  $('sc-cover-lib').addEventListener('click', () =>
+    openMediaPicker((p) => {
+      state.scrapedCover = p;
+      renderScrapedImages();
+    })
+  );
+  $('sc-cover-url').addEventListener('input', (e) => {
+    state.scrapedCover = e.target.value.trim();
+    renderScrapedImages();
+  });
+  $('sc-cover-clear').addEventListener('click', () => {
+    state.scrapedCover = '';
+    renderScrapedImages();
+  });
+
+  $('sc-logo-file').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      state.scrapedLogo = await uploadFile(f);
+      renderScrapedImages();
+    } catch (err) {
+      showToast(err.message, 4000);
+    }
+    e.target.value = '';
+  });
+  $('sc-logo-lib').addEventListener('click', () =>
+    openMediaPicker((p) => {
+      state.scrapedLogo = p;
+      renderScrapedImages();
+    })
+  );
+  $('sc-logo-url').addEventListener('input', (e) => {
+    state.scrapedLogo = e.target.value.trim();
+    renderScrapedImages();
+  });
+  $('sc-logo-clear').addEventListener('click', () => {
+    state.scrapedLogo = '';
+    renderScrapedImages();
+  });
+
+  ['sc-title', 'sc-org', 'sc-contract', 'sc-tpl-preset', 'sc-tpl-grad'].forEach((id) => {
+    $(id)?.addEventListener('input', renderScrapedImages);
+    $(id)?.addEventListener('change', renderScrapedImages);
   });
 
   $('btn-scrape-publish').addEventListener('click', async () => {

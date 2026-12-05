@@ -471,6 +471,7 @@ code {
 /* Scraped Images */
 .selected-thumbs { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; margin-bottom: 14px; }
 .thumb-frame {
+  position: relative;
   height: 110px;
   border-radius: var(--radius-sm);
   border: 1px dashed var(--border-strong);
@@ -480,6 +481,7 @@ code {
   justify-content: center;
   overflow: hidden;
 }
+.thumb-frame--tall { height: 176px; }
 .thumb-frame img { width: 100%; height: 100%; object-fit: cover; }
 .thumb-frame--sq img { object-fit: contain; padding: 6px; }
 
