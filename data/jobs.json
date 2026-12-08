@@ -8,7 +8,7 @@
       "en",
       "es"
     ],
-    "totalListings": 28
+    "totalListings": 27
   },
   "jobs": [
     {
@@ -115,122 +115,6 @@
           "fr": "Responsable maintenance",
           "en": "Maintenance Leader",
           "es": "Líder de Mantenimiento"
-        },
-        "kicker": {
-          "ar": "",
-          "fr": "",
-          "en": "",
-          "es": ""
-        },
-        "showOrg": true,
-        "showBrandMark": true,
-        "align": "start"
-      }
-    },
-    {
-      "id": "visago-automation-engineer-258047",
-      "status": "published",
-      "sourceUrl": "https://career.nexans.com/job/Ing%C3%A9nieur-automaticien/79969-fr_FR",
-      "applyEmail": "",
-      "sourceTag": "Visago · Exclusive",
-      "category": "private",
-      "sectorGroup": "private",
-      "organization": "Nexans",
-      "organizationShort": "VG",
-      "brandHue": "#005ce6",
-      "image": "https://www.dreamjob.ma/wp-content/uploads/2022/04/Anapec-Skills-Recrutement-de-107-Postes-au-Canada.jpg",
-      "logo": "",
-      "locationKey": "casablanca",
-      "location": {
-        "ar": "المحمدية، الدار البيضاء سطات، المغرب",
-        "fr": "Mohammedia, Casablanca-Settat, Morocco",
-        "en": "Mohammedia, Casablanca-Settat, Morocco",
-        "es": "Mohammedia, Casablanca-Settat, Marruecos"
-      },
-      "contractKey": "cdi",
-      "contract": {
-        "ar": "عقد دائم بدوام كامل",
-        "fr": "CDI Temps Plein",
-        "en": "Full-time permanent contract",
-        "es": "Contrato indefinido a tiempo completo"
-      },
-      "diplomaKey": "bac+3",
-      "diploma": {
-        "ar": "باك+3 / الترخيص",
-        "fr": "Bac+3 / Licence",
-        "en": "Bac+3 / License",
-        "es": "Bac+3 / Licencia"
-      },
-      "positions": 1,
-      "visaSponsored": false,
-      "urgent": false,
-      "featured": false,
-      "publishedAt": "2026-12-07",
-      "deadline": "",
-      "compensation": {
-        "ar": "",
-        "fr": "",
-        "en": "",
-        "es": ""
-      },
-      "title": {
-        "ar": "مهندس الأتمتة",
-        "fr": "Ingénieur automaticien",
-        "en": "Automation engineer",
-        "es": "ingeniero de automatizacion"
-      },
-      "summary": {
-        "ar": "",
-        "fr": "",
-        "en": "",
-        "es": ""
-      },
-      "body": {
-        "ar": "تقوم شركة NEXANS بالتوظيف - مهندس ميكانيكي (M/F)\n\nفي إطار تطوير نشاطنا الصناعي المتخصص في تصنيع الكابلات، نقوم بتعيين مهندس آلي لموقعنا بالمحمدية.\n\nمهماتك الرئيسية:\n\nضمان صيانة وتحسين الأنظمة الآلية. \nالمشاركة في مشاريع تحسين وتحديث المعدات الصناعية. \nتشخيص وحل الأعطال في التثبيتات الآلية. \nالمساهمة في تحسين أداء وموثوقية المعدات. \n\n\nالملف الشخصي المطلوب:\n\nدرجة الهندسة في الأتمتة أو الهندسة الكهربائية أو ما يعادلها. \nخبرة في بيئة صناعية، ومن الناحية المثالية في قطاع الكابلات. \nإتقان أجهزة التحكم القابلة للبرمجة (سيمنز، شنايدر، إلخ) وأنظمة الإشراف. \nالروح التحليلية والاستجابة والشعور بالعمل الجماعي. \n\n\n📍المكان: الموقع الصناعي بالمحمدية",
-        "fr": "NEXANS RECRUTE – INGÉNIEUR AUTOMATICIEN (H/F)\n\nDans le cadre du développement de notre activité industrielle spécialisée dans la fabrication de câbles, nous recrutons un Ingénieur Automaticien pour notre site de Mohammedia.\n\nVos principales missions :\n\nAssurer la maintenance et l’optimisation des systèmes automatisés. \nParticiper aux projets d’amélioration et de modernisation des équipements industriels. \nDiagnostiquer et résoudre les dysfonctionnements des installations automatisées. \nContribuer à l’amélioration de la performance et de la fiabilité des équipements. \n\n\nProfil recherché :\n\nDiplôme d’Ingénieur en Automatisme, Génie électrique ou équivalent. \nExpérience dans un environnement industriel, idéalement dans le secteur du câble. \nMaîtrise des automates programmables (Siemens, Schneider…) et des systèmes de supervision. \nEsprit d’analyse, réactivité et sens du travail en équipe. \n\n\n📍 Lieu : Site industriel de Mohammedia",
-        "en": "NEXANS IS RECRUITING – AUTOMATIC ENGINEER (M/F)\n\nAs part of the development of our industrial activity specializing in the manufacture of cables, we are recruiting an Automatic Engineer for our Mohammedia site.\n\nYour main missions:\n\nEnsure the maintenance and optimization of automated systems. \nParticipate in projects to improve and modernize industrial equipment. \nDiagnose and resolve malfunctions in automated installations. \nContribute to improving the performance and reliability of equipment. \n\n\nProfile sought:\n\nEngineering degree in Automation, Electrical Engineering or equivalent. \nExperience in an industrial environment, ideally in the cable sector. \nMastery of programmable controllers (Siemens, Schneider, etc.) and supervision systems. \nAnalytical spirit, responsiveness and sense of teamwork. \n\n\n📍 Location: Mohammedia industrial site",
-        "es": "NEXANS ESTÁ RECLUTANDO - INGENIERO AUTOMÁTICO (M/F)\n\nComo parte del desarrollo de nuestra actividad industrial especializada en la fabricación de cables, estamos contratando un ingeniero automático para nuestra planta de Mohammedia.\n\nTus principales misiones:\n\nAsegurar el mantenimiento y optimización de los sistemas automatizados. \nParticipar en proyectos de mejora y modernización de equipos industriales. \nDiagnosticar y resolver averías en instalaciones automatizadas. \nContribuir a mejorar el rendimiento y confiabilidad de los equipos. \n\n\nPerfil buscado:\n\nTítulo de Ingeniería en Automática, Ingeniería Eléctrica o equivalente. \nExperiencia en entorno industrial, idealmente en el sector del cable. \nDominio de controladores programables (Siemens, Schneider, etc.) y sistemas de supervisión. \nEspíritu analítico, capacidad de respuesta y sentido de trabajo en equipo. \n\n\n📍 Ubicación: polígono industrial de Mohammedia"
-      },
-      "customBadge": {
-        "ar": "",
-        "fr": "",
-        "en": "",
-        "es": ""
-      },
-      "ctaLabel": {
-        "ar": "",
-        "fr": "",
-        "en": "",
-        "es": ""
-      },
-      "missions": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
-      },
-      "requirements": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
-      },
-      "benefits": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
-      },
-      "customSections": [],
-      "gallery": [],
-      "coverTemplate": {
-        "preset": "inherit",
-        "gradient": "navy",
-        "titleOverride": {
-          "ar": "",
-          "fr": "",
-          "en": "",
-          "es": ""
         },
         "kicker": {
           "ar": "",
