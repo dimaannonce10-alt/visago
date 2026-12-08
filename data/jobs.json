@@ -8,7 +8,7 @@
       "en",
       "es"
     ],
-    "totalListings": 27
+    "totalListings": 26
   },
   "jobs": [
     {
@@ -115,128 +115,6 @@
           "fr": "Responsable maintenance",
           "en": "Maintenance Leader",
           "es": "Líder de Mantenimiento"
-        },
-        "kicker": {
-          "ar": "",
-          "fr": "",
-          "en": "",
-          "es": ""
-        },
-        "showOrg": true,
-        "showBrandMark": true,
-        "align": "start"
-      }
-    },
-    {
-      "id": "visago-automation-engineer-320408",
-      "status": "published",
-      "sourceUrl": "",
-      "applyEmail": "",
-      "sourceTag": "Nexans",
-      "category": "private",
-      "sectorGroup": "private",
-      "organization": "Ingénieur automaticien",
-      "organizationShort": "VG",
-      "brandHue": "#005ce6",
-      "image": "",
-      "logo": "https://media.licdn.com/dms/image/v2/D4D0BAQEF80y3Lc88zA/company-logo_200_200/B4DZbKG26LGUAI-/0/1747147517989/nexans_logo?e=1798070400&v=beta&t=PI_i7NLE7tdS7M-ZQGZgzb6iymxs6N0Y4JF09sZ3u-w",
-      "locationKey": "Mohammedia, Casablanca-Settat, Morocco",
-      "location": {
-        "ar": "المحمدية، الدار البيضاء سطات، المغرب",
-        "fr": "Mohammédia, Casablanca-Settat, Maroc",
-        "en": "Mohammedia, Casablanca-Settat, Morocco",
-        "es": "Mohammedia, Casablanca-Settat, Marruecos"
-      },
-      "contractKey": "cdi",
-      "contract": {
-        "ar": "عقد دائم بدوام كامل",
-        "fr": "Contrat CDI temps plein",
-        "en": "Full time permanent contract",
-        "es": "Contrato indefinido a tiempo completo"
-      },
-      "diplomaKey": "bac+3",
-      "diploma": {
-        "ar": "باك+3 / الترخيص",
-        "fr": "Pack+3 / Licence",
-        "en": "Pak+3 / License",
-        "es": "Paquete+3 / Licencia"
-      },
-      "positions": 1,
-      "visaSponsored": false,
-      "urgent": false,
-      "featured": false,
-      "publishedAt": "2026-12-07",
-      "deadline": "",
-      "compensation": {
-        "ar": "",
-        "fr": "",
-        "en": "",
-        "es": ""
-      },
-      "title": {
-        "ar": "مهندس الأتمتة",
-        "fr": "Ingénieur en automation",
-        "en": "Automation engineer",
-        "es": "ingeniero de automatizacion"
-      },
-      "summary": {
-        "ar": "تقوم شركة NEXANS بالتوظيف - مهندس ميكانيكي (M/F)\n\nفي إطار تطوير نشاطنا الصناعي المتخصص في تصنيع الكابلات، نقوم بتعيين مهندس آلي لموقعنا بالمحمدية.\n\nمهماتك الرئيسية:\n\nضمان صيانة وتحسين الأنظمة الآلية. \nالمشاركة في مشاريع تحسين وتحديث المعدات الصناعية. \nتشخيص وحل الأعطال في التثبيتات الآلية. \nالمساهمة في تحسين أداء وموثوقية المعدات. \n\n\nالملف الشخصي المطلوب:\n\nدرجة الهندسة في الأتمتة أو الهندسة الكهربائية أو ما يعادلها. \nخبرة في بيئة صناعية، ومن الناحية المثالية في قطاع الكابلات. \nإتقان أجهزة التحكم القابلة للبرمجة (سيمنز، شنايدر، إلخ) وأنظمة الإشراف. \nالروح التحليلية والاستجابة والشعور بالعمل الجماعي. \n\n\n📍المكان: الموقع الصناعي بالمحمدية",
-        "fr": "تقوم شركة NEXANS بالتوظيف - مهندس ميكانيكي (M/F)\n\nفي إطار تطوير نشاطنا الصناعي المتخصص في تصنيع الكابلات، نقوم بتعيين مهندس آلي لموقعنا بالمحمدية.\n\nمهماتك الرئيسية:\n\nضمان صيانة وتحسين الأنظمة الآلية. \nالمشاركة في مشاريع تحسين وتحديث المعدات الصناعية. \nتشخيص وحل الأعطال في التثبيتات الآلية. \nالمساهمة في تحسين أداء وموثوقية المعدات. \n\n\nالملف الشخصي المطلوب:\n\nدرجة الهندسة في الأتمتة أو الهندسة الكهربائية أو ما يعادلها. \nخبرة في بيئة صناعية، ومن الناحية المثالية في قطاع الكابلات. \nإتقان أجهزة التحكم القابلة للبرمجة (سيمنز، شنايدر، إلخ) وأنظمة الإشراف. \nالروح التحليلية والاستجابة والشعور بالعمل الجماعي. \n\n\n📍المكان: الموقع الصناعي بالمحمدية",
-        "en": "تقوم شركة NEXANS بالتوظيف - مهندس ميكانيكي (M/F)\n\nفي إطار تطوير نشاطنا الصناعي المتخصص في تصنيع الكابلات، نقوم بتعيين مهندس آلي لموقعنا بالمحمدية.\n\nمهماتك الرئيسية:\n\nضمان صيانة وتحسين الأنظمة الآلية. \nالمشاركة في مشاريع تحسين وتحديث المعدات الصناعية. \nتشخيص وحل الأعطال في التثبيتات الآلية. \nالمساهمة في تحسين أداء وموثوقية المعدات. \n\n\nالملف الشخصي المطلوب:\n\nدرجة الهندسة في الأتمتة أو الهندسة الكهربائية أو ما يعادلها. \nخبرة في بيئة صناعية، ومن الناحية المثالية في قطاع الكابلات. \nإتقان أجهزة التحكم القابلة للبرمجة (سيمنز، شنايدر، إلخ) وأنظمة الإشراف. \nالروح التحليلية والاستجابة والشعور بالعمل الجماعي. \n\n\n📍المكان: الموقع الصناعي بالمحمدية",
-        "es": "تقوم شركة NEXANS بالتوظيف - مهندس ميكانيكي (M/F)\n\nفي إطار تطوير نشاطنا الصناعي المتخصص في تصنيع الكابلات، نقوم بتعيين مهندس آلي لموقعنا بالمحمدية.\n\nمهماتك الرئيسية:\n\nضمان صيانة وتحسين الأنظمة الآلية. \nالمشاركة في مشاريع تحسين وتحديث المعدات الصناعية. \nتشخيص وحل الأعطال في التثبيتات الآلية. \nالمساهمة في تحسين أداء وموثوقية المعدات. \n\n\nالملف الشخصي المطلوب:\n\nدرجة الهندسة في الأتمتة أو الهندسة الكهربائية أو ما يعادلها. \nخبرة في بيئة صناعية، ومن الناحية المثالية في قطاع الكابلات. \nإتقان أجهزة التحكم القابلة للبرمجة (سيمنز، شنايدر، إلخ) وأنظمة الإشراف. \nالروح التحليلية والاستجابة والشعور بالعمل الجماعي. \n\n\n📍المكان: الموقع الصناعي بالمحمدية"
-      },
-      "body": {
-        "ar": "",
-        "fr": "NEXANS recrute - Ingénieur Mécanique (H/F)\n\nDans le cadre du développement de notre activité industrielle spécialisée dans la fabrication de câbles, nous recrutons un ingénieur automatisé sur notre site de Mohammedia.\n\nVos principales missions :\n\nAssurer la maintenance et l'amélioration des systèmes automatisés. \nParticipation à des projets d'amélioration et de modernisation d'équipements industriels. \nDiagnostiquer et résoudre les dysfonctionnements des installations automatisées. \nContribuer à l’amélioration des performances et de la fiabilité des équipements. \n\n\nProfil requis :\n\nDiplôme d'ingénieur en automatisation, génie électrique ou équivalent. \nExpérience en milieu industriel, idéalement dans le secteur du câble. \nMaîtrise des automates programmables (Siemens, Schneider, etc.) et des systèmes de supervision. \nEsprit d'analyse, réactivité et sens du travail en équipe. \n\n\n📍 Localisation : Le site industriel de Mohammedia",
-        "en": "NEXANS is hiring - Mechanical Engineer (M/F)\n\nAs part of developing our industrial activity specialized in cable manufacturing, we are appointing an automated engineer to our site in Mohammedia.\n\nYour main tasks:\n\nEnsure maintenance and improvement of automated systems. \nParticipation in projects to improve and modernize industrial equipment. \nDiagnose and solve malfunctions in automated installations. \nContribute to improving the performance and reliability of equipment. \n\n\nRequired profile:\n\nEngineering degree in Automation, Electrical Engineering or equivalent. \nExperience in an industrial environment, ideally in the cable sector. \nProficiency in programmable controllers (Siemens, Schneider, etc.) and supervision systems. \nAnalytical spirit, responsiveness and sense of teamwork. \n\n\n📍 Location: The industrial site in Mohammedia",
-        "es": "NEXANS está contratando - Ingeniero Mecánico (H/M)\n\nComo parte del desarrollo de nuestra actividad industrial especializada en la fabricación de cables, estamos incorporando un ingeniero automatizado a nuestra planta en Mohammedia.\n\nTus principales tareas:\n\nGarantizar el mantenimiento y mejora de los sistemas automatizados. \nParticipación en proyectos de mejora y modernización de equipos industriales. \nDiagnosticar y solucionar averías en instalaciones automatizadas. \nContribuir a mejorar el rendimiento y confiabilidad de los equipos. \n\n\nPerfil requerido:\n\nTítulo de Ingeniería en Automática, Ingeniería Eléctrica o equivalente. \nExperiencia en entorno industrial, idealmente en el sector del cable. \nDominio de controladores programables (Siemens, Schneider, etc.) y sistemas de supervisión. \nEspíritu analítico, capacidad de respuesta y sentido de trabajo en equipo. \n\n\n📍 Ubicación: El polígono industrial de Mohammedia"
-      },
-      "customBadge": {
-        "ar": "",
-        "fr": "",
-        "en": "",
-        "es": ""
-      },
-      "ctaLabel": {
-        "ar": "",
-        "fr": "",
-        "en": "",
-        "es": ""
-      },
-      "missions": {
-        "ar": [],
-        "fr": [
-          "jnh;;j;,y"
-        ],
-        "en": [],
-        "es": []
-      },
-      "requirements": {
-        "ar": [],
-        "fr": [
-          "gfhfgghgh"
-        ],
-        "en": [],
-        "es": []
-      },
-      "benefits": {
-        "ar": [],
-        "fr": [
-          "ghhghggf"
-        ],
-        "en": [],
-        "es": []
-      },
-      "customSections": [],
-      "gallery": [],
-      "coverTemplate": {
-        "preset": "inherit",
-        "gradient": "navy",
-        "titleOverride": {
-          "ar": "",
-          "fr": "",
-          "en": "",
-          "es": ""
         },
         "kicker": {
           "ar": "",
