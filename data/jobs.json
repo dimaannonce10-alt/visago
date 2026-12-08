@@ -8,7 +8,7 @@
       "en",
       "es"
     ],
-    "totalListings": 25
+    "totalListings": 24
   },
   "jobs": [
     {
@@ -115,109 +115,6 @@
           "fr": "Responsable maintenance",
           "en": "Maintenance Leader",
           "es": "Líder de Mantenimiento"
-        },
-        "kicker": {
-          "ar": "",
-          "fr": "",
-          "en": "",
-          "es": ""
-        },
-        "showOrg": true,
-        "showBrandMark": true,
-        "align": "start"
-      }
-    },
-    {
-      "id": "visago-just-a-moment-950734",
-      "status": "published",
-      "sourceUrl": "https://www.emploi.ma/offre-emploi-maroc/dessinateur-projeteur-topographe-casablanca-9483807",
-      "sourceTag": "Visago · emploi.ma",
-      "category": "private",
-      "sectorGroup": "private",
-      "organization": "Emploi",
-      "organizationShort": "E",
-      "brandHue": "#005CE6",
-      "image": "https://www.emploi.ma/favicon.ico",
-      "logo": "",
-      "locationKey": "casablanca",
-      "location": {
-        "ar": "الدار البيضاء، المغرب",
-        "fr": "Casablanca, Maroc",
-        "en": "Casablanca, Morocco",
-        "es": "Casablanca, Marruecos"
-      },
-      "contractKey": "cdi",
-      "contract": {
-        "ar": "CDI / بدوام كامل",
-        "fr": "CDI / Temps Plein",
-        "en": "CDI / Full-Time",
-        "es": "CDI / Tiempo completo"
-      },
-      "diplomaKey": "bac+3",
-      "diploma": {
-        "ar": "بكالوريوس +3 / ليسانس / بكالوريوس",
-        "fr": "Bac+3 / Licence / Bachelor",
-        "en": "Bac+3 / Licence / Bachelor",
-        "es": "Bac+3 / Licencia / Licenciatura"
-      },
-      "positions": 1,
-      "visaSponsored": false,
-      "urgent": false,
-      "featured": false,
-      "publishedAt": "2026-12-05",
-      "deadline": "",
-      "compensation": {
-        "ar": "تنافسية / حسب الملف الشخصي",
-        "fr": "Compétitif / Selon profil",
-        "en": "Competitive / According to profile",
-        "es": "Competitivo / Según perfil"
-      },
-      "title": {
-        "ar": "لحظة واحدة...",
-        "fr": "Juste un instant...",
-        "en": "Just a moment...",
-        "es": "Sólo un momento..."
-      },
-      "summary": {
-        "ar": "يستخدم هذا الموقع خدمة أمنية للحماية من الروبوتات الضارة. يتم عرض هذه الصفحة بينما يتحقق موقع الويب من أنك لست روبوتًا.",
-        "fr": "Ce site Web utilise un service de sécurité pour se protéger contre les robots malveillants. Cette page s'affiche pendant que le site Web vérifie que vous n'êtes pas un robot.",
-        "en": "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
-        "es": "Este sitio web utiliza un servicio de seguridad para protegerse contra bots maliciosos. Esta página se muestra mientras el sitio web verifica que no eres un bot."
-      },
-      "body": {
-        "ar": "##www.emploi.ma\n\n## إجراء التحقق الأمني\n\nيستخدم هذا الموقع خدمة أمنية للحماية من الروبوتات الضارة. يتم عرض هذه الصفحة بينما يتحقق موقع الويب من أنك لست روبوتًا.",
-        "fr": "## www.emploi.ma\n\n## Effectuer une vérification de sécurité\n\nCe site Web utilise un service de sécurité pour se protéger contre les robots malveillants. Cette page s'affiche pendant que le site Web vérifie que vous n'êtes pas un robot.",
-        "en": "## www.emploi.ma\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
-        "es": "## www.emploi.ma\n\n## Realizando verificación de seguridad\n\nEste sitio web utiliza un servicio de seguridad para protegerse contra bots maliciosos. Esta página se muestra mientras el sitio web verifica que no eres un bot."
-      },
-      "missions": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
-      },
-      "requirements": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
-      },
-      "benefits": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
-      },
-      "customSections": [],
-      "gallery": [],
-      "coverTemplate": {
-        "preset": "inherit",
-        "gradient": "navy",
-        "titleOverride": {
-          "ar": "",
-          "fr": "",
-          "en": "",
-          "es": ""
         },
         "kicker": {
           "ar": "",
