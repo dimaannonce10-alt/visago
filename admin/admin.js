@@ -9,13 +9,13 @@ import {
   discoverSiteLinksDirect,
   aiRewriteJobWithGemini,
   extractFromRawTextDirect,
-} from './direct-engine.js';
+} from './direct-engine.js?v=20261209-7';
 import {
   fetchGoogleSheetRows,
   parseExcelOrCsvFile,
   analyzeSpreadsheetRows,
   downloadSampleCsvTemplate,
-} from './sheet-importer.js';
+} from './sheet-importer.js?v=20261209-7';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {

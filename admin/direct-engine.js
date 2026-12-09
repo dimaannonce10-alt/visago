@@ -516,7 +516,10 @@ function isNoiseLine(line) {
   const s = line.trim();
   if (!s || s.length < 3) return true;
   if (/^(https?:\/\/|www\.|#li-)/i.test(s)) return true;
-  if (/^(date posted|country\/region|country|region|location|city|job id|requisition id|req id|work type|employment type|category|department|apply now|apply|save job|share this job|share|sign in|log in|register|back to|skip to|menu|home|search jobs|posted on|time type|full time|part time)\s*:?$/i.test(s)) {
+  if (/\[[^\]]+\]\(https?:\/\/[^)]+\)/.test(s) && s.replace(/\[[^\]]+\]\(https?:\/\/[^)]+\)/g, '').trim().length < 20) {
+    return true;
+  }
+  if (/^(date posted|country\/region|country|region|location|city|job id|requisition id|req id|work type|employment type|category|department|apply now|apply|save job|share this job|share|sign in|log in|register|back to|skip to|menu|home|search jobs|posted on|time type|full time|part time|mes favoris|connexion|inscription|se connecter|s'inscrire|faq|contact|contactez[- ]nous|accueil|déposer une annonce|publier une annonce|immobilier|multi[- ]?services|ventes diverses|auto[- ]?moto|boutiques|mon compte|rechercher|offres d'emploi|demandes d'emploi|maroc\s*annonces\.?com)\s*:?$/i.test(s)) {
     return true;
   }
   if (/^(date posted|country\/region|job id|requisition id|req\.?\s*id|posting date|reference)\s*:\s*\S+/i.test(s) && s.length < 65) {
