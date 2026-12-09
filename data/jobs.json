@@ -8,9 +8,176 @@
       "en",
       "es"
     ],
-    "totalListings": 28
+    "totalListings": 29
   },
   "jobs": [
+    {
+      "id": "visago-automation-tachnician-at-versi-532173",
+      "status": "published",
+      "sourceUrl": "https://www.linkedin.com/jobs/view/4491756356/",
+      "sourceTag": "Visago · linkedin.com",
+      "category": "private",
+      "sectorGroup": "private",
+      "organization": "Versigent",
+      "organizationShort": "L",
+      "brandHue": "#005CE6",
+      "image": "",
+      "logo": "assets/uploads/20261209221526-logo.jpg",
+      "locationKey": "rabat",
+      "location": {
+        "ar": "الرباط، المغرب",
+        "fr": "Rabat, Maroc",
+        "en": "Rabat, Morocco",
+        "es": "Rabat, Marruecos"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "ar": "CDI / بدوام كامل",
+        "fr": "CDI / Temps Plein",
+        "en": "CDI / Full-Time",
+        "es": "CDI / Tiempo completo"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "ar": "بكالوريوس +3 / ليسانس / بكالوريوس",
+        "fr": "Bac+3 / Licence / Bachelor",
+        "en": "Bac+3 / Licence / Bachelor",
+        "es": "Bac+3 / Licencia / Licenciatura"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-09",
+      "deadline": "",
+      "compensation": {
+        "ar": "تنافسية (حسب الملف الشخصي)",
+        "fr": "Compétitif (Selon profil)",
+        "en": "Competitive (According to profile)",
+        "es": "Competitivo (Según perfil)"
+      },
+      "title": {
+        "ar": "فني أتمتة في Versigent — القنيطرة، الرباط سلا القنيطرة، المغرب",
+        "fr": "Technicien en Automatisation chez Versigent — Kénitra, Rabat-Salé-Kénitra, Maroc",
+        "en": "Automation Tachnician at Versigent — Kenitra, Rabat-Salé-Kénitra, Morocco",
+        "es": "Técnico de automatización en Versigent — Kenitra, Rabat-Salé-Kénitra, Marruecos"
+      },
+      "summary": {
+        "ar": "تقدم بطلب للحصول على Automation Tachnician بشركة Versigent بالقنيطرة، الرباط سلا القنيطرة، المغرب. دور مستوى الدخول بدوام كامل. اطلع على المسؤوليات والمؤهلات والوظائف المماثلة على LinkedIn.",
+        "fr": "Postulez pour un poste de Tachnicien en Automatisation chez Versigent à Kenitra, Rabat-Salé-Kénitra, Maroc. Rôle de niveau débutant à temps plein. Consultez les responsabilités, les qualifications et les emplois similaires sur LinkedIn.",
+        "en": "Apply for Automation Tachnician at Versigent in Kenitra, Rabat-Salé-Kénitra, Morocco. Full-time Entry level role. See responsibilities, qualifications, and similar jobs on LinkedIn.",
+        "es": "Solicite el puesto de Técnico de Automatización en Versigent en Kenitra, Rabat-Salé-Kénitra, Marruecos. Rol de nivel inicial a tiempo completo. Vea responsabilidades, calificaciones y trabajos similares en LinkedIn."
+      },
+      "body": {
+        "ar": "تزيد الإحالات من فرصك في إجراء المقابلات في Versigent بمقدار 2x\n\nاحصل على إشعارات حينما يتم نشر وظائف جديدة Automation Technician في الرباط سلا القنيطرة القنيطرة المغرب.",
+        "fr": "Les références augmentent vos chances d'un entretien chez Versigent de 2x\n\nSoyez informé des nouvelles offres d'emploi de Technicien en automatisation à Kenitra, Rabat-Salé-Kénitra, Maroc.",
+        "en": "Referrals increase your chances of interviewing at Versigent by 2x\n\nGet notified about new Automation Technician jobs in Kenitra, Rabat-Salé-Kénitra, Morocco.",
+        "es": "Las referencias aumentan al doble sus posibilidades de entrevistar en Versigent\n\nReciba notificaciones sobre nuevos empleos de Técnico de automatización en Kenitra, Rabat-Salé-Kénitra, Marruecos."
+      },
+      "missions": {
+        "ar": [
+          "الإبلاغ عن هذه الوظيفة",
+          "إجراء الصيانة التصحيحية والوقائية والتنبؤية للآلات والمعدات والأدوات.",
+          "اختبار الحلول الهندسية البرمجية.",
+          "العمل بشكل وثيق مع الفنيين والمهندسين والتصنيع الآخرين لحل المشكلات من أجل تحقيق فعالية الإنتاج.",
+          "المساعدة في تدريب الموظفين الجدد على التعامل السليم مع الآلة.",
+          "تأكد من معايرة الآلات بشكل صحيح."
+        ],
+        "fr": [
+          "Signaler ce travail",
+          "Effectuer une maintenance corrective, préventive et prédictive des machines, équipements et outils.",
+          "Tester des solutions d'ingénierie logicielle.",
+          "Travailler en étroite collaboration avec d'autres techniciens, ingénieurs et fabricants pour résoudre les problèmes afin d'atteindre l'efficacité de la production.",
+          "Aider à la formation des nouveaux employés sur la bonne manipulation des machines.",
+          "Assurez-vous que les machines sont correctement calibrées."
+        ],
+        "en": [
+          "Report this job",
+          "Perform corrective, preventive and predictive maintenance on machines, equipment, and tools.",
+          "Test software engineering solutions.",
+          "Work closely with other technicians, engineers and manufacturing to resolve issues in order to achieve effectiveness of production.",
+          "Assist in the training of new employees on proper machine handling.",
+          "Ensure machines are properly calibrated."
+        ],
+        "es": [
+          "Reportar este trabajo",
+          "Realizar mantenimiento correctivo, preventivo y predictivo de máquinas, equipos y herramientas.",
+          "Probar soluciones de ingeniería de software.",
+          "Trabajar en estrecha colaboración con otros técnicos, ingenieros y fabricantes para resolver problemas y lograr la eficacia de la producción.",
+          "Colaborar en la formación de nuevos empleados sobre el manejo adecuado de la máquina.",
+          "Asegúrese de que las máquinas estén correctamente calibradas."
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "بكالوريوس +2/3 دبلوم فني أو فني متخصص في الإنشاءات المعدنية أو الصيانة الصناعية أو الكهروميكانيكية للأنظمة الآلية.",
+          "معرفة جيدة بالأنظمة الإلكترونية ومكونات آلات الإنتاج.",
+          "مهارات الكمبيوتر الأساسية الجيدة.",
+          "مهندس مبتدئ في أتمتة الاختبار مهندس مبتدئ في أتمتة الاختبار Bertrandt Group الرباط سلا القنيطرة المغرب المغرب قبل شهر واحد",
+          "مهندس اختبار النظام مهندس اختبار النظام AVL الرباط الرباط سلا القنيطرة المغرب قبل أسبوع واحد",
+          "مهندس أتمتة اختبار (الأنظمة المدمجة في السيارات) مهندس أتمتة اختبار (الأنظمة المدمجة في السيارات) ALTEN MAROC الرباط الرباط سلا القنيطرة المغرب قبل 2 أسبوع"
+        ],
+        "fr": [
+          "Bac +2/3 Diplôme de Technicien ou technicien spécialisé en construction métallique ou Maintenance Industrielle ou Electromécanique d'automatismes.",
+          "Bonne connaissance des systèmes électroniques et des composants des machines de production.",
+          "Bonnes connaissances informatiques de base.",
+          "Ingénieur Junior en Automatisation des Tests Ingénieur Junior en Automatisation des Tests Bertrandt Group Rabat, Rabat-Salé-Kénitra, Maroc il y a 1 mois",
+          "Ingénieur Test Système Ingénieur Test Système AVL Rabat, Rabat-Salé-Kénitra, Maroc il y a 1 semaine",
+          "Ingénieur en automatisation des tests (Systèmes embarqués automobiles) Ingénieur en automatisation des tests (Systèmes embarqués automobiles) ALTEN MAROC Rabat, Rabat-Salé-Kénitra, Maroc il y a 2 semaines"
+        ],
+        "en": [
+          "Bac +2/3 Technician diploma or specialized technician in metal construction or Industrial or Electromechanical maintenance of automated systems.",
+          "Good knowledge of electronic systems and components of production machines.",
+          "Good basic computer skills.",
+          "Junior Test Automation Engineer Junior Test Automation Engineer Bertrandt Group Rabat, Rabat-Salé-Kénitra, Morocco 1 month ago",
+          "System Test Engineer System Test Engineer AVL Rabat, Rabat-Salé-Kénitra, Morocco 1 week ago",
+          "Test Automation Engineer (Automotive Embedded Systems) Test Automation Engineer (Automotive Embedded Systems) ALTEN MAROC Rabat, Rabat-Salé-Kénitra, Morocco 2 weeks ago"
+        ],
+        "es": [
+          "Bac +2/3 Título de Técnico o técnico especializado en construcción metálica o mantenimiento Industrial o Electromecánico de sistemas automatizados.",
+          "Buen conocimiento de los sistemas electrónicos y componentes de las máquinas de producción.",
+          "Buenos conocimientos básicos de informática.",
+          "Ingeniero Junior de Automatización de Pruebas Ingeniero Junior de Automatización de Pruebas Bertrandt Group Rabat, Rabat-Salé-Kénitra, Marruecos Hace 1 mes",
+          "Ingeniero de pruebas de sistemas Ingeniero de pruebas de sistemas AVL Rabat, Rabat-Salé-Kénitra, Marruecos Hace 1 semana",
+          "Ingeniero de automatización de pruebas (sistemas integrados para automoción) Ingeniero de automatización de pruebas (sistemas integrados para automoción) ALTEN MAROC Rabat, Rabat-Salé-Kénitra, Marruecos Hace 2 semanas"
+        ]
+      },
+      "benefits": {
+        "ar": [
+          "حزمة التعويضات التنافسية بما في ذلك؛ المكافأة المحتملة والرعاية الصحية وخطط التقاعد."
+        ],
+        "fr": [
+          "Une rémunération compétitive comprenant : Potentiel de bonus, soins de santé, régimes de retraite."
+        ],
+        "en": [
+          "Competitive compensation package including; Bonus Potential, Healthcare, Pension schemes."
+        ],
+        "es": [
+          "Paquete de compensación competitivo que incluye; Potencial de bonificación, asistencia sanitaria, planes de pensiones."
+        ]
+      },
+      "customSections": [],
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
+    },
     {
       "id": "visago-video-editor-at-garena-casabla-398349",
       "status": "published",
