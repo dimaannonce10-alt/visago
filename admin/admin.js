@@ -10,6 +10,12 @@ import {
   aiRewriteJobWithGemini,
   extractFromRawTextDirect,
 } from './direct-engine.js';
+import {
+  fetchGoogleSheetRows,
+  parseExcelOrCsvFile,
+  analyzeSpreadsheetRows,
+  downloadSampleCsvTemplate,
+} from './sheet-importer.js';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {
@@ -26,7 +32,7 @@ const STORAGE = {
 const VIEW_META = {
   dashboard: ['Dashboard', 'Live site overview & quick job link scraper'],
   scraper: ['Smart Job Link Scraper', 'Paste any job offer URL to scrape, translate & publish'],
-  crawler: ['Whole-Site Bulk Scraper', 'Scan a whole site, feed, or link list and bulk-create posts'],
+  crawler: ['Whole-Site & Sheet Importer', 'Scan a whole site, paste links, or import Google Sheets / Excel files'],
   posts: ['Posts & Jobs', 'Create custom posts, manage drafts, pin & reorder'],
   scholarships: ['Scholarships', 'Manage international & Moroccan study grants'],
   site: ['Full Site Control', 'Branding, theme colors, hero, banners, contact, legal & SEO'],
@@ -2323,6 +2329,13 @@ function bindEvents() {
   $('topbar-new-post-btn').addEventListener('click', goNewPost);
   $('qa-new-post').addEventListener('click', goNewPost);
 
+  const openSheetImporter = () => {
+    switchView('crawler');
+    setCrawlMode('sheet');
+  };
+  $('qa-import-sheet')?.addEventListener('click', openSheetImporter);
+  $('btn-posts-import-sheet')?.addEventListener('click', openSheetImporter);
+
   // Dashboard quick scrape -> switches to scraper & runs immediately
   $('dash-quick-scrape-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -2959,14 +2972,66 @@ function bindEvents() {
   $('btn-run-perf-audit').addEventListener('click', runLivePageSpeedAudit);
   $('btn-ping-endpoints').addEventListener('click', runEndpointHealthCheck);
 
-  // Whole-Site Bulk Scraper bindings
+  // Whole-Site Bulk Scraper & Google Sheet / Excel Importer bindings
   document.querySelectorAll('[data-crawl-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = btn.dataset.crawlMode;
-      document.querySelectorAll('[data-crawl-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.crawlMode === m));
-      $('crawl-site-form').hidden = m !== 'site';
-      $('crawl-list-form').hidden = m !== 'list';
-    });
+    btn.addEventListener('click', () => setCrawlMode(btn.dataset.crawlMode));
+  });
+
+  $('crawl-gsheet-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = $('crawl-gsheet-url').value.trim();
+    if (!u) return;
+    const btn = $('btn-crawl-gsheet');
+    btn.disabled = true;
+    btn.textContent = 'Loading Sheet...';
+    setSyncStatus('Reading Google Sheet...', true);
+    try {
+      const { sourceLabel, rows } = await fetchGoogleSheetRows(u);
+      loadSpreadsheetRowsIntoQueue(rows, sourceLabel);
+    } catch (err) {
+      showToast(err.message, 5500);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Load Sheet';
+      setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+    }
+  });
+
+  const handleSpreadsheetFile = async (file) => {
+    if (!file) return;
+    setSyncStatus(`Reading ${file.name}...`, true);
+    try {
+      const { sourceLabel, rows } = await parseExcelOrCsvFile(file);
+      loadSpreadsheetRowsIntoQueue(rows, sourceLabel);
+    } catch (err) {
+      showToast(`Spreadsheet error: ${err.message}`, 5500);
+    } finally {
+      setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+    }
+  };
+
+  $('crawl-excel-file').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (f) await handleSpreadsheetFile(f);
+    e.target.value = '';
+  });
+
+  const excelDrop = $('crawl-excel-drop');
+  excelDrop.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    excelDrop.classList.add('is-dragover');
+  });
+  excelDrop.addEventListener('dragleave', () => excelDrop.classList.remove('is-dragover'));
+  excelDrop.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    excelDrop.classList.remove('is-dragover');
+    const f = e.dataTransfer?.files?.[0];
+    if (f) await handleSpreadsheetFile(f);
+  });
+
+  $('btn-download-sheet-sample').addEventListener('click', () => {
+    downloadSampleCsvTemplate();
+    showToast('Sample CSV template downloaded! Open it in Excel or Google Sheets.');
   });
 
   $('crawl-site-form').addEventListener('submit', async (e) => {
@@ -3894,6 +3959,92 @@ async function runLivePageSpeedAudit() {
 // VIEW 8: WHOLE-SITE BULK SCRAPER & AUTO-POST CREATOR
 // ============================================================================
 
+function setCrawlMode(mode) {
+  const m = mode || 'site';
+  document.querySelectorAll('[data-crawl-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.crawlMode === m));
+  if ($('crawl-site-form')) $('crawl-site-form').hidden = m !== 'site';
+  if ($('crawl-list-form')) $('crawl-list-form').hidden = m !== 'list';
+  if ($('crawl-sheet-panel')) $('crawl-sheet-panel').hidden = m !== 'sheet';
+}
+
+function loadSpreadsheetRowsIntoQueue(rows, sourceLabel) {
+  const items = analyzeSpreadsheetRows(rows);
+  if (!items.length) {
+    showToast('No valid links or text job rows found in that spreadsheet.', 4500);
+    return;
+  }
+
+  const existingUrls = buildExistingUrlSet();
+  const existingTitles = new Set(
+    state.jobs
+      .map((j) => `${(j.title?.en || j.title?.fr || j.title?.ar || '').trim().toLowerCase()}|${(j.organization || '').trim().toLowerCase()}`)
+      .filter((k) => k.length > 3)
+  );
+  const seenUrl = new Set();
+
+  state.crawlHost = sourceLabel || 'sheet-import';
+  state.crawlLinks = [];
+  let linkCount = 0;
+  let textCount = 0;
+
+  for (const item of items) {
+    const key = item.sourceUrl ? normLink(item.sourceUrl) : '';
+    if (key && item.mode === 'scrape_link') {
+      if (seenUrl.has(key)) continue;
+      seenUrl.add(key);
+    }
+    const titleKey = `${item.title.trim().toLowerCase()}|${(item.organization || '').trim().toLowerCase()}`;
+    const already = Boolean((key && existingUrls.has(key)) || (item.organization && existingTitles.has(titleKey)));
+
+    if (item.mode === 'scrape_link') linkCount++;
+    else textCount++;
+
+    state.crawlLinks.push({
+      url: item.sourceUrl || '',
+      title: item.title,
+      source: item.mode === 'scrape_link' ? '🔗 Sheet Link' : '📝 Sheet Text',
+      mode: item.mode,
+      sheetItem: item,
+      alreadyImported: already,
+      selected: !already,
+      status: 'idle',
+      statusNote: '',
+    });
+  }
+
+  $('crawl-results-card').hidden = false;
+  $('crawl-created-card').hidden = true;
+  $('crawl-progress-wrap').hidden = true;
+  renderCrawlLinks();
+
+  const breakdown = [linkCount ? `${linkCount} link${linkCount === 1 ? '' : 's'}` : '', textCount ? `${textCount} text row${textCount === 1 ? '' : 's'}` : '']
+    .filter(Boolean)
+    .join(' + ');
+  showToast(`Loaded ${state.crawlLinks.length} rows from ${sourceLabel} (${breakdown})! Click "Extract Posts for Review".`, 4500);
+  $('crawl-results-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function splitSheetList(val) {
+  if (Array.isArray(val)) return val.map((s) => String(s || '').trim()).filter(Boolean);
+  return String(val || '')
+    .split(/\r?\n|;|•|\|/)
+    .map((s) => s.replace(/^[\s\-–—*·✓✔👉🔹]+/, '').trim())
+    .filter((s) => s.length >= 3);
+}
+
+function normalizeSheetCategory(raw, fallback = 'private') {
+  const s = String(raw || '').toLowerCase();
+  if (!s) return fallback;
+  if (/(international|visa|abroad|europe|canada|germany|gulf|étranger|خارج|دولي)/i.test(s)) return 'international';
+  if (/(public|wadifa|alwadifa|concours|minist[eè]re|state|gov|عمومي|وظيفة)/i.test(s)) return 'public';
+  if (/(tech|it\b|software|dev|engineer|data|informatique|تقنية|برمجة)/i.test(s)) return 'tech';
+  if (/(health|medical|nurse|doctor|pharma|sant[eé]|صحة|طب)/i.test(s)) return 'healthcare';
+  if (/(bank|finance|account|audit|banque|مالية|بنك)/i.test(s)) return 'banking';
+  if (/(intern|stage|pfe|trainee|تدريب)/i.test(s)) return 'internship';
+  if (/(private|priv[eé]|خاص)/i.test(s)) return 'private';
+  return fallback;
+}
+
 function normLink(u) {
   try {
     const p = new URL(u);
@@ -3968,17 +4119,24 @@ function renderCrawlLinks() {
   const selectedCount = state.crawlLinks.filter((i) => i.selected).length;
   const newCount = state.crawlLinks.filter((i) => !i.alreadyImported).length;
 
-  $('crawl-results-title').textContent = `Discovered Links (${state.crawlLinks.length}) · ${selectedCount} Selected`;
+  $('crawl-results-title').textContent = `Queue Items (${state.crawlLinks.length}) · ${selectedCount} Selected`;
   $('crawl-results-meta').textContent = `${newCount} new offers · ${state.crawlLinks.length - newCount} already on Visago`;
   $('btn-crawl-run').textContent = `📥 Extract ${selectedCount} Post${selectedCount === 1 ? '' : 's'} for Review`;
   $('btn-crawl-run').disabled = state.crawlRunning || selectedCount === 0;
 
   const visible = state.crawlLinks
     .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => !q || item.title.toLowerCase().includes(q) || item.url.toLowerCase().includes(q));
+    .filter(
+      ({ item }) =>
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        (item.url || '').toLowerCase().includes(q) ||
+        (item.sheetItem?.organization || '').toLowerCase().includes(q) ||
+        (item.source || '').toLowerCase().includes(q)
+    );
 
   if (!visible.length) {
-    listEl.innerHTML = `<p class="muted">No links match your filter.</p>`;
+    listEl.innerHTML = `<p class="muted">No items match your filter.</p>`;
     return;
   }
 
@@ -3987,7 +4145,7 @@ function renderCrawlLinks() {
       const rowCls = item.status === 'done' ? ' is-done' : item.status === 'error' ? ' is-err' : '';
       const statusBadge =
         item.status === 'working'
-          ? `<span class="badge badge-draft">⏳ ${esc(item.statusNote || 'Scraping...')}</span>`
+          ? `<span class="badge badge-draft">⏳ ${esc(item.statusNote || 'Extracting...')}</span>`
           : item.status === 'done'
             ? `<span class="badge badge-live">✓ Ready</span>`
             : item.status === 'error'
@@ -3995,12 +4153,17 @@ function renderCrawlLinks() {
               : item.alreadyImported
                 ? `<span class="badge badge-hidden">Already on Visago</span>`
                 : `<span class="badge badge-blue">${esc(item.source)}</span>`;
+      const subLine =
+        item.url ||
+        (item.sheetItem
+          ? `Row #${item.sheetItem.rowNumber}${item.sheetItem.organization ? ` · ${item.sheetItem.organization}` : ''} · Text / Structured Row`
+          : '');
       return `
         <label class="crawl-link-row${rowCls}" style="cursor:pointer;">
           <input type="checkbox" data-crawl-chk="${idx}" ${item.selected ? 'checked' : ''} ${state.crawlRunning ? 'disabled' : ''} />
           <div class="crawl-link-main">
             <div class="crawl-link-title">${esc(item.title)}</div>
-            <div class="crawl-link-url">${esc(item.url)}</div>
+            <div class="crawl-link-url">${esc(subLine)}</div>
           </div>
           ${statusBadge}
         </label>
@@ -4016,9 +4179,7 @@ function renderCrawlLinks() {
   });
 }
 
-async function scrapeAndBuildBulkJob(url, opts) {
-  const res = await api('/api/scrape', { method: 'POST', body: { url, useReaderFallback: true } });
-  const ex = res.extracted;
+async function buildBulkJobFromExtracted(ex, fallbackUrl, opts) {
   const srcLang = ex.detectedLang || 'en';
 
   let coverPath = ex.selectedCover || ex.coverImage || '';
@@ -4053,7 +4214,7 @@ async function scrapeAndBuildBulkJob(url, opts) {
       return {
         id: '',
         status: opts.status,
-        sourceUrl: ex.sourceUrl || url,
+        sourceUrl: ex.sourceUrl || fallbackUrl || '',
         sourceTag: ex.sourceTag || `Visago · ${ex.host || state.crawlHost}`,
         category: cat,
         sectorGroup,
@@ -4135,7 +4296,7 @@ async function scrapeAndBuildBulkJob(url, opts) {
   return {
     id: '',
     status: opts.status,
-    sourceUrl: ex.sourceUrl || url,
+    sourceUrl: ex.sourceUrl || fallbackUrl || '',
     sourceTag: ex.sourceTag || `Visago · ${ex.host || state.crawlHost}`,
     category: cat,
     sectorGroup,
@@ -4177,6 +4338,65 @@ async function scrapeAndBuildBulkJob(url, opts) {
   };
 }
 
+function mergeSheetOverridesIntoExtracted(ex, sheetItem) {
+  if (!sheetItem?.fields) return ex;
+  const f = sheetItem.fields;
+  const out = { ...ex };
+  if (f.title) out.title = f.title;
+  if (f.organization) {
+    out.organization = f.organization;
+    out.organizationShort = f.organization.replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase() || out.organizationShort;
+  }
+  if (f.location) out.location = f.location;
+  if (f.compensation) out.compensation = f.compensation;
+  if (f.deadline) {
+    const isoMatch = String(f.deadline).match(/\d{4}-\d{2}-\d{2}/);
+    out.deadline = isoMatch ? isoMatch[0] : f.deadline;
+  }
+  if (f.contract) out.contract = f.contract;
+  if (f.diploma) out.diploma = f.diploma;
+  if (f.category) out.category = normalizeSheetCategory(f.category, out.category || 'private');
+  if (f.summary) out.summary = f.summary;
+  if (f.body && (!out.body || out.body.length < f.body.length)) out.body = f.body;
+  if (f.missions) {
+    const list = splitSheetList(f.missions);
+    if (list.length) out.missions = list;
+  }
+  if (f.requirements) {
+    const list = splitSheetList(f.requirements);
+    if (list.length) out.requirements = list;
+  }
+  if (f.benefits) {
+    const list = splitSheetList(f.benefits);
+    if (list.length) out.benefits = list;
+  }
+  if (f.image) {
+    out.selectedCover = f.image;
+    out.coverImage = f.image;
+  }
+  if (f.positions) {
+    const n = parseInt(String(f.positions).replace(/[^\d]/g, ''), 10);
+    if (n > 0) out.positions = n;
+  }
+  if (f.visa && /^(yes|true|1|oui|نعم|si|sí|sponsored)/i.test(String(f.visa).trim())) {
+    out.visaSponsored = true;
+  }
+  return out;
+}
+
+async function scrapeAndBuildBulkJob(url, opts, sheetItem = null) {
+  const res = await api('/api/scrape', { method: 'POST', body: { url, useReaderFallback: true } });
+  const ex = mergeSheetOverridesIntoExtracted(res.extracted, sheetItem);
+  return buildBulkJobFromExtracted(ex, url, opts);
+}
+
+async function buildBulkJobFromSheetText(sheetItem, opts) {
+  const baseEx = extractFromRawTextDirect(sheetItem.rawText, sheetItem.sourceUrl || '', sheetItem.organization || '');
+  baseEx.sourceTag = `Visago · ${state.crawlHost || 'Sheet Import'}`;
+  const ex = mergeSheetOverridesIntoExtracted(baseEx, sheetItem);
+  return buildBulkJobFromExtracted(ex, sheetItem.sourceUrl || '', opts);
+}
+
 async function runBulkCrawlImport() {
   const queue = state.crawlLinks.filter((i) => i.selected);
   if (!queue.length || state.crawlRunning) return;
@@ -4204,7 +4424,7 @@ async function runBulkCrawlImport() {
   for (const item of queue) {
     if (state.crawlAbort) break;
     item.status = 'working';
-    item.statusNote = 'Extracting clean post...';
+    item.statusNote = item.mode === 'text_post' ? 'Structuring sheet text...' : 'Extracting clean post...';
     const pct = Math.round((doneCount / queue.length) * 100);
     $('crawl-progress-label').textContent = `Extracting ${doneCount + 1} / ${queue.length}: ${item.title.slice(0, 60)}`;
     $('crawl-progress-pct').textContent = `${pct}%`;
@@ -4213,7 +4433,21 @@ async function runBulkCrawlImport() {
     renderCrawlLinks();
 
     try {
-      const job = await scrapeAndBuildBulkJob(item.url, opts);
+      let job;
+      if (item.mode === 'text_post' && item.sheetItem) {
+        job = await buildBulkJobFromSheetText(item.sheetItem, opts);
+      } else {
+        try {
+          job = await scrapeAndBuildBulkJob(item.url, opts, item.sheetItem || null);
+        } catch (scrapeErr) {
+          // If link scraping was blocked AND spreadsheet row also has text, fall back cleanly!
+          if (item.sheetItem && (item.sheetItem.rawText || '').replace(/https?:\/\/\S+/gi, '').trim().length >= 20) {
+            job = await buildBulkJobFromSheetText(item.sheetItem, opts);
+          } else {
+            throw scrapeErr;
+          }
+        }
+      }
       state.crawlReviewCards.push({
         uid: `rc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         job,

@@ -294,6 +294,10 @@
                   <strong>🔗 Scrape Job Link</strong>
                   <span>Extract title, company, salary, deadline, bullets &amp; images automatically</span>
                 </button>
+                <button type="button" class="quick-action-tile" id="qa-import-sheet">
+                  <strong>📊 Import Google Sheet / Excel</strong>
+                  <span>Import rows of job links, text, or structured columns into separated review cards</span>
+                </button>
                 <button type="button" class="quick-action-tile" data-nav="site">
                   <strong>🎨 Full Site Design &amp; Settings</strong>
                   <span>Colors, hero, announcement bar, sections, footer socials &amp; SEO</span>
@@ -583,6 +587,7 @@
                 </select>
               </div>
               <div class="btn-row">
+                <button type="button" class="btn btn-outline" id="btn-posts-import-sheet">📊 Import Sheet / Excel</button>
                 <button type="button" class="btn btn-outline" data-nav="scraper">Paste Link</button>
                 <button type="button" class="btn btn-primary" id="btn-create-post">+ Create Custom Post</button>
               </div>
@@ -1261,8 +1266,9 @@
                 <p class="muted">Scans a full job board, category page, careers page, RSS feed, or sitemap, finds every offer link, scrapes full details &amp; images, translates into AR / FR / EN / ES, and creates all posts in 1 click.</p>
               </div>
               <div class="lang-tabs" style="margin-bottom:0;">
-                <button type="button" class="lang-tab is-active" data-crawl-mode="site">Scan Whole Site URL</button>
-                <button type="button" class="lang-tab" data-crawl-mode="list">Paste List of Links</button>
+                <button type="button" class="lang-tab is-active" data-crawl-mode="site">🌐 Scan Whole Site</button>
+                <button type="button" class="lang-tab" data-crawl-mode="sheet">📊 Google Sheet / Excel</button>
+                <button type="button" class="lang-tab" data-crawl-mode="list">📋 Paste List of Links</button>
               </div>
             </div>
 
@@ -1302,6 +1308,36 @@
                 <button type="submit" class="btn btn-primary">Load Links into Import Queue</button>
               </div>
             </form>
+
+            <!-- Mode C: Import from Google Sheet or Excel (.xlsx / .xls / .csv) -->
+            <div id="crawl-sheet-panel" class="stack-md" hidden>
+              <div class="grid-2-equal">
+                <!-- Google Sheets URL -->
+                <form id="crawl-gsheet-form" class="stack-sm" style="padding:14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-subtle);">
+                  <div>
+                    <strong style="font-size:14px;">Import from Google Sheets Link</strong>
+                    <p class="muted">Works with any public sheet (set Share → <em>Anyone with the link can view</em>). Auto-detects both job URLs and text rows!</p>
+                  </div>
+                  <div class="url-bar">
+                    <input type="url" id="crawl-gsheet-url" class="input" placeholder="https://docs.google.com/spreadsheets/d/..." required />
+                    <button type="submit" class="btn btn-primary" id="btn-crawl-gsheet">Load Sheet</button>
+                  </div>
+                </form>
+
+                <!-- Excel / CSV File Upload -->
+                <div class="drop-zone" id="crawl-excel-drop" style="min-height:128px;padding:14px;border-radius:var(--radius-md);">
+                  <strong>Upload Excel (.xlsx / .xls) or CSV File</strong>
+                  <p class="muted">Extracts text columns, raw notes, links &amp; embedded Excel hyperlinks automatically</p>
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-primary btn-sm">
+                      📊 Choose Excel / CSV File
+                      <input type="file" accept=".xlsx,.xls,.csv,.tsv,.ods,.txt" id="crawl-excel-file" hidden />
+                    </label>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-download-sheet-sample">⬇ Sample Template</button>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <div class="divider" style="margin:2px 0;"></div>
 
