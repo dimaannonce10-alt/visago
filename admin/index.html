@@ -366,6 +366,7 @@
                     <p class="muted" id="scrape-source-meta"></p>
                   </div>
                   <div class="btn-row">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-scrape-preview">👁 Preview Post</button>
                     <button type="button" class="btn btn-outline btn-sm" id="btn-scrape-ai-polish">✨ AI Pro Rewrite</button>
                     <button type="button" class="btn btn-outline" id="btn-scrape-to-builder">Customize in Post Builder</button>
                     <button type="button" class="btn btn-primary" id="btn-scrape-publish">Publish Live to Site</button>
@@ -870,11 +871,14 @@
                 <div class="card preview-sticky">
                   <div class="card-head">
                     <h3>Live Preview</h3>
-                    <div class="lang-mini-tabs" id="preview-lang-tabs">
-                      <button type="button" class="mini-tab is-active" data-prev-lang="ar">AR</button>
-                      <button type="button" class="mini-tab" data-prev-lang="fr">FR</button>
-                      <button type="button" class="mini-tab" data-prev-lang="en">EN</button>
-                      <button type="button" class="mini-tab" data-prev-lang="es">ES</button>
+                    <div class="btn-row" style="gap:6px;">
+                      <div class="lang-mini-tabs" id="preview-lang-tabs">
+                        <button type="button" class="mini-tab is-active" data-prev-lang="ar">AR</button>
+                        <button type="button" class="mini-tab" data-prev-lang="fr">FR</button>
+                        <button type="button" class="mini-tab" data-prev-lang="en">EN</button>
+                        <button type="button" class="mini-tab" data-prev-lang="es">ES</button>
+                      </div>
+                      <button type="button" class="btn btn-outline btn-xs" id="btn-builder-full-preview" title="Inspect Full Dedicated Job Page">👁 Full Page</button>
                     </div>
                   </div>
                   <div id="live-card-preview"></div>
@@ -1588,6 +1592,41 @@
           <a id="launch-linkedin" href="#" target="_blank" rel="noopener" class="share-pill share-pill--li">LinkedIn ↗</a>
           <a id="launch-twitter" href="#" target="_blank" rel="noopener" class="share-pill share-pill--x">X / Twitter ↗</a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Post Preview Modal (Exact Website Page + Card Preview) -->
+  <div class="modal-backdrop" id="post-preview-modal" hidden>
+    <div class="modal-dialog modal-dialog--preview card stack-sm">
+      <div class="card-head card-head--wrap" style="margin-bottom:0;">
+        <div>
+          <span class="eyebrow">Website Preview</span>
+          <h3 id="pm-heading" style="margin:0;">Post Preview</h3>
+        </div>
+        <div class="btn-row-wrap">
+          <div class="lang-mini-tabs">
+            <button type="button" class="mini-tab is-active" data-pm-mode="page">Full Page</button>
+            <button type="button" class="mini-tab" data-pm-mode="card">Board Card</button>
+          </div>
+          <div class="lang-mini-tabs">
+            <button type="button" class="mini-tab is-active" data-pm-device="desktop">💻 Desktop</button>
+            <button type="button" class="mini-tab" data-pm-device="mobile">📱 Mobile</button>
+          </div>
+          <div class="lang-mini-tabs">
+            <button type="button" class="mini-tab is-active" data-pm-lang="ar">AR</button>
+            <button type="button" class="mini-tab" data-pm-lang="fr">FR</button>
+            <button type="button" class="mini-tab" data-pm-lang="en">EN</button>
+            <button type="button" class="mini-tab" data-pm-lang="es">ES</button>
+          </div>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-xs" id="pm-open-live" hidden>Open Live ↗</a>
+          <button type="button" class="btn btn-primary btn-xs" id="pm-edit-btn" hidden>Edit Post</button>
+          <button type="button" class="icon-btn" id="btn-close-preview-modal" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="pm-viewport" id="pm-viewport">
+        <div class="pm-canvas" id="pm-canvas"></div>
       </div>
     </div>
   </div>

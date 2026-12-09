@@ -68,6 +68,13 @@ const state = {
   shareLang: 'ar',
   sharePlatform: 'facebook',
 
+  // Full Post Preview Modal state
+  previewJob: null,
+  previewLang: 'ar',
+  previewMode: 'page', // 'page' | 'card'
+  previewDevice: 'desktop', // 'desktop' | 'mobile'
+  previewCanEdit: false,
+
   // Analytics telemetry cache
   analyticsRemote: null,
 
@@ -440,11 +447,20 @@ function renderDashboard() {
                 </div>
               </div>
             </div>
-            <button type="button" class="btn btn-outline btn-xs" data-dash-edit="${esc(j.id)}">Edit</button>
+            <div class="btn-row" style="gap:6px;">
+              <button type="button" class="btn btn-outline btn-xs" data-dash-preview="${esc(j.id)}">👁 Preview</button>
+              <button type="button" class="btn btn-outline btn-xs" data-dash-edit="${esc(j.id)}">Edit</button>
+            </div>
           </div>
         `;
       })
       .join('');
+    recentEl.querySelectorAll('[data-dash-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const job = state.jobs.find((x) => x.id === btn.dataset.dashPreview);
+        if (job) openPostPreviewModal(job, true);
+      });
+    });
     recentEl.querySelectorAll('[data-dash-edit]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const job = state.jobs.find((x) => x.id === btn.dataset.dashEdit);
@@ -922,6 +938,7 @@ function renderPostsList() {
             <button type="button" class="btn btn-ghost btn-xs" data-move-up="${esc(j.id)}" title="Move Up">↑</button>
             <button type="button" class="btn btn-ghost btn-xs" data-move-down="${esc(j.id)}" title="Move Down">↓</button>
             <button type="button" class="btn btn-outline btn-xs" data-toggle-pub="${esc(j.id)}">${st === 'published' ? 'Unpublish' : 'Publish'}</button>
+            <button type="button" class="btn btn-outline btn-xs" data-preview-job="${esc(j.id)}" title="Preview how this post looks on the website">👁 Preview</button>
             <button type="button" class="btn btn-outline btn-xs" data-share-job="${esc(j.id)}" title="Get ready-to-post social share kit">Share</button>
             <button type="button" class="btn btn-primary btn-xs" data-edit-job="${esc(j.id)}">Edit</button>
             <button type="button" class="btn btn-danger-outline btn-xs" data-del-job="${esc(j.id)}">Delete</button>
@@ -935,6 +952,13 @@ function renderPostsList() {
     b.addEventListener('click', () => {
       const job = state.jobs.find((x) => x.id === b.dataset.editJob);
       if (job) openPostBuilder(job);
+    });
+  });
+
+  container.querySelectorAll('[data-preview-job]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const job = state.jobs.find((x) => x.id === b.dataset.previewJob);
+      if (job) openPostPreviewModal(job, true);
     });
   });
 
@@ -2307,6 +2331,15 @@ function bindEvents() {
     if (u) runScrape(u);
   });
   $('btn-scrape-ai-polish').addEventListener('click', runAiPolishOnScraped);
+  $('btn-scrape-preview').addEventListener('click', () => {
+    const ex = state.scraped || {};
+    const draft = buildPreviewSnapshotFromScraper(ex);
+    openPostPreviewModal(draft, false);
+  });
+  $('btn-builder-full-preview').addEventListener('click', () => {
+    const j = syncPostFromForm();
+    if (j) openPostPreviewModal(structuredClone(j), false);
+  });
   $('btn-set-gemini-key').addEventListener('click', () => {
     const current = localStorage.getItem(STORAGE.geminiKey) || '';
     const entered = prompt(
@@ -2808,6 +2841,38 @@ function bindEvents() {
     if (e.target.id === 'media-modal') $('media-modal').hidden = true;
   });
 
+  // Post Preview Modal bindings
+  $('btn-close-preview-modal').addEventListener('click', () => ($('post-preview-modal').hidden = true));
+  $('post-preview-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'post-preview-modal') $('post-preview-modal').hidden = true;
+  });
+  document.querySelectorAll('[data-pm-mode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.previewMode = b.dataset.pmMode;
+      renderPostPreviewModal();
+    });
+  });
+  document.querySelectorAll('[data-pm-device]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.previewDevice = b.dataset.pmDevice;
+      renderPostPreviewModal();
+    });
+  });
+  document.querySelectorAll('[data-pm-lang]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.previewLang = b.dataset.pmLang;
+      renderPostPreviewModal();
+    });
+  });
+  $('pm-edit-btn').addEventListener('click', () => {
+    const job = state.previewJob;
+    $('post-preview-modal').hidden = true;
+    if (job) {
+      switchView('posts');
+      openPostBuilder(job);
+    }
+  });
+
   // Social Share Kit Modal bindings
   $('btn-close-share-modal').addEventListener('click', () => ($('share-modal').hidden = true));
   $('share-modal').addEventListener('click', (e) => {
@@ -2999,7 +3064,222 @@ function getLiveSiteBaseUrl() {
 
 function getPostShareUrl(job, lang = 'ar') {
   const base = getLiveSiteBaseUrl();
-  return `${base}?lang=${encodeURIComponent(lang)}&job=${encodeURIComponent(job.id)}`;
+  return `${base}job.html?id=${encodeURIComponent(job.id)}&lang=${encodeURIComponent(lang)}`;
+}
+
+// ============================================================================
+// FULL WEBSITE POST PREVIEW MODAL (Full Job Page + Board Card + Desktop/Mobile)
+// ============================================================================
+
+function buildPreviewSnapshotFromScraper(ex) {
+  const lang = ex.detectedLang || 'fr';
+  const ai = state.scrapedAi4Lang;
+  const wrap = (val, aiField) => {
+    if (ai && ai[aiField]) return ensureLocalized(ai[aiField]);
+    return { ar: val, fr: val, en: val, es: val };
+  };
+  const wrapArr = (arr, aiField) => {
+    if (ai && ai[aiField]) return ensureLocalizedList(ai[aiField]);
+    return { ar: arr, fr: arr, en: arr, es: arr };
+  };
+  return {
+    id: '',
+    status: 'published',
+    organization: $('sc-org').value.trim() || ex.organization || 'Employer',
+    organizationShort: (ex.organizationShort || 'VG').slice(0, 4).toUpperCase(),
+    brandHue: '#005CE6',
+    sourceTag: ex.sourceTag || 'Visago',
+    sourceUrl: ex.sourceUrl || '#',
+    image: state.scrapedCover || '',
+    logo: state.scrapedLogo || '',
+    category: $('sc-category').value || 'private',
+    positions: Number($('sc-positions').value) || 1,
+    visaSponsored: $('sc-visa').checked,
+    urgent: $('sc-urgent').checked,
+    featured: $('sc-featured').checked,
+    publishedAt: todayIso(),
+    deadline: $('sc-deadline').value.trim(),
+    title: wrap($('sc-title').value.trim() || 'Post Title', 'title'),
+    location: wrap($('sc-location').value.trim() || 'Morocco', 'location'),
+    compensation: wrap($('sc-compensation').value.trim() || 'Competitive', 'compensation'),
+    contract: wrap($('sc-contract').value.trim() || 'CDI', 'contract'),
+    diploma: wrap($('sc-diploma').value.trim() || 'Bac+3', 'diploma'),
+    summary: wrap($('sc-summary').value.trim(), 'summary'),
+    body: wrap($('sc-body').value.trim(), 'body'),
+    missions: wrapArr($('sc-missions').value.split('\n').map((s) => s.trim()).filter(Boolean), 'missions'),
+    requirements: wrapArr($('sc-requirements').value.split('\n').map((s) => s.trim()).filter(Boolean), 'requirements'),
+    benefits: wrapArr(($('sc-benefits')?.value || '').split('\n').map((s) => s.trim()).filter(Boolean), 'benefits'),
+    customSections: [],
+    gallery: [],
+    coverTemplate: {
+      preset: $('sc-tpl-preset')?.value || 'inherit',
+      gradient: $('sc-tpl-grad')?.value || 'navy',
+      titleOverride: emptyLocalized(),
+      kicker: emptyLocalized(),
+      showOrg: true,
+      showBrandMark: true,
+      align: 'start',
+    },
+    _defaultLang: lang,
+  };
+}
+
+function openPostPreviewModal(job, canEdit = true) {
+  state.previewJob = job;
+  state.previewLang = job._defaultLang || state.prevLang || 'ar';
+  state.previewMode = 'page';
+  state.previewDevice = 'desktop';
+  state.previewCanEdit = canEdit && Boolean(job.id);
+  renderPostPreviewModal();
+  $('post-preview-modal').hidden = false;
+}
+
+function renderPostPreviewModal() {
+  const j = state.previewJob;
+  if (!j) return;
+  const l = state.previewLang;
+  const dir = l === 'ar' ? 'rtl' : 'ltr';
+  const mode = state.previewMode;
+  const device = state.previewDevice;
+
+  document.querySelectorAll('[data-pm-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.pmMode === mode));
+  document.querySelectorAll('[data-pm-device]').forEach((b) => b.classList.toggle('is-active', b.dataset.pmDevice === device));
+  document.querySelectorAll('[data-pm-lang]').forEach((b) => b.classList.toggle('is-active', b.dataset.pmLang === l));
+
+  $('pm-heading').textContent = loc(j.title, l) || 'Post Preview';
+  const liveBtn = $('pm-open-live');
+  if (j.id) {
+    liveBtn.hidden = false;
+    liveBtn.href = state.mode === 'local' ? `/site/job.html?id=${encodeURIComponent(j.id)}&lang=${l}` : getPostShareUrl(j, l);
+  } else {
+    liveBtn.hidden = true;
+  }
+  $('pm-edit-btn').hidden = !state.previewCanEdit;
+
+  const canvas = $('pm-canvas');
+  canvas.classList.toggle('is-mobile', device === 'mobile');
+  canvas.setAttribute('dir', dir);
+
+  // Build cover hero HTML using exact template rules
+  const buildCover = (wrapClass) => {
+    if (!j.image) return '';
+    const tpl = resolveEffectiveCoverTemplate(j);
+    const imgTag = `<img src="${esc(resolveImgSrc(j.image))}" alt="" />`;
+    if (!tpl.preset || tpl.preset === 'none') return `<div class="${wrapClass}">${imgTag}</div>`;
+    const overlayTitle = loc(tpl.titleOverride, l) || loc(j.title, l) || 'Post Title';
+    const kickerText = loc(tpl.kicker, l) || loc(j.customBadge, l) || loc(j.contract, l) || 'Visago';
+    const brandName = state.siteConfig?.brandName || 'Visago';
+    const alignCls = tpl.align === 'center' ? ' cover-tpl--align-center' : '';
+    return `
+      <div class="${wrapClass}">
+        ${imgTag}
+        <div class="cover-tpl-overlay cover-tpl--${esc(tpl.preset)} cover-tpl--grad-${esc(tpl.gradient)}${alignCls}">
+          <div class="cover-tpl-top">
+            ${kickerText ? `<span class="cover-tpl-kicker">${esc(kickerText)}</span>` : '<span></span>'}
+            ${tpl.showBrandMark ? `<span class="cover-tpl-brand">${esc(brandName)}</span>` : ''}
+          </div>
+          <div class="cover-tpl-bottom">
+            <div class="cover-tpl-title">${esc(overlayTitle)}</div>
+            ${tpl.showOrg && j.organization ? `<div class="cover-tpl-org">${esc(j.organization)}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  const avatarHtml = j.logo
+    ? `<div class="prev-avatar"><img src="${esc(resolveImgSrc(j.logo))}" alt="" /></div>`
+    : `<div class="prev-avatar" style="background:${esc(j.brandHue || '#082454')}">${esc(j.organizationShort || 'VG')}</div>`;
+
+  if (mode === 'card') {
+    canvas.innerHTML = `
+      <div style="max-width:420px; margin:0 auto;">
+        <div class="prev-card">
+          ${buildCover('prev-cover-wrap')}
+          <div class="prev-body">
+            <div class="prev-org-row">
+              ${avatarHtml}
+              <div>
+                <div style="font-weight:700;font-size:13.5px;">${esc(j.organization || 'Organization')}</div>
+                <div class="muted" style="font-size:11.5px;">${esc(j.sourceTag || 'Visago')} · ${esc(j.publishedAt || todayIso())}</div>
+              </div>
+            </div>
+            <div class="prev-title">${esc(loc(j.title, l) || 'Post Headline')}</div>
+            <p class="prev-summary">${esc(loc(j.summary, l) || 'No summary yet')}</p>
+            <div class="btn-row-wrap">
+              ${j.featured ? `<span class="badge badge-blue">★ Featured</span>` : ''}
+              ${loc(j.customBadge, l) ? `<span class="badge" style="background:#082454;color:#FFF;">${esc(loc(j.customBadge, l))}</span>` : ''}
+              <span class="badge badge-blue">${esc(loc(j.contract, l) || 'CDI')}</span>
+              ${j.visaSponsored ? `<span class="badge badge-live">Visa Sponsored</span>` : ''}
+              ${j.urgent ? `<span class="badge badge-rose">Urgent</span>` : ''}
+            </div>
+            <div class="muted" style="font-size:12px;">📍 ${esc(loc(j.location, l))} · 🎓 ${esc(loc(j.diploma, l))} · 💼 ${esc(loc(j.compensation, l))}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);margin-top:4px;">
+              <span class="muted" style="font-size:12px;">Deadline: <strong>${esc(j.deadline || 'Rolling')}</strong></span>
+              <span class="btn btn-primary btn-xs">View Full Page →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const missions = (j.missions && j.missions[l]) || [];
+  const reqs = (j.requirements && j.requirements[l]) || [];
+  const bens = (j.benefits && j.benefits[l]) || [];
+  const bodyHtml = renderSafeRichPreview(loc(j.body, l));
+  const customHtml = (j.customSections || [])
+    .map((sec) => {
+      const h = loc(sec.title, l);
+      const c = loc(sec.content, l);
+      if (!h && !c) return '';
+      return `<div class="pm-sec-h">${esc(h)}</div><div class="muted">${renderSafeRichPreview(c)}</div>`;
+    })
+    .join('');
+
+  canvas.innerHTML = `
+    ${buildCover('pm-page-cover')}
+    <div class="pm-page-grid">
+      <div class="pm-box">
+        <div class="prev-org-row" style="margin-bottom:12px;">
+          ${avatarHtml}
+          <div>
+            <div style="font-weight:700;font-size:14px;">${esc(j.organization || 'Organization')}</div>
+            <div class="muted" style="font-size:12px;">${esc(j.sourceTag || 'Visago')} · ${esc(j.publishedAt || todayIso())}</div>
+          </div>
+        </div>
+        <h2 class="pm-title">${esc(loc(j.title, l) || 'Post Headline')}</h2>
+        <div class="btn-row-wrap" style="margin-bottom:14px;">
+          ${j.featured ? `<span class="badge badge-blue">★ Featured</span>` : ''}
+          ${loc(j.customBadge, l) ? `<span class="badge" style="background:#082454;color:#FFF;">${esc(loc(j.customBadge, l))}</span>` : ''}
+          <span class="badge badge-blue">${esc(loc(j.contract, l) || 'CDI')}</span>
+          ${j.visaSponsored ? `<span class="badge badge-live">Visa Sponsored</span>` : ''}
+          ${j.urgent ? `<span class="badge badge-rose">Urgent</span>` : ''}
+        </div>
+        <div class="pm-sec-h" style="margin-top:0;">Overview</div>
+        <p style="margin:0 0 10px; font-size:13.5px; line-height:1.65; color:var(--ink-muted);">${esc(loc(j.summary, l))}</p>
+        ${bodyHtml ? `<div class="drawer-preview-box" style="max-height:none;background:transparent;padding:0;margin-top:6px;">${bodyHtml}</div>` : ''}
+        ${missions.length ? `<div class="pm-sec-h">Key Missions</div><ul class="pm-list">${missions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+        ${reqs.length ? `<div class="pm-sec-h">Requirements</div><ul class="pm-list">${reqs.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+        ${bens.length ? `<div class="pm-sec-h">Benefits</div><div class="btn-row-wrap">${bens.map((b) => `<span class="badge badge-live">${esc(b)}</span>`).join('')}</div>` : ''}
+        ${customHtml}
+      </div>
+
+      <div class="pm-box">
+        <div class="pm-sec-h" style="margin-top:0;">Key Offer Details</div>
+        <div class="pm-facts">
+          <div class="pm-fact"><span>Location</span><strong>${esc(loc(j.location, l) || '—')}</strong></div>
+          <div class="pm-fact"><span>Positions</span><strong>${esc(j.positions || 1)}</strong></div>
+          <div class="pm-fact"><span>Diploma</span><strong>${esc(loc(j.diploma, l) || '—')}</strong></div>
+          <div class="pm-fact"><span>Compensation</span><strong>${esc(loc(j.compensation, l) || '—')}</strong></div>
+          <div class="pm-fact"><span>Published</span><strong>${esc(j.publishedAt || todayIso())}</strong></div>
+          <div class="pm-fact"><span>Deadline</span><strong>${esc(j.deadline || 'Rolling')}</strong></div>
+        </div>
+        <div class="btn btn-primary btn-full">${esc(loc(j.ctaLabel, l) || 'Apply on Official Portal')} ↗</div>
+      </div>
+    </div>
+  `;
 }
 
 function buildSocialPostText(job, platform, lang) {
@@ -3909,6 +4189,7 @@ function renderCrawlCreatedList(createdJobs) {
           </div>
         </div>
         <div class="btn-row">
+          <button type="button" class="btn btn-outline btn-xs" data-bulk-preview="${esc(j.id)}">👁 Preview</button>
           <button type="button" class="btn btn-primary btn-xs" data-bulk-share="${esc(j.id)}">Share Post + Link</button>
           <button type="button" class="btn btn-outline btn-xs" data-bulk-edit="${esc(j.id)}">Edit</button>
         </div>
@@ -3916,6 +4197,13 @@ function renderCrawlCreatedList(createdJobs) {
     `
     )
     .join('');
+
+  listEl.querySelectorAll('[data-bulk-preview]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const found = state.jobs.find((x) => x.id === b.dataset.bulkPreview) || createdJobs.find((x) => x.id === b.dataset.bulkPreview);
+      if (found) openPostPreviewModal(found, true);
+    });
+  });
 
   listEl.querySelectorAll('[data-bulk-share]').forEach((b) => {
     b.addEventListener('click', () => {

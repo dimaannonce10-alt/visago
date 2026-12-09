@@ -709,12 +709,13 @@ function renderJobs() {
         : `<div class="org-avatar" style="background: ${escapeHtml(job.brandHue || '#082454')};" aria-hidden="true">${escapeHtml(job.organizationShort)}</div>`;
 
       const coverHtml = renderCoverMedia(job, 'card');
+      const jobHref = `./job.html?id=${encodeURIComponent(job.id)}&lang=${encodeURIComponent(state.locale)}`;
 
       const featuredLabel = state.locale === 'ar' ? 'مميز' : state.locale === 'fr' ? 'À la une' : state.locale === 'es' ? 'Destacado' : 'Featured';
 
       return `
         <article class="job-card" data-job-card="${escapeHtml(job.id)}">
-          ${coverHtml}
+          ${coverHtml ? `<a href="${escapeHtml(jobHref)}" style="display:block;">${coverHtml}</a>` : ''}
           <div class="job-card-top">
             <div class="org-lockup">
               ${avatarHtml}
@@ -737,9 +738,9 @@ function renderJobs() {
             </button>
           </div>
 
-          <button type="button" class="job-title-btn" data-open-job="${escapeHtml(job.id)}">
+          <a class="job-title-btn" href="${escapeHtml(jobHref)}">
             ${escapeHtml(loc(job.title))}
-          </button>
+          </a>
 
           <p class="job-summary">${escapeHtml(loc(job.summary))}</p>
 
@@ -778,9 +779,9 @@ function renderJobs() {
               <span>${escapeHtml(t(state.locale, 'card.deadline'))}</span>
               <span class="deadline-date ${job.urgent ? 'is-urgent' : ''}">${escapeHtml(deadlineLabel)}</span>
             </div>
-            <button type="button" class="btn btn-navy" data-open-job="${escapeHtml(job.id)}">
+            <a href="${escapeHtml(jobHref)}" class="btn btn-navy">
               ${escapeHtml(t(state.locale, 'card.viewDetails'))}
-            </button>
+            </a>
           </div>
         </article>
       `;
@@ -1271,19 +1272,15 @@ function bindEvents() {
 
     const openBtn = e.target.closest('[data-open-job]');
     if (openBtn) {
-      state.savedDrawerOpen = false;
-      renderSavedDrawer();
-      state.activeJobId = openBtn.dataset.openJob;
-      renderJobDetailDrawer();
+      const id = openBtn.dataset.openJob;
+      window.location.href = `./job.html?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(state.locale)}`;
       return;
     }
 
     const savedOpen = e.target.closest('[data-saved-open]');
     if (savedOpen) {
-      state.savedDrawerOpen = false;
-      renderSavedDrawer();
-      state.activeJobId = savedOpen.dataset.savedOpen;
-      renderJobDetailDrawer();
+      const id = savedOpen.dataset.savedOpen;
+      window.location.href = `./job.html?id=${encodeURIComponent(id)}&lang=${encodeURIComponent(state.locale)}`;
       return;
     }
 
@@ -1434,11 +1431,12 @@ async function init() {
     console.error('Failed to load site data:', err);
   }
 
-  // Deep-link support (?job=...)
+  // Deep-link redirect (?job=... -> dedicated full page job.html)
   const params = new URLSearchParams(window.location.search);
   const deepJobId = params.get('job');
   if (deepJobId && state.jobs.some((j) => j.id === deepJobId)) {
-    state.activeJobId = deepJobId;
+    window.location.replace(`./job.html?id=${encodeURIComponent(deepJobId)}&lang=${encodeURIComponent(state.locale)}`);
+    return;
   }
 
   renderAll();
