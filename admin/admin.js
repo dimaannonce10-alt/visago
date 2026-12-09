@@ -58,6 +58,7 @@ const state = {
   scrapedAi4Lang: null,
   scrapedCover: '',
   scrapedLogo: '',
+  scrapePreviewMode: 'card', // 'card' | 'page'
 
   // Post Builder state
   editingJob: null,
@@ -646,6 +647,8 @@ function renderScrapedImages() {
       renderScrapedImages();
     });
   });
+
+  renderScraperLivePreview();
 }
 
 async function runAiPolishOnScraped() {
@@ -2463,6 +2466,35 @@ function bindEvents() {
     $(id)?.addEventListener('input', renderScrapedImages);
     $(id)?.addEventListener('change', renderScrapedImages);
   });
+  [
+    'sc-location',
+    'sc-compensation',
+    'sc-deadline',
+    'sc-category',
+    'sc-diploma',
+    'sc-positions',
+    'sc-visa',
+    'sc-urgent',
+    'sc-featured',
+    'sc-summary',
+    'sc-body',
+    'sc-missions',
+    'sc-requirements',
+    'sc-benefits',
+  ].forEach((id) => {
+    $(id)?.addEventListener('input', renderScraperLivePreview);
+    $(id)?.addEventListener('change', renderScraperLivePreview);
+  });
+  document.querySelectorAll('[data-sc-prev-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.scrapePreviewMode = btn.dataset.scPrevMode;
+      renderScraperLivePreview();
+    });
+  });
+  $('btn-sc-live-fullscreen')?.addEventListener('click', () => {
+    const draft = buildPreviewSnapshotFromScraper(state.scraped || {});
+    openPostPreviewModal(draft, false);
+  });
 
   $('btn-scrape-publish').addEventListener('click', async () => {
     const btn = $('btn-scrape-publish');
@@ -3177,18 +3209,26 @@ function buildPreviewSnapshotFromScraper(ex) {
   const lang = ex.detectedLang || 'fr';
   const ai = state.scrapedAi4Lang;
   const wrap = (val, aiField) => {
-    if (ai && ai[aiField]) return ensureLocalized(ai[aiField]);
+    if (ai && ai[aiField]) {
+      const locObj = ensureLocalized(ai[aiField]);
+      if (val) locObj[lang] = val;
+      return locObj;
+    }
     return { ar: val, fr: val, en: val, es: val };
   };
   const wrapArr = (arr, aiField) => {
-    if (ai && ai[aiField]) return ensureLocalizedList(ai[aiField]);
+    if (ai && ai[aiField]) {
+      const locObj = ensureLocalizedList(ai[aiField]);
+      if (arr.length) locObj[lang] = arr;
+      return locObj;
+    }
     return { ar: arr, fr: arr, en: arr, es: arr };
   };
   return {
     id: '',
     status: 'published',
     organization: $('sc-org').value.trim() || ex.organization || 'Employer',
-    organizationShort: (ex.organizationShort || 'VG').slice(0, 4).toUpperCase(),
+    organizationShort: (ex.organizationShort || ($('sc-org').value.trim() || 'VG').replace(/[^A-Za-z0-9]/g, '').slice(0, 2) || 'VG').slice(0, 4).toUpperCase(),
     brandHue: '#005CE6',
     sourceTag: ex.sourceTag || 'Visago',
     sourceUrl: ex.sourceUrl || '#',
@@ -3224,6 +3264,112 @@ function buildPreviewSnapshotFromScraper(ex) {
     },
     _defaultLang: lang,
   };
+}
+
+function renderScraperLivePreview() {
+  const host = $('sc-live-preview-body');
+  if (!host) return;
+  const mode = state.scrapePreviewMode || 'card';
+  document.querySelectorAll('[data-sc-prev-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.scPrevMode === mode));
+
+  const j = buildPreviewSnapshotFromScraper(state.scraped || {});
+  const l = j._defaultLang || 'fr';
+  const dir = l === 'ar' ? 'rtl' : 'ltr';
+  host.setAttribute('dir', dir);
+
+  const buildCover = (wrapClass) => {
+    if (!j.image) return '';
+    const tpl = resolveEffectiveCoverTemplate(j);
+    const imgTag = `<img src="${esc(resolveImgSrc(j.image))}" alt="" />`;
+    if (!tpl.preset || tpl.preset === 'none') return `<div class="${wrapClass}">${imgTag}</div>`;
+    const overlayTitle = loc(tpl.titleOverride, l) || loc(j.title, l) || 'Post Title';
+    const kickerText = loc(tpl.kicker, l) || loc(j.contract, l) || 'Visago';
+    const brandName = state.siteConfig?.brandName || 'Visago';
+    const alignCls = tpl.align === 'center' ? ' cover-tpl--align-center' : '';
+    return `
+      <div class="${wrapClass}">
+        ${imgTag}
+        <div class="cover-tpl-overlay cover-tpl--${esc(tpl.preset)} cover-tpl--grad-${esc(tpl.gradient)}${alignCls}">
+          <div class="cover-tpl-top">
+            ${kickerText ? `<span class="cover-tpl-kicker">${esc(kickerText)}</span>` : '<span></span>'}
+            ${tpl.showBrandMark ? `<span class="cover-tpl-brand">${esc(brandName)}</span>` : ''}
+          </div>
+          <div class="cover-tpl-bottom">
+            <div class="cover-tpl-title">${esc(overlayTitle)}</div>
+            ${tpl.showOrg && j.organization ? `<div class="cover-tpl-org">${esc(j.organization)}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  const avatarHtml = j.logo
+    ? `<div class="prev-avatar"><img src="${esc(resolveImgSrc(j.logo))}" alt="" /></div>`
+    : `<div class="prev-avatar" style="background:${esc(j.brandHue || '#082454')}">${esc(j.organizationShort || 'VG')}</div>`;
+
+  if (mode === 'card') {
+    host.innerHTML = `
+      <div class="prev-card">
+        ${buildCover('prev-cover-wrap')}
+        <div class="prev-body">
+          <div class="prev-org-row">
+            ${avatarHtml}
+            <div>
+              <div style="font-weight:700;font-size:13.5px;">${esc(j.organization || 'Organization')}</div>
+              <div class="muted" style="font-size:11.5px;">${esc(j.sourceTag || 'Visago')} · ${esc(j.publishedAt || todayIso())}</div>
+            </div>
+          </div>
+          <div class="prev-title">${esc(loc(j.title, l) || 'Post Headline')}</div>
+          <p class="prev-summary">${esc(loc(j.summary, l) || 'Scraped summary will appear here...')}</p>
+          <div class="btn-row-wrap">
+            ${j.featured ? `<span class="badge badge-blue">★ Featured</span>` : ''}
+            <span class="badge badge-blue">${esc(loc(j.contract, l) || 'CDI')}</span>
+            ${j.visaSponsored ? `<span class="badge badge-live">Visa Sponsored</span>` : ''}
+            ${j.urgent ? `<span class="badge badge-rose">Urgent</span>` : ''}
+          </div>
+          <div class="muted" style="font-size:12px;">📍 ${esc(loc(j.location, l))} · 🎓 ${esc(loc(j.diploma, l))} · 💼 ${esc(loc(j.compensation, l))}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);margin-top:4px;">
+            <span class="muted" style="font-size:12px;">Deadline: <strong>${esc(j.deadline || 'Rolling')}</strong></span>
+            <span class="btn btn-primary btn-xs">View Full Page →</span>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const missions = (j.missions && j.missions[l]) || [];
+  const reqs = (j.requirements && j.requirements[l]) || [];
+  const bens = (j.benefits && j.benefits[l]) || [];
+  const bodyHtml = renderSafeRichPreview(loc(j.body, l));
+
+  host.innerHTML = `
+    <div class="prev-card" style="max-height:540px;overflow-y:auto;">
+      ${buildCover('prev-cover-wrap')}
+      <div class="prev-body" style="gap:10px;">
+        <div class="prev-org-row">
+          ${avatarHtml}
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${esc(j.organization || 'Organization')}</div>
+            <div class="muted" style="font-size:11.5px;">${esc(j.sourceTag || 'Visago')} · ${esc(j.publishedAt || todayIso())}</div>
+          </div>
+        </div>
+        <div class="prev-title" style="font-size:1.1rem;">${esc(loc(j.title, l) || 'Post Headline')}</div>
+        <div class="pm-facts" style="margin-bottom:4px;">
+          <div class="pm-fact"><span>Location</span><strong>${esc(loc(j.location, l) || '—')}</strong></div>
+          <div class="pm-fact"><span>Salary</span><strong>${esc(loc(j.compensation, l) || '—')}</strong></div>
+          <div class="pm-fact"><span>Diploma</span><strong>${esc(loc(j.diploma, l) || '—')}</strong></div>
+          <div class="pm-fact"><span>Deadline</span><strong>${esc(j.deadline || 'Rolling')}</strong></div>
+        </div>
+        ${loc(j.summary, l) ? `<p class="prev-summary" style="-webkit-line-clamp:unset;">${esc(loc(j.summary, l))}</p>` : ''}
+        ${bodyHtml ? `<div class="drawer-preview-box" style="max-height:160px;overflow-y:auto;">${bodyHtml}</div>` : ''}
+        ${missions.length ? `<div class="pm-sec-h" style="margin:6px 0 2px;">Key Missions</div><ul class="pm-list">${missions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+        ${reqs.length ? `<div class="pm-sec-h" style="margin:6px 0 2px;">Requirements</div><ul class="pm-list">${reqs.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+        ${bens.length ? `<div class="pm-sec-h" style="margin:6px 0 2px;">Benefits</div><div class="btn-row-wrap">${bens.map((b) => `<span class="badge badge-live">${esc(b)}</span>`).join('')}</div>` : ''}
+        <div class="btn btn-primary btn-full btn-sm" style="margin-top:4px;">Apply on Official Portal ↗</div>
+      </div>
+    </div>
+  `;
 }
 
 function openPostPreviewModal(job, canEdit = true) {
