@@ -933,9 +933,10 @@ function parseHtmlDocument(html, baseUrl) {
   const ldBlocks = [];
   const images = [];
   const seenImg = new Set();
+  let effectiveBase = baseUrl;
 
   const pushImg = (rawUrl, alt = '', role = 'content', priority = 1) => {
-    const abs = resolveAbsUrl(baseUrl, rawUrl);
+    const abs = resolveAbsUrl(effectiveBase, rawUrl);
     if (!abs || seenImg.has(abs)) return;
     if (/\b(pixel|tracker|spacer|1x1|doubleclick|analytics|adsystem)\b/i.test(abs)) return;
     seenImg.add(abs);
@@ -949,6 +950,11 @@ function parseHtmlDocument(html, baseUrl) {
 
   if (typeof DOMParser !== 'undefined') {
     const doc = new DOMParser().parseFromString(html, 'text/html');
+    const baseTagHref = doc.querySelector('base[href]')?.getAttribute('href');
+    if (baseTagHref) {
+      const resolvedBase = resolveAbsUrl(baseUrl, baseTagHref);
+      if (resolvedBase) effectiveBase = resolvedBase;
+    }
     docTitle = cleanWs(doc.title || '');
     h1 = cleanWs(doc.querySelector('h1')?.textContent || '');
 
@@ -986,7 +992,12 @@ function parseHtmlDocument(html, baseUrl) {
       pushImg(src, alt, isLogo ? 'logo' : 'content', isLogo ? 6 : 3);
     });
 
-    const mainRoot = doc.querySelector('article') || doc.querySelector('main') || doc.body;
+    // Remove navigation chrome before reading main offer content
+    doc.querySelectorAll('nav, footer, header, aside, script, style, noscript').forEach((el) => el.remove());
+
+    const mainRoot =
+      doc.querySelector('.desccatemploi, .description, [class*="job-desc"], [class*="job_desc"], [class*="offer-desc"], [class*="offre-desc"], article, main') ||
+      doc.body;
     if (mainRoot) {
       mainRoot.querySelectorAll('li').forEach((li) => {
         if (bullets.length >= 40) return;
@@ -998,6 +1009,14 @@ function parseHtmlDocument(html, baseUrl) {
         const t = cleanWs(p.textContent || '');
         if (t.length >= 30) paragraphs.push(t);
       });
+      // For sites where the job description is inside plain <div>/<br> blocks instead of <p>
+      if (paragraphs.length < 2) {
+        const blockText = String(mainRoot.innerText || mainRoot.textContent || '')
+          .split(/\n+/)
+          .map((l) => cleanWs(l))
+          .filter((l) => l.length >= 30 && !isNoiseLine(l));
+        blockText.slice(0, 20).forEach((t) => paragraphs.push(t));
+      }
     }
   }
 
@@ -1318,6 +1337,35 @@ function normalizeUrlKey(u) {
   }
 }
 
+export function looksLikeSiteOrListingUrl(rawUrl) {
+  let u = String(rawUrl || '').trim();
+  if (!u) return false;
+  if (!/^https?:\/\//i.test(u)) u = `https://${u}`;
+  let parsed;
+  try {
+    parsed = new URL(u);
+  } catch {
+    return false;
+  }
+  const path = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  // Clearly an individual job offer URL -> NOT a listing page
+  if (/(\/annonce\/\d+|\/offre[-_]?emploi[-_/]|\/job\/\d+|\/jobs\/\d+|\/offer\/\d+|\/vacancy\/\d+|-\d{5,}(\.html)?$)/i.test(path)) {
+    return false;
+  }
+  // Homepage / root domain
+  if (path === '/' || /^\/(fr|en|ar|es)$/.test(path)) return true;
+  // Category / search / directory / listing pages
+  if (
+    /^\/categorie\/\d+\//i.test(path) ||
+    /^\/(category|categories|offres(\.html)?|offres-emploi|offres-d-emploi|emploi|emplois|jobs|careers|vacancies|concours|wadifa|recherche-jobs[^/]*|search|listings?)(\/[^/]+)?(\.html)?$/i.test(
+      path
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export async function discoverSiteLinksDirect(rawUrl, options = {}) {
   const baseUrl = validatePublicUrl(rawUrl);
   const parsedBase = new URL(baseUrl);
@@ -1334,17 +1382,20 @@ export async function discoverSiteLinksDirect(rawUrl, options = {}) {
     throw new Error('Could not reach this site to scan its links. Try a category/RSS page or paste individual links.');
   }
 
+  let effectiveBase = baseUrl;
   const candidates = new Map(); // normalizedUrl -> { url, title, score, source }
-  const noisePathRe = /\/(login|signin|sign-in|signup|sign-up|register|logout|account|profile|cart|checkout|privacy|terms|cookie|contact|about|faq|help|wp-login|wp-admin|feed|rss|tag|tags|author|category|categories|page\/\d+|search|sitemap|share|sharer)(\/|$|\?)/i;
+  const noisePathRe =
+    /\/(login|signin|sign-in|signup|sign-up|register|logout|account|mon-compte|profile|favoris|connexion|inscription|deposer|publier|boutique|boutiques|cart|checkout|privacy|terms|cookie|contact|about|faq|help|wp-login|wp-admin|feed|rss|tag|tags|author|category|categories|page\/\d+|search|sitemap|share|sharer|immobilier|auto-moto|ventes-diverses|demandes-demploi|demandes-de-stage|formations)(\/|$|\?|\.)/i;
   const noiseExtRe = /\.(jpg|jpeg|png|gif|webp|svg|ico|pdf|zip|rar|mp4|mp3|css|js|xml|json)(\?|$)/i;
   const socialHostRe = /(facebook\.com|twitter\.com|x\.com|instagram\.com|youtube\.com|tiktok\.com|wa\.me|whatsapp\.com|t\.me|telegram\.me|pinterest\.com|mailto:|javascript:)/i;
+  const strongOfferUrlRe = /(\/annonce\/\d+\/|\/offre[-_]?emploi|\/job\/|\/jobs\/\d+|\/offer\/|\/concours\/|\/vacancy\/|\/position\/|\/post\/|-\d{4,}(\.html)?$)/i;
   const jobUrlRe = /(job|offre|offer|emploi|concours|wadifa|recrut|stage|pfe|career|vacanc|opportunit|bourse|scholarship|annonce|post|position|hiring|apply|202\d)/i;
-  const jobTitleRe = /(recrut|concours|emploi|offre|stage|pfe|job|hiring|engineer|ing[eé]nieur|d[eé]veloppeur|infirmier|technicien|comptable|commercial|manager|assistant|directeur|bourse|scholarship|مباراة|توظيف|وظيفة|عرض عمل|تدريب|مهندس|تقني|ممرض|منحة)/i;
+  const jobTitleRe = /(recrut|concours|emploi|offre|stage|pfe|job|hiring|engineer|ing[eé]nieur|d[eé]veloppeur|infirmier|technicien|comptable|commercial|manager|assistant|directeur|serveur|caissier|cuisinier|acheteur|merchandiser|op[eé]rateur|h[oô]tesse|responsable|chauffeur|bourse|scholarship|مباراة|توظيف|وظيفة|عرض عمل|تدريب|مهندس|تقني|ممرض|موظف|منحة)/i;
 
   const baseNorm = normalizeUrlKey(baseUrl);
 
   const addCandidate = (candidateUrl, title = '', bonus = 0, source = 'html') => {
-    const abs = resolveAbsUrl(baseUrl, candidateUrl);
+    const abs = resolveAbsUrl(effectiveBase, candidateUrl);
     if (!abs) return;
     if (socialHostRe.test(abs) || noiseExtRe.test(abs)) return;
     let parsed;
@@ -1360,19 +1411,22 @@ export async function discoverSiteLinksDirect(rawUrl, options = {}) {
     const norm = normalizeUrlKey(abs);
     if (norm === baseNorm) return;
     if (noisePathRe.test(parsed.pathname)) return;
+    // Skip classified-site category directory links (e.g. /categorie/309/Emploi/Offres-emploi.html without /annonce/)
+    if (/\/categorie\/\d+\//i.test(parsed.pathname) && !/\/annonce\/\d+/i.test(parsed.pathname)) return;
     if (parsed.pathname === '/' && !parsed.search) return;
 
     const cleanTitle = cleanWs(title).slice(0, 180);
     let score = bonus;
     const segs = parsed.pathname.split('/').filter(Boolean);
     if (segs.length >= 2) score += 2;
-    if (jobUrlRe.test(parsed.pathname + parsed.search)) score += 4;
+    if (strongOfferUrlRe.test(parsed.pathname + parsed.search)) score += 10;
+    else if (jobUrlRe.test(parsed.pathname + parsed.search)) score += 4;
     if (/\d{3,}/.test(parsed.pathname + parsed.search)) score += 2;
-    if (cleanTitle.length >= 16 && cleanTitle.length <= 150) score += 3;
+    if (cleanTitle.length >= 14 && cleanTitle.length <= 150) score += 3;
     if (jobTitleRe.test(cleanTitle)) score += 4;
     if (cleanTitle.length > 0 && cleanTitle.length < 8) score -= 3;
-    if (/^(next|prev|previous|suivant|précédent|lire la suite|read more|voir plus|المزيد|التالي|السابق|accueil|home|\d+)$/i.test(cleanTitle)) {
-      score -= 5;
+    if (/^(next|prev|previous|suivant|précédent|lire la suite|read more|voir plus|المزيد|التالي|السابق|accueil|home|mes favoris|connexion|inscription|faq|contact|\d+)$/i.test(cleanTitle)) {
+      score -= 8;
     }
 
     const existing = candidates.get(norm);
@@ -1405,9 +1459,14 @@ export async function discoverSiteLinksDirect(rawUrl, options = {}) {
     }
   }
 
-  // 2. Parse HTML DOM (JSON-LD ItemList, articles, headings, cards, links)
+  // 2. Parse HTML DOM (respects <base href>, JSON-LD ItemList, articles, headings, cards, links)
   if (rawText && typeof DOMParser !== 'undefined' && /<html|<body|<a\s/i.test(rawText)) {
     const doc = new DOMParser().parseFromString(rawText, 'text/html');
+    const baseTagHref = doc.querySelector('base[href]')?.getAttribute('href');
+    if (baseTagHref) {
+      const resolvedBase = resolveAbsUrl(baseUrl, baseTagHref);
+      if (resolvedBase) effectiveBase = resolvedBase;
+    }
 
     // JSON-LD ItemList / JobPosting
     doc.querySelectorAll('script[type*="ld+json"]').forEach((sc) => {

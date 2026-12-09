@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin.css?v=20261209-7" />
+  <link rel="stylesheet" href="./admin.css?v=20261209-8" />
 </head>
 <body>
   <!-- =================================================================== -->
@@ -1306,16 +1306,18 @@
                   placeholder="https://www.alwadifa-maroc.com/ or https://www.rekrute.com/offres.html or RSS/Sitemap URL"
                   required
                 />
-                <button type="submit" class="btn btn-primary btn-lg" id="btn-crawl-scan">🔍 Scan Site</button>
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-crawl-scan">🚀 Enter Site &amp; Scrape Offers</button>
               </div>
               <div class="options-row" style="margin-top:0;">
+                <label class="check-chip"><input type="checkbox" id="crawl-auto-scrape" checked /> <span>⚡ Automatically enter &amp; scrape every offer into review cards</span></label>
                 <label class="check-chip"><input type="checkbox" id="crawl-same-domain" checked /> <span>Same domain only</span></label>
                 <label class="inline-select">
-                  <span class="muted">Max links to discover:</span>
+                  <span class="muted">Max offers on page:</span>
                   <select id="crawl-max-links" class="select select-sm">
-                    <option value="20">20 links</option>
-                    <option value="40" selected>40 links</option>
-                    <option value="60">60 links</option>
+                    <option value="15">15 offers</option>
+                    <option value="25" selected>25 offers</option>
+                    <option value="40">40 offers</option>
+                    <option value="60">60 offers</option>
                     <option value="100">100 links</option>
                   </select>
                 </label>
@@ -1745,6 +1747,6 @@
   <!-- Toast -->
   <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./admin.js?v=20261209-7"></script>
+  <script type="module" src="./admin.js?v=20261209-8"></script>
 </body>
 </html>

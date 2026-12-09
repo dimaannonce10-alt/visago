@@ -7,15 +7,16 @@ import {
   directApi,
   verifyDirectGitHub,
   discoverSiteLinksDirect,
+  looksLikeSiteOrListingUrl,
   aiRewriteJobWithGemini,
   extractFromRawTextDirect,
-} from './direct-engine.js?v=20261209-7';
+} from './direct-engine.js?v=20261209-8';
 import {
   fetchGoogleSheetRows,
   parseExcelOrCsvFile,
   analyzeSpreadsheetRows,
   downloadSampleCsvTemplate,
-} from './sheet-importer.js?v=20261209-7';
+} from './sheet-importer.js?v=20261209-8';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {
@@ -542,6 +543,18 @@ async function populateScraperReviewForm(ex) {
 }
 
 async function runScrape(url) {
+  // Smart auto-detection: if the user pasted a whole website or job category/listing page,
+  // route straight to Whole-Site Scraper to enter the site & scrape EVERY individual job offer on it!
+  if (looksLikeSiteOrListingUrl(url)) {
+    switchView('crawler');
+    setCrawlMode('site');
+    $('crawl-site-url').value = url;
+    if ($('crawl-auto-scrape')) $('crawl-auto-scrape').checked = true;
+    showToast('Detected a site / job-listing page — entering it & scraping every job offer automatically!', 4000);
+    await scanWholeSite(url, true);
+    return;
+  }
+
   const btn = $('scrape-submit-btn');
   btn.disabled = true;
   btn.textContent = 'Scraping...';
@@ -4205,17 +4218,19 @@ function buildExistingUrlSet() {
   return new Set(state.jobs.map((j) => normLink(j.sourceUrl || '')).filter(Boolean));
 }
 
-async function scanWholeSite(siteUrl) {
+async function scanWholeSite(siteUrl, forceAutoScrape = false) {
   const btn = $('btn-crawl-scan');
   btn.disabled = true;
-  btn.textContent = 'Scanning site...';
-  setSyncStatus('Scanning site for links...', true);
+  btn.textContent = 'Entering site...';
+  setSyncStatus('Entering site & finding job offers...', true);
 
+  let foundCount = 0;
   try {
+    const maxCap = Number($('crawl-max-links').value) || 25;
     const payload = {
       url: siteUrl,
       sameDomainOnly: $('crawl-same-domain').checked,
-      maxLinks: Number($('crawl-max-links').value) || 40,
+      maxLinks: maxCap,
     };
     const res =
       state.mode === 'direct'
@@ -4227,7 +4242,7 @@ async function scanWholeSite(siteUrl) {
     let autoSelected = 0;
     state.crawlLinks = (res.links || []).map((item) => {
       const already = existingUrls.has(normLink(item.url));
-      const selectNow = !already && autoSelected < 10;
+      const selectNow = !already && autoSelected < maxCap;
       if (selectNow) autoSelected++;
       return {
         url: item.url,
@@ -4240,22 +4255,30 @@ async function scanWholeSite(siteUrl) {
       };
     });
 
+    foundCount = autoSelected;
     $('crawl-results-card').hidden = false;
     $('crawl-created-card').hidden = true;
     $('crawl-progress-wrap').hidden = true;
     renderCrawlLinks();
 
     if (!state.crawlLinks.length) {
-      showToast('No post links found on that page — try a category/offers listing page or RSS feed URL.', 4500);
+      showToast('No individual job offer links found on that page — try a category/offers listing page or RSS feed URL.', 4500);
+    } else if (forceAutoScrape || $('crawl-auto-scrape')?.checked) {
+      showToast(`Found ${state.crawlLinks.length} job offers on ${state.crawlHost}! Entering each offer & scraping data now...`, 4000);
     } else {
-      showToast(`Found ${state.crawlLinks.length} links on ${state.crawlHost}! Top ${autoSelected} new offers selected.`);
+      showToast(`Found ${state.crawlLinks.length} job offers on ${state.crawlHost}! Click "Extract Posts for Review" to scrape them.`);
     }
   } catch (err) {
     showToast(`Site scan failed: ${err.message}`, 4500);
   } finally {
     btn.disabled = false;
-    btn.textContent = '🔍 Scan Site';
+    btn.textContent = '🚀 Enter Site & Scrape Offers';
     setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+  }
+
+  // Automatically enter EVERY discovered job offer and scrape its full data into separated editable cards!
+  if (foundCount > 0 && (forceAutoScrape || $('crawl-auto-scrape')?.checked)) {
+    await runBulkCrawlImport();
   }
 }
 
