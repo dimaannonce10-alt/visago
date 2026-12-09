@@ -737,28 +737,45 @@ DEADLINE: ${scraped.deadline || ''}
 RAW PAGE CONTENT:
 ${String(scraped.rawScrapedText || scraped.body || scraped.summary || '').slice(0, 7500)}`;
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.25,
-        },
-      }),
+  const candidateModels = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'];
+  let lastErr = '';
+
+  for (const model of candidateModels) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.25,
+            },
+          }),
+        }
+      );
+      if (!res.ok) {
+        const errTxt = await res.text();
+        lastErr = `${model} (HTTP ${res.status}): ${errTxt.slice(0, 140)}`;
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          throw new Error(lastErr);
+        }
+        continue;
+      }
+      const data = await res.json();
+      const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+      const parsed = JSON.parse(cleaned);
+      parsed._modelUsed = model;
+      return parsed;
+    } catch (err) {
+      lastErr = err?.message || String(err);
+      if (/HTTP (400|401|403)/.test(lastErr)) throw err;
     }
-  );
-  if (!res.ok) {
-    const errTxt = await res.text();
-    throw new Error(`Gemini AI failed (HTTP ${res.status}): ${errTxt.slice(0, 160)}`);
   }
-  const data = await res.json();
-  const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-  return JSON.parse(cleaned);
+  throw new Error(`Gemini AI failed: ${lastErr}`);
 }
 
 async function fetchHtmlViaProxy(targetUrl) {

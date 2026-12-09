@@ -3666,6 +3666,62 @@ async function scrapeAndBuildBulkJob(url, opts) {
     coverPath = opts.fallbackCover;
   }
 
+  // If user configured a Gemini API key & AI Pro Rewrite is enabled, rewrite cleanly in all 4 languages!
+  const geminiKey = localStorage.getItem(STORAGE.geminiKey) || '';
+  if (geminiKey && $('opt-ai-rewrite')?.checked) {
+    try {
+      const ai = await aiRewriteJobWithGemini(geminiKey, ex);
+      const cat = opts.category === 'auto' ? (ai.category || ex.category || 'private') : opts.category;
+      const sectorGroup =
+        cat === 'public' ? 'public' : cat === 'international' ? 'international' : cat === 'internship' ? 'internship' : 'private';
+      return {
+        id: '',
+        status: opts.status,
+        sourceUrl: ex.sourceUrl || url,
+        sourceTag: ex.sourceTag || `Visago · ${ex.host || state.crawlHost}`,
+        category: cat,
+        sectorGroup,
+        organization: ai.organization || ex.organization || state.crawlHost || 'Employer',
+        organizationShort: (ex.organizationShort || 'VG').slice(0, 4).toUpperCase(),
+        brandHue: '#005CE6',
+        image: coverPath,
+        logo: logoPath,
+        locationKey: ai.locationKey || ex.locationKey || 'casablanca',
+        location: ensureLocalized(ai.location),
+        contractKey: ai.contractKey || ex.contractKey || 'cdi',
+        contract: ensureLocalized(ai.contract),
+        diplomaKey: ai.diplomaKey || ex.diplomaKey || 'bac+3',
+        diploma: ensureLocalized(ai.diploma),
+        positions: Math.max(1, Number(ai.positions || ex.positions) || 1),
+        visaSponsored: Boolean(ai.visaSponsored ?? ex.visaSponsored),
+        urgent: false,
+        featured: false,
+        publishedAt: todayIso(),
+        deadline: ai.deadline || ex.deadline || '',
+        compensation: ensureLocalized(ai.compensation),
+        title: ensureLocalized(ai.title),
+        summary: ensureLocalized(ai.summary),
+        body: ensureLocalized(ai.body),
+        missions: ensureLocalizedList(ai.missions),
+        requirements: ensureLocalizedList(ai.requirements),
+        benefits: ensureLocalizedList(ai.benefits),
+        customSections: [],
+        gallery: [],
+        coverTemplate: {
+          preset: opts.tplPreset,
+          gradient: opts.tplGrad,
+          titleOverride: emptyLocalized(),
+          kicker: emptyLocalized(),
+          showOrg: true,
+          showBrandMark: true,
+          align: 'start',
+        },
+      };
+    } catch {
+      // fall through gracefully to clean built-in editorial parser
+    }
+  }
+
   const fields = {
     title: ex.title || 'New Opportunity',
     location: ex.location || 'Morocco',
