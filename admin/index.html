@@ -313,17 +313,42 @@
         <!-- =============================================================== -->
         <section class="view" id="view-scraper" hidden>
           <div class="card">
-            <div class="card-head">
+            <div class="card-head card-head--wrap">
               <div>
                 <span class="eyebrow">Smart Job Link Scraper</span>
-                <h2>Paste a Job Offer or Scholarship URL</h2>
-                <p class="muted">Visago fetches the page server-side, parses structured JobPosting JSON-LD, OpenGraph, salary, deadline, missions, requirements, and images.</p>
+                <h2>Paste a Job Offer Link or Copy Text from Any Protected Site</h2>
+                <p class="muted">Automatically extracts clean Title, Employer, Salary, Deadline, Summary, Missions, Requirements &amp; Images—without webpage junk.</p>
+              </div>
+              <div class="lang-tabs" style="margin-bottom:0;">
+                <button type="button" class="lang-tab is-active" data-scrape-input="url">🔗 Scrape from URL</button>
+                <button type="button" class="lang-tab" data-scrape-input="text">📋 Paste Job Text (If Site Blocks)</button>
               </div>
             </div>
 
             <form class="url-bar" id="scrape-form">
               <input type="url" id="scrape-url-input" class="input input-lg" placeholder="https://example.com/job-offer-link..." required />
               <button type="submit" class="btn btn-primary btn-lg" id="scrape-submit-btn">Fetch &amp; Scrape</button>
+            </form>
+
+            <!-- Fallback: Paste Job Text Directly (for login-walled or blocked sites like LinkedIn / private portals) -->
+            <form class="stack-sm" id="scrape-paste-form" hidden>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Original Apply Link URL (optional)</span>
+                  <input type="url" id="paste-source-url" class="input" placeholder="https://www.linkedin.com/jobs/view/..." />
+                </label>
+                <label class="field">
+                  <span>Company / Organization Name (optional)</span>
+                  <input type="text" id="paste-org-hint" class="input" placeholder="e.g. OCP Group, Lear, Ministry of Health..." />
+                </label>
+              </div>
+              <label class="field">
+                <span>Paste Copied Job Offer Text (Cmd+A → Cmd+C on the job page, then paste here)</span>
+                <textarea id="paste-raw-text" class="textarea" rows="6" placeholder="Paste the raw text from any job page, LinkedIn post, email, or WhatsApp message... Visago will clean & structure it automatically!" required></textarea>
+              </label>
+              <div>
+                <button type="submit" class="btn btn-primary btn-lg" id="paste-extract-btn">✨ Extract &amp; Structure Post</button>
+              </div>
             </form>
 
             <div class="options-row">
@@ -1361,7 +1386,7 @@
                 <button type="button" class="btn btn-outline btn-xs" id="btn-crawl-select-top10">Top 10 New</button>
                 <button type="button" class="btn btn-outline btn-xs" id="btn-crawl-select-all">Select All New</button>
                 <button type="button" class="btn btn-ghost btn-xs" id="btn-crawl-select-none">Clear</button>
-                <button type="button" class="btn btn-primary" id="btn-crawl-run">🚀 Scrape &amp; Create Selected Posts</button>
+                <button type="button" class="btn btn-primary" id="btn-crawl-run">📥 Extract Selected for Review</button>
                 <button type="button" class="btn btn-danger-outline" id="btn-crawl-stop" hidden>⏹ Stop</button>
               </div>
             </div>
@@ -1376,6 +1401,23 @@
             </div>
 
             <div class="crawl-links-list" id="crawl-links-list"></div>
+          </div>
+
+          <!-- Separated Editable Review Cards (Approve & Post Each One Individually!) -->
+          <div class="stack-md" id="crawl-review-section" hidden>
+            <div class="card">
+              <div class="card-head card-head--wrap" style="margin-bottom:0;">
+                <div>
+                  <h3 id="crawl-review-title">Review &amp; Approve Separated Posts (0)</h3>
+                  <p class="muted">Edit anything you want in each post below, preview it, and click <strong>Approve &amp; Post Live</strong> next to the ones you want on your site.</p>
+                </div>
+                <div class="btn-row-wrap">
+                  <button type="button" class="btn btn-primary" id="btn-crawl-approve-all">✅ Approve &amp; Post All Ready</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-crawl-clear-cards">Clear Queue</button>
+                </div>
+              </div>
+            </div>
+            <div class="stack-md" id="crawl-review-cards"></div>
           </div>
 
           <!-- Created Posts Summary & Share List -->
@@ -1488,26 +1530,35 @@
             <div class="card stack-sm">
               <div class="card-head" style="margin-bottom:4px;">
                 <div>
-                  <h3>Live Visitor Analytics Integration</h3>
-                  <p class="muted">Paste your free GA4 or GoatCounter ID to track real-time visitors across all 10 pages</p>
+                  <h3>Live Visitor Traffic &amp; Event Tracking</h3>
+                  <p class="muted">Tracks every pageview, job view, Apply click, share, and search across all 11 Visago pages</p>
                 </div>
+                <span class="badge badge-hidden" id="an-tracking-badge">Not Connected</span>
               </div>
               <div class="form-grid-2">
                 <label class="field">
-                  <span>Google Analytics 4 Measurement ID</span>
+                  <span>Google Analytics 4 ID (Recommended)</span>
                   <input type="text" id="an-ga4-id" class="input" placeholder="G-XXXXXXXXXX" />
                 </label>
                 <label class="field">
-                  <span>GoatCounter Site Code (Free, No Cookies)</span>
+                  <span>GoatCounter Code (Shows live counts here!)</span>
                   <input type="text" id="an-gc-code" class="input" placeholder="e.g. visago" />
                 </label>
               </div>
               <div class="btn-row-wrap">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-save-analytics">Save Tracking IDs to Site</button>
-                <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Google Analytics ↗</a>
-                <a href="https://publishers.monetag.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open Monetag Revenue ↗</a>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-save-analytics">Save &amp; Activate Tracking</button>
+                <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Google Analytics ↗</a>
+                <a href="https://publishers.monetag.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Monetag Revenue ↗</a>
                 <a id="an-gc-dash-link" href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GoatCounter ↗</a>
               </div>
+              <div id="an-live-traffic-box" class="stack-xs" style="margin-top:6px;"></div>
+              <details class="setup-accordion">
+                <summary>How to activate free traffic tracking in 60 seconds</summary>
+                <ol class="setup-steps">
+                  <li><strong>Google Analytics 4 (Free):</strong> Go to <a href="https://analytics.google.com/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;">analytics.google.com ↗</a> → Create Property → Web Stream (`https://dimaannonce10-alt.github.io/visago`) → copy the <code>G-XXXXXXXXXX</code> ID and paste it above.</li>
+                  <li><strong>GoatCounter (Free, Live Counts Right Inside Admin):</strong> Sign up at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;">goatcounter.com/signup ↗</a>, enable <em>"Allow adding visitor counts on your website"</em> in Settings, and paste your site code above!</li>
+                </ol>
+              </details>
             </div>
 
             <div class="card stack-sm">

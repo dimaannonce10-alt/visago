@@ -3,7 +3,13 @@
  * Connects to the Cloudflare Worker backend (live GitHub Pages) OR local studio server.
  */
 
-import { directApi, verifyDirectGitHub, discoverSiteLinksDirect, aiRewriteJobWithGemini } from './direct-engine.js';
+import {
+  directApi,
+  verifyDirectGitHub,
+  discoverSiteLinksDirect,
+  aiRewriteJobWithGemini,
+  extractFromRawTextDirect,
+} from './direct-engine.js';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {
@@ -80,6 +86,7 @@ const state = {
 
   // Whole-Site Bulk Scraper state
   crawlLinks: [],
+  crawlReviewCards: [],
   crawlHost: '',
   crawlRunning: false,
   crawlAbort: false,
@@ -484,6 +491,49 @@ function renderDashboard() {
 // VIEW 2: SMART JOB LINK SCRAPER
 // ============================================================================
 
+async function populateScraperReviewForm(ex) {
+  state.scraped = ex;
+  state.scrapedAi4Lang = null;
+  state.scrapedCover = ex.selectedCover || ex.coverImage || '';
+  state.scrapedLogo = ex.selectedLogo || ex.logo || '';
+
+  const signals = Array.isArray(ex.signals) ? ex.signals : [];
+  $('scrape-signals-bar').innerHTML = [
+    `<span class="signal-pill">Lang: ${(ex.detectedLang || 'en').toUpperCase()}</span>`,
+    ...signals.map((s) => `<span class="signal-pill">✓ ${esc(s)}</span>`),
+  ].join('');
+
+  $('scrape-source-meta').textContent = ex.sourceUrl ? `Source: ${ex.sourceUrl}` : 'Source: Pasted Text';
+  $('sc-title').value = ex.title || '';
+  $('sc-org').value = ex.organization || '';
+  $('sc-location').value = ex.location || '';
+  $('sc-compensation').value = ex.compensation || '';
+  $('sc-deadline').value = ex.deadline || '';
+  $('sc-category').value = ex.category || 'private';
+  $('sc-contract').value = ex.contract || 'CDI / Full-Time';
+  $('sc-diploma').value = ex.diploma || 'Bac+3';
+  $('sc-visa').checked = Boolean(ex.visaSponsored);
+  $('sc-urgent').checked = false;
+  $('sc-featured').checked = false;
+  $('sc-positions').value = ex.positions || 1;
+  $('sc-summary').value = ex.summary || '';
+  $('sc-body').value = ex.body || '';
+  $('sc-missions').value = (ex.missions || []).join('\n');
+  $('sc-requirements').value = (ex.requirements || []).join('\n');
+  $('sc-benefits').value = (ex.benefits || []).join('\n');
+  if ($('sc-raw-preview')) $('sc-raw-preview').textContent = ex.rawScrapedText || ex.body || '';
+
+  renderScrapedImages();
+  $('scrape-result-panel').hidden = false;
+
+  const geminiKey = localStorage.getItem(STORAGE.geminiKey) || '';
+  if ($('opt-ai-rewrite')?.checked && geminiKey) {
+    await runAiPolishOnScraped();
+  } else {
+    showToast('Job extracted & cleaned into structured sections!');
+  }
+}
+
 async function runScrape(url) {
   const btn = $('scrape-submit-btn');
   btn.disabled = true;
@@ -498,48 +548,7 @@ async function runScrape(url) {
         useReaderFallback: $('opt-reader-fallback').checked,
       },
     });
-    const ex = res.extracted;
-    state.scraped = ex;
-    state.scrapedAi4Lang = null;
-    state.scrapedCover = ex.selectedCover || ex.coverImage || '';
-    state.scrapedLogo = ex.selectedLogo || ex.logo || '';
-
-    // Signals pills
-    const signals = Array.isArray(ex.signals) ? ex.signals : [];
-    $('scrape-signals-bar').innerHTML = [
-      `<span class="signal-pill">Lang: ${(ex.detectedLang || 'en').toUpperCase()}</span>`,
-      ...signals.map((s) => `<span class="signal-pill">✓ ${esc(s)}</span>`),
-    ].join('');
-
-    $('scrape-source-meta').textContent = `Source: ${ex.sourceUrl}`;
-    $('sc-title').value = ex.title || '';
-    $('sc-org').value = ex.organization || '';
-    $('sc-location').value = ex.location || '';
-    $('sc-compensation').value = ex.compensation || '';
-    $('sc-deadline').value = ex.deadline || '';
-    $('sc-category').value = ex.category || 'private';
-    $('sc-contract').value = ex.contract || 'CDI / Full-Time';
-    $('sc-diploma').value = ex.diploma || 'Bac+3';
-    $('sc-visa').checked = Boolean(ex.visaSponsored);
-    $('sc-urgent').checked = false;
-    $('sc-featured').checked = false;
-    $('sc-positions').value = ex.positions || 1;
-    $('sc-summary').value = ex.summary || '';
-    $('sc-body').value = ex.body || '';
-    $('sc-missions').value = (ex.missions || []).join('\n');
-    $('sc-requirements').value = (ex.requirements || []).join('\n');
-    $('sc-benefits').value = (ex.benefits || []).join('\n');
-    if ($('sc-raw-preview')) $('sc-raw-preview').textContent = ex.rawScrapedText || ex.body || '';
-
-    renderScrapedImages();
-    $('scrape-result-panel').hidden = false;
-
-    const geminiKey = localStorage.getItem(STORAGE.geminiKey) || '';
-    if ($('opt-ai-rewrite')?.checked && geminiKey) {
-      await runAiPolishOnScraped();
-    } else {
-      showToast('Job scraped & cleaned into structured sections!');
-    }
+    await populateScraperReviewForm(res.extracted);
   } catch (err) {
     showToast(`Scrape error: ${err.message}`, 4500);
   } finally {
@@ -2324,7 +2333,30 @@ function bindEvents() {
     runScrape(u);
   });
 
-  // Scraper view
+  // Scraper view: URL vs Paste Raw Text tabs
+  document.querySelectorAll('[data-scrape-input]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const m = tab.dataset.scrapeInput;
+      document.querySelectorAll('[data-scrape-input]').forEach((t) => t.classList.toggle('is-active', t.dataset.scrapeInput === m));
+      $('scrape-form').hidden = m !== 'url';
+      $('scrape-paste-form').hidden = m !== 'text';
+    });
+  });
+
+  $('scrape-paste-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const rawText = $('paste-raw-text').value.trim();
+    const srcUrl = $('paste-source-url').value.trim();
+    const orgHint = $('paste-org-hint').value.trim();
+    if (!rawText) return;
+    try {
+      const ex = extractFromRawTextDirect(rawText, srcUrl, orgHint);
+      await populateScraperReviewForm(ex);
+    } catch (err) {
+      showToast(err.message, 4500);
+    }
+  });
+
   $('scrape-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const u = $('scrape-url-input').value.trim();
@@ -3017,6 +3049,11 @@ function bindEvents() {
   $('crawl-fallback-clear').addEventListener('click', () => ($('crawl-fallback-cover').value = ''));
 
   $('btn-crawl-run').addEventListener('click', runBulkCrawlImport);
+  $('btn-crawl-approve-all').addEventListener('click', approveAllReadyCrawlCards);
+  $('btn-crawl-clear-cards').addEventListener('click', () => {
+    state.crawlReviewCards = [];
+    renderCrawlReviewCards();
+  });
   $('btn-crawl-stop').addEventListener('click', () => {
     state.crawlAbort = true;
     showToast('Stopping after current link...');
@@ -3654,11 +3691,70 @@ function renderAnalyticsView() {
     })
     .join('');
 
-  // GoatCounter quick dashboard link
-  const gcCode = state.siteConfig?.analytics?.goatCounterCode;
+  // Live Visitor Tracking status badge + GoatCounter live traffic panel
+  const ga4Id = (state.siteConfig?.analytics?.ga4Id || '').trim();
+  const gcCode = (state.siteConfig?.analytics?.goatCounterCode || '').trim();
   if ($('an-gc-dash-link')) {
     $('an-gc-dash-link').href = gcCode ? `https://${gcCode}.goatcounter.com/` : 'https://www.goatcounter.com/';
   }
+  const trackBadge = $('an-tracking-badge');
+  if (trackBadge) {
+    if (ga4Id && gcCode) {
+      trackBadge.textContent = '🟢 GA4 + GoatCounter Active';
+      trackBadge.className = 'badge badge-live';
+    } else if (ga4Id) {
+      trackBadge.textContent = `🟢 GA4 Active (${ga4Id})`;
+      trackBadge.className = 'badge badge-live';
+    } else if (gcCode) {
+      trackBadge.textContent = `🟢 GoatCounter Active (${gcCode})`;
+      trackBadge.className = 'badge badge-live';
+    } else {
+      trackBadge.textContent = '⚪ Not Connected Yet';
+      trackBadge.className = 'badge badge-hidden';
+    }
+  }
+  loadLiveTrafficCounts(gcCode, ga4Id);
+}
+
+async function loadLiveTrafficCounts(gcCode, ga4Id) {
+  const box = $('an-live-traffic-box');
+  if (!box) return;
+  if (!gcCode) {
+    box.innerHTML = ga4Id
+      ? `<div class="endpoint-row"><span>🟢 <strong>Google Analytics 4</strong> is actively tracking pageviews, job views, Apply clicks &amp; searches across all 11 Visago pages.</span></div>`
+      : `<div class="endpoint-row"><span>Paste a free <strong>GA4 ID</strong> or <strong>GoatCounter code</strong> above and click <strong>Save &amp; Activate Tracking</strong> to start watching live traffic.</span></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="muted">Fetching live visitor counts from ${esc(gcCode)}.goatcounter.com...</p>`;
+  const basePath = state.repo?.name ? `/${state.repo.name}` : '/visago';
+  const paths = [
+    ['Homepage Total Views', `${basePath}/`],
+    ['Index Page Views', `${basePath}/index.html`],
+    ['Job Detail Page Views', `${basePath}/job.html`],
+    ['Contact Page Views', `${basePath}/contact.html`],
+  ];
+  const rows = await Promise.all(
+    paths.map(async ([label, p]) => {
+      try {
+        const res = await fetch(`https://${encodeURIComponent(gcCode)}.goatcounter.com/counter/${encodeURIComponent(p)}.json`);
+        if (!res.ok) return { label, count: '—' };
+        const d = await res.json();
+        return { label, count: d.count || '0' };
+      } catch {
+        return { label, count: '—' };
+      }
+    })
+  );
+  box.innerHTML = rows
+    .map(
+      (r) => `
+      <div class="endpoint-row">
+        <span>📊 ${esc(r.label)}</span>
+        <span class="badge badge-blue">${esc(r.count)} views</span>
+      </div>
+    `
+    )
+    .join('');
 }
 
 async function loadRemoteAnalytics() {
@@ -3874,7 +3970,7 @@ function renderCrawlLinks() {
 
   $('crawl-results-title').textContent = `Discovered Links (${state.crawlLinks.length}) · ${selectedCount} Selected`;
   $('crawl-results-meta').textContent = `${newCount} new offers · ${state.crawlLinks.length - newCount} already on Visago`;
-  $('btn-crawl-run').textContent = `🚀 Scrape & Create ${selectedCount} Post${selectedCount === 1 ? '' : 's'}`;
+  $('btn-crawl-run').textContent = `📥 Extract ${selectedCount} Post${selectedCount === 1 ? '' : 's'} for Review`;
   $('btn-crawl-run').disabled = state.crawlRunning || selectedCount === 0;
 
   const visible = state.crawlLinks
@@ -4102,71 +4198,329 @@ async function runBulkCrawlImport() {
   $('crawl-created-card').hidden = true;
   renderCrawlLinks();
 
-  const builtJobs = [];
   let doneCount = 0;
+  let addedCards = 0;
 
   for (const item of queue) {
     if (state.crawlAbort) break;
     item.status = 'working';
-    item.statusNote = opts.autoTranslate ? 'Scraping & translating...' : 'Scraping...';
-    const pct = Math.round((doneCount / queue.length) * 90);
-    $('crawl-progress-label').textContent = `Processing ${doneCount + 1} / ${queue.length}: ${item.title.slice(0, 60)}`;
+    item.statusNote = 'Extracting clean post...';
+    const pct = Math.round((doneCount / queue.length) * 100);
+    $('crawl-progress-label').textContent = `Extracting ${doneCount + 1} / ${queue.length}: ${item.title.slice(0, 60)}`;
     $('crawl-progress-pct').textContent = `${pct}%`;
     $('crawl-progress-bar').style.width = `${pct}%`;
-    setSyncStatus(`Bulk scraping ${doneCount + 1}/${queue.length}...`, true);
+    setSyncStatus(`Extracting ${doneCount + 1}/${queue.length}...`, true);
     renderCrawlLinks();
 
     try {
       const job = await scrapeAndBuildBulkJob(item.url, opts);
-      builtJobs.push(job);
+      state.crawlReviewCards.push({
+        uid: `rc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        job,
+        editLang: 'ar',
+        approved: false,
+        approving: false,
+      });
       item.status = 'done';
-      item.alreadyImported = true;
       item.selected = false;
+      addedCards++;
+      renderCrawlReviewCards();
     } catch (err) {
       item.status = 'error';
-      item.statusNote = (err.message || 'Scrape error').slice(0, 48);
+      item.statusNote = (err.message || 'Blocked / error').slice(0, 52);
     }
     doneCount++;
     renderCrawlLinks();
   }
 
-  let savedJobs = [];
-  if (builtJobs.length) {
-    $('crawl-progress-label').textContent = `Committing ${builtJobs.length} new posts to Visago...`;
-    $('crawl-progress-pct').textContent = '95%';
-    $('crawl-progress-bar').style.width = '95%';
-    setSyncStatus(`Saving ${builtJobs.length} posts...`, true);
-
-    try {
-      if (state.mode === 'direct') {
-        const batchRes = await api('/api/jobs/batch', {
-          method: 'POST',
-          body: { jobs: builtJobs, sourceHost: state.crawlHost },
-        });
-        savedJobs = batchRes.jobs || builtJobs;
-      } else {
-        for (const job of builtJobs) {
-          const r = await api('/api/jobs', { method: 'POST', body: job });
-          savedJobs.push(r.job || job);
-        }
-      }
-      await refreshState(true);
-      $('crawl-progress-label').textContent = `Done! Created ${savedJobs.length} post${savedJobs.length === 1 ? '' : 's'} on Visago.`;
-      $('crawl-progress-pct').textContent = '100%';
-      $('crawl-progress-bar').style.width = '100%';
-      showToast(`Bulk import complete: ${savedJobs.length} posts created!`);
-      renderCrawlCreatedList(savedJobs);
-    } catch (err) {
-      showToast(`Batch commit failed: ${err.message}`, 4500);
-    }
-  } else {
-    $('crawl-progress-label').textContent = 'No posts were created (check errors above).';
-  }
-
+  $('crawl-progress-label').textContent = addedCards
+    ? `Extracted ${addedCards} separated post${addedCards === 1 ? '' : 's'} below — edit anything & click "Approve & Post Live"!`
+    : 'No posts could be extracted (some sites block automated scraping — use Paste Job Text for blocked sites).';
+  $('crawl-progress-pct').textContent = '100%';
+  $('crawl-progress-bar').style.width = '100%';
   state.crawlRunning = false;
   $('btn-crawl-stop').hidden = true;
   setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
   renderCrawlLinks();
+  if (addedCards) {
+    showToast(`${addedCards} posts ready for review below!`);
+    $('crawl-review-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function syncReviewCardFromDom(cardObj, cardEl) {
+  const j = cardObj.job;
+  const l = cardObj.editLang || 'ar';
+  const val = (sel) => cardEl.querySelector(sel)?.value?.trim() ?? '';
+  const chk = (sel) => Boolean(cardEl.querySelector(sel)?.checked);
+
+  j.organization = val('[data-rc="org"]') || j.organization;
+  j.category = val('[data-rc="category"]') || j.category;
+  j.sectorGroup =
+    j.category === 'public' ? 'public' : j.category === 'international' ? 'international' : j.category === 'internship' ? 'internship' : 'private';
+  j.deadline = val('[data-rc="deadline"]');
+  j.image = val('[data-rc="image"]');
+  j.visaSponsored = chk('[data-rc="visa"]');
+  j.urgent = chk('[data-rc="urgent"]');
+  j.featured = chk('[data-rc="featured"]');
+  j.coverTemplate = {
+    ...(j.coverTemplate || {}),
+    preset: val('[data-rc="tpl"]') || 'inherit',
+    gradient: val('[data-rc="grad"]') || 'navy',
+  };
+
+  j.title[l] = val('[data-rc="title"]');
+  j.location[l] = val('[data-rc="location"]');
+  j.compensation[l] = val('[data-rc="comp"]');
+  j.contract[l] = val('[data-rc="contract"]');
+  j.summary[l] = val('[data-rc="summary"]');
+  j.missions[l] = val('[data-rc="missions"]').split('\n').map((s) => s.trim()).filter(Boolean);
+  j.requirements[l] = val('[data-rc="requirements"]').split('\n').map((s) => s.trim()).filter(Boolean);
+  j.benefits[l] = val('[data-rc="benefits"]').split('\n').map((s) => s.trim()).filter(Boolean);
+  return j;
+}
+
+function renderCrawlReviewCards() {
+  const sec = $('crawl-review-section');
+  const host = $('crawl-review-cards');
+  const cards = state.crawlReviewCards;
+  if (!cards.length) {
+    sec.hidden = true;
+    host.innerHTML = '';
+    return;
+  }
+  sec.hidden = false;
+  const pendingCount = cards.filter((c) => !c.approved).length;
+  $('crawl-review-title').textContent = `Review & Approve Separated Posts (${cards.length} total · ${pendingCount} waiting for approval)`;
+  $('btn-crawl-approve-all').hidden = pendingCount === 0;
+  $('btn-crawl-approve-all').textContent = `✅ Approve & Post All Ready (${pendingCount})`;
+
+  host.innerHTML = cards
+    .map((c, idx) => {
+      const j = c.job;
+      const l = c.editLang || 'ar';
+      const dir = l === 'ar' ? 'rtl' : 'ltr';
+      const coverSrc = j.image ? resolveImgSrc(j.image) : '';
+      return `
+        <article class="review-post-card ${c.approved ? 'is-approved' : ''}" data-rc-card="${esc(c.uid)}">
+          <div class="review-card-top">
+            <div style="min-width:0;flex:1;">
+              <div class="btn-row-wrap" style="margin-bottom:4px;">
+                <span class="badge ${c.approved ? 'badge-live' : 'badge-draft'}">${c.approved ? '✓ Approved & Live' : `Post #${idx + 1} · Ready to Review`}</span>
+                <div class="lang-mini-tabs">
+                  ${LANGS.map((code) => `<button type="button" class="mini-tab ${code === l ? 'is-active' : ''}" data-rc-lang="${code}">${code.toUpperCase()}</button>`).join('')}
+                </div>
+              </div>
+              <div class="crawl-link-url">${esc(j.sourceUrl || '')}</div>
+            </div>
+
+            <div class="btn-row-wrap">
+              <button type="button" class="btn btn-outline btn-xs" data-rc-preview>👁 Preview</button>
+              <button type="button" class="btn btn-outline btn-xs" data-rc-full-edit>✏️ Full Editor</button>
+              ${
+                c.approved
+                  ? `<button type="button" class="btn btn-primary btn-xs" data-rc-share>📋 Share Post + Link</button>`
+                  : `<button type="button" class="btn btn-primary btn-sm" data-rc-approve ${c.approving ? 'disabled' : ''}>${c.approving ? 'Publishing...' : '✅ Approve & Post Live'}</button>`
+              }
+              <button type="button" class="btn btn-ghost btn-xs" data-rc-dismiss title="Remove from queue">✕</button>
+            </div>
+          </div>
+
+          <div class="review-card-grid" dir="${dir}">
+            <div class="stack-xs">
+              <div class="form-grid-2">
+                <label class="field"><span>Title (${l.toUpperCase()})</span><input type="text" class="input input-sm" data-rc="title" value="${esc(j.title?.[l] || '')}" /></label>
+                <label class="field"><span>Organization</span><input type="text" class="input input-sm" data-rc="org" value="${esc(j.organization || '')}" /></label>
+                <label class="field"><span>Location (${l.toUpperCase()})</span><input type="text" class="input input-sm" data-rc="location" value="${esc(j.location?.[l] || '')}" /></label>
+                <label class="field"><span>Compensation (${l.toUpperCase()})</span><input type="text" class="input input-sm" data-rc="comp" value="${esc(j.compensation?.[l] || '')}" /></label>
+                <label class="field"><span>Contract (${l.toUpperCase()})</span><input type="text" class="input input-sm" data-rc="contract" value="${esc(j.contract?.[l] || '')}" /></label>
+                <label class="field"><span>Deadline (YYYY-MM-DD)</span><input type="text" class="input input-sm" data-rc="deadline" value="${esc(j.deadline || '')}" placeholder="Rolling" /></label>
+              </div>
+              <div class="options-row" style="margin-top:2px;">
+                <label class="inline-select">
+                  <span class="muted">Category:</span>
+                  <select class="select select-sm" data-rc="category">
+                    ${['international', 'public', 'private', 'tech', 'healthcare', 'banking', 'internship']
+                      .map((cat) => `<option value="${cat}" ${j.category === cat ? 'selected' : ''}>${cat}</option>`)
+                      .join('')}
+                  </select>
+                </label>
+                <label class="check-chip"><input type="checkbox" data-rc="visa" ${j.visaSponsored ? 'checked' : ''} /> <span>✈️ Visa</span></label>
+                <label class="check-chip"><input type="checkbox" data-rc="urgent" ${j.urgent ? 'checked' : ''} /> <span>🔥 Urgent</span></label>
+                <label class="check-chip"><input type="checkbox" data-rc="featured" ${j.featured ? 'checked' : ''} /> <span>★ Pin</span></label>
+              </div>
+              <label class="field">
+                <span>Executive Summary (${l.toUpperCase()})</span>
+                <textarea class="textarea" rows="2" data-rc="summary">${esc(j.summary?.[l] || '')}</textarea>
+              </label>
+              <div class="form-grid-3">
+                <label class="field"><span>Missions (1/line)</span><textarea class="textarea" rows="3" data-rc="missions">${esc((j.missions?.[l] || []).join('\n'))}</textarea></label>
+                <label class="field"><span>Requirements (1/line)</span><textarea class="textarea" rows="3" data-rc="requirements">${esc((j.requirements?.[l] || []).join('\n'))}</textarea></label>
+                <label class="field"><span>Benefits (1/line)</span><textarea class="textarea" rows="3" data-rc="benefits">${esc((j.benefits?.[l] || []).join('\n'))}</textarea></label>
+              </div>
+            </div>
+
+            <!-- Per-Post Cover Image & Template -->
+            <div class="stack-xs" dir="ltr">
+              <span class="small-label" style="margin:0;">Cover Image &amp; Template</span>
+              <div class="review-cover-box">
+                ${coverSrc ? `<img src="${esc(coverSrc)}" alt="" />` : `<span class="muted">No cover image</span>`}
+              </div>
+              <input type="text" class="input input-sm" data-rc="image" value="${esc(j.image || '')}" placeholder="assets/uploads/... or URL" />
+              <div class="btn-row-wrap">
+                <label class="btn btn-outline btn-xs">⬆ Upload <input type="file" accept="image/*" data-rc-upload hidden /></label>
+                <button type="button" class="btn btn-outline btn-xs" data-rc-lib>Library</button>
+                <button type="button" class="btn btn-ghost btn-xs" data-rc-clear-img>Clear</button>
+              </div>
+              <div class="inline-pair" style="gap:6px;flex-wrap:nowrap;">
+                <select class="select select-sm" data-rc="tpl">
+                  ${[
+                    ['inherit', 'Site Default'],
+                    ['gradient-bottom', 'Gradient + Title'],
+                    ['visago-brand', 'Visago Brand'],
+                    ['editorial-split', 'Editorial Split'],
+                    ['glass-card', 'Frosted Glass'],
+                    ['urgent-breaking', 'Urgent Breaking'],
+                    ['none', 'Clean Photo'],
+                  ]
+                    .map(([v, lbl]) => `<option value="${v}" ${(j.coverTemplate?.preset || 'inherit') === v ? 'selected' : ''}>${lbl}</option>`)
+                    .join('')}
+                </select>
+                <select class="select select-sm" data-rc="grad">
+                  ${['navy', 'cobalt', 'emerald', 'sunset', 'royal', 'obsidian']
+                    .map((g) => `<option value="${g}" ${(j.coverTemplate?.gradient || 'navy') === g ? 'selected' : ''}>${g}</option>`)
+                    .join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  host.querySelectorAll('[data-rc-card]').forEach((cardEl) => {
+    const uid = cardEl.dataset.rcCard;
+    const cardObj = state.crawlReviewCards.find((x) => x.uid === uid);
+    if (!cardObj) return;
+
+    cardEl.querySelectorAll('[data-rc-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        syncReviewCardFromDom(cardObj, cardEl);
+        cardObj.editLang = btn.dataset.rcLang;
+        renderCrawlReviewCards();
+      });
+    });
+
+    cardEl.querySelector('[data-rc-upload]')?.addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      syncReviewCardFromDom(cardObj, cardEl);
+      try {
+        cardObj.job.image = await uploadFile(f);
+        renderCrawlReviewCards();
+      } catch (err) {
+        showToast(err.message, 4000);
+      }
+    });
+
+    cardEl.querySelector('[data-rc-lib]')?.addEventListener('click', () => {
+      syncReviewCardFromDom(cardObj, cardEl);
+      openMediaPicker((p) => {
+        cardObj.job.image = p;
+        renderCrawlReviewCards();
+      });
+    });
+
+    cardEl.querySelector('[data-rc-clear-img]')?.addEventListener('click', () => {
+      syncReviewCardFromDom(cardObj, cardEl);
+      cardObj.job.image = '';
+      renderCrawlReviewCards();
+    });
+
+    cardEl.querySelector('[data-rc-preview]')?.addEventListener('click', () => {
+      syncReviewCardFromDom(cardObj, cardEl);
+      openPostPreviewModal(cardObj.job, false);
+    });
+
+    cardEl.querySelector('[data-rc-full-edit]')?.addEventListener('click', () => {
+      syncReviewCardFromDom(cardObj, cardEl);
+      switchView('posts');
+      openPostBuilder(cardObj.job);
+    });
+
+    cardEl.querySelector('[data-rc-share]')?.addEventListener('click', () => {
+      openShareKitModal(cardObj.job, true);
+    });
+
+    cardEl.querySelector('[data-rc-dismiss]')?.addEventListener('click', () => {
+      state.crawlReviewCards = state.crawlReviewCards.filter((x) => x.uid !== uid);
+      renderCrawlReviewCards();
+    });
+
+    cardEl.querySelector('[data-rc-approve]')?.addEventListener('click', async () => {
+      syncReviewCardFromDom(cardObj, cardEl);
+      cardObj.approving = true;
+      renderCrawlReviewCards();
+      setSyncStatus('Publishing approved post...', true);
+      try {
+        cardObj.job.status = $('crawl-opt-status').value || 'published';
+        const res = await api('/api/jobs', { method: 'POST', body: cardObj.job });
+        cardObj.job = res.job || cardObj.job;
+        cardObj.approved = true;
+        await refreshState(true);
+        showToast('Post approved & published live!');
+      } catch (err) {
+        showToast(`Approve failed: ${err.message}`, 4500);
+      } finally {
+        cardObj.approving = false;
+        setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+        renderCrawlReviewCards();
+      }
+    });
+  });
+}
+
+async function approveAllReadyCrawlCards() {
+  // Sync all open review cards from DOM first
+  document.querySelectorAll('[data-rc-card]').forEach((cardEl) => {
+    const c = state.crawlReviewCards.find((x) => x.uid === cardEl.dataset.rcCard);
+    if (c && !c.approved) syncReviewCardFromDom(c, cardEl);
+  });
+  const ready = state.crawlReviewCards.filter((c) => !c.approved);
+  if (!ready.length) return;
+
+  const btn = $('btn-crawl-approve-all');
+  btn.disabled = true;
+  btn.textContent = `Publishing ${ready.length} posts...`;
+  setSyncStatus(`Approving ${ready.length} posts...`, true);
+
+  try {
+    const jobsToSave = ready.map((c) => ({ ...c.job, status: $('crawl-opt-status').value || 'published' }));
+    let saved = [];
+    if (state.mode === 'direct') {
+      const r = await api('/api/jobs/batch', { method: 'POST', body: { jobs: jobsToSave, sourceHost: state.crawlHost } });
+      saved = r.jobs || jobsToSave;
+    } else {
+      for (const j of jobsToSave) {
+        const r = await api('/api/jobs', { method: 'POST', body: j });
+        saved.push(r.job || j);
+      }
+    }
+    ready.forEach((c, i) => {
+      c.job = saved[i] || c.job;
+      c.approved = true;
+    });
+    await refreshState(true);
+    renderCrawlReviewCards();
+    showToast(`Approved & published ${saved.length} posts live!`);
+  } catch (err) {
+    showToast(`Batch approve failed: ${err.message}`, 4500);
+  } finally {
+    btn.disabled = false;
+    setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+    renderCrawlReviewCards();
+  }
 }
 
 function renderCrawlCreatedList(createdJobs) {

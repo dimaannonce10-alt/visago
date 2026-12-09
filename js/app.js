@@ -1220,6 +1220,9 @@ function bindEvents() {
     e.preventDefault();
     state.filters.query = searchInput?.value || '';
     state.filters.location = locationSelect?.value || 'all';
+    if (state.filters.query.trim() && typeof window.gtag === 'function') {
+      window.gtag('event', 'job_search', { search_term: state.filters.query.trim(), locale: state.locale });
+    }
     renderJobs();
     document.getElementById('jobs-board')?.scrollIntoView({ behavior: 'smooth' });
   });

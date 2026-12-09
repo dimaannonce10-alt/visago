@@ -782,6 +782,7 @@ async function fetchHtmlViaProxy(targetUrl) {
   const proxies = [
     `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
     `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
   ];
   for (const pUrl of proxies) {
     try {
@@ -800,6 +801,111 @@ async function fetchHtmlViaProxy(targetUrl) {
     }
   }
   return '';
+}
+
+function isBlockedOrLoginPage(title, text) {
+  const head = `${title || ''}\n${String(text || '').slice(0, 600)}`.toLowerCase();
+  const blockCues =
+    /\b(just a moment|attention required|access denied|403 forbidden|verify you are human|are you a robot|captcha|cloudflare ray id|sign in to view|log in to continue|please enable javascript and cookies|security check to access|join linkedin to view)\b/i;
+  if (blockCues.test(head) && String(text || '').length < 1800) {
+    return true;
+  }
+  return false;
+}
+
+export function extractFromRawTextDirect(rawText, sourceUrl = '', orgHint = '') {
+  const text = String(rawText || '').trim();
+  if (text.length < 30) {
+    throw new Error('Please paste the job offer text (at least a few lines).');
+  }
+  let hostLabel = 'Direct Paste';
+  let cleanUrl = '';
+  if (sourceUrl && String(sourceUrl).trim()) {
+    try {
+      cleanUrl = validatePublicUrl(sourceUrl);
+      hostLabel = new URL(cleanUrl).hostname.replace(/^www\./, '');
+    } catch {
+      cleanUrl = String(sourceUrl).trim();
+    }
+  }
+
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !isNoiseLine(l));
+  const rawTitle = lines.find((l) => l.length >= 6 && l.length <= 130 && !isCorporateFluff(l)) || 'Career Opportunity';
+  const organization =
+    cleanWs(orgHint) ||
+    (hostLabel !== 'Direct Paste'
+      ? hostLabel.split('.')[0].replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+      : 'Employer');
+  const title = cleanJobTitle(rawTitle, organization);
+  const detectedLang = detectLanguage(text);
+  const salary = extractSalary(text, null);
+  const deadline = extractDeadline(text, null);
+  const positions = extractPositions(text);
+  const inferred = inferMetadata(text, cleanUrl, '');
+  const cleanLoc = cleanLocationLabel('', inferred.locationHint);
+
+  const structured = structureJobContent(text, [], '', {
+    title,
+    org: organization,
+    location: cleanLoc,
+    lang: detectedLang,
+  });
+
+  const signals = ['Pasted Text Extracted', 'Editorial Clean'];
+  if (salary) signals.push('Salary Detected');
+  if (deadline) signals.push('Deadline Found');
+  if (inferred.visaSponsored) signals.push('Visa Sponsored');
+  if (structured.missions.length) signals.push(`${structured.missions.length} Missions`);
+  if (structured.requirements.length) signals.push(`${structured.requirements.length} Requirements`);
+
+  const defaultCompByLang = {
+    ar: inferred.visaSponsored ? 'راتب تنافسي + مرافقة الفيزا' : 'راتب تنافسي حسب الخبرة',
+    fr: inferred.visaSponsored ? 'Package compétitif + Relocation Visa' : 'Salaire compétitif selon profil',
+    es: inferred.visaSponsored ? 'Salario competitivo + Reubicación Visa' : 'Salario competitivo según perfil',
+    en: inferred.visaSponsored ? 'Competitive + Visa Relocation' : 'Competitive (According to profile)',
+  };
+
+  const orgShort =
+    organization
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase() || 'VG';
+
+  return {
+    sourceUrl: cleanUrl,
+    host: hostLabel,
+    sourceTag: `Visago · ${hostLabel}`,
+    detectedLang,
+    signals,
+    title,
+    organization,
+    organizationShort: orgShort.slice(0, 4),
+    location: cleanLoc,
+    locationKey: inferred.locationKey,
+    contractKey: inferred.contractKey,
+    contract: inferred.contractLabel,
+    diplomaKey: inferred.diplomaKey,
+    diploma: inferred.diplomaLabel,
+    category: inferred.category,
+    sectorGroup: inferred.sectorGroup,
+    visaSponsored: inferred.visaSponsored,
+    positions,
+    compensation: salary || defaultCompByLang[detectedLang] || defaultCompByLang.en,
+    deadline,
+    publishedAt: todayIso(),
+    summary: structured.summary,
+    body: structured.body,
+    missions: structured.missions,
+    requirements: structured.requirements,
+    benefits: structured.benefits,
+    rawScrapedText: text.slice(0, 8000),
+    images: [],
+    selectedCover: '',
+    selectedLogo: '',
+  };
 }
 
 async function fetchViaJinaReader(targetUrl) {
@@ -918,7 +1024,7 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
   ]);
 
   if (!html && !readerMd) {
-    throw new Error('Could not fetch this URL from the browser (site blocked proxies). Try pasting the job details manually in Post Builder.');
+    throw new Error('This site blocked automated scraping or requires sign-in. Switch to the "Paste Job Text" tab, copy the page text (Cmd+A, Cmd+C), and extract it cleanly in 1 click.');
   }
 
   const parsed = html
@@ -1011,6 +1117,10 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
       seenUrls.add(img.url);
       mergedImages.push(img);
     }
+  }
+
+  if (isBlockedOrLoginPage(title, rawPageText)) {
+    throw new Error('This site requires sign-in or blocked automated access (detected login/protection wall). Switch to the "Paste Job Text" tab, copy the offer text from your browser, and extract it cleanly in 1 click.');
   }
 
   const combinedText = `${title}\n${meta['og:description'] || meta.description || ''}\n${rawPageText}`;
@@ -1175,6 +1285,7 @@ async function fetchRawViaProxy(targetUrl) {
   const proxies = [
     `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
     `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
   ];
   for (const pUrl of proxies) {
     try {

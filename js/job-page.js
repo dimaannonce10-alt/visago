@@ -208,6 +208,15 @@ function renderHeroCover(job) {
   `;
 }
 
+function trackEvent(name, params = {}) {
+  try {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path: `event/${name}/${params.job_id || ''}`, title: name, event: true });
+    }
+  } catch {}
+}
+
 function toggleBookmark(jobId) {
   const exists = savedIds.includes(jobId);
   savedIds = exists ? savedIds.filter((id) => id !== jobId) : [...savedIds, jobId];
@@ -462,7 +471,7 @@ function renderPage() {
           </div>
 
           <div style="display:flex; flex-direction:column; gap: var(--space-3);">
-            <a href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+            <a href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer" id="job-page-apply-btn" class="btn btn-primary" style="width:100%;">
               ${escapeHtml(applyLabel)} ↗
             </a>
             <button type="button" class="btn btn-outline" id="job-page-save-btn" style="width:100%;">
@@ -505,8 +514,12 @@ function renderPage() {
     </div>
   `;
 
+  document.getElementById('job-page-apply-btn')?.addEventListener('click', () => {
+    trackEvent('apply_click', { job_id: job.id, organization: job.organization, locale });
+  });
   document.getElementById('job-page-save-btn')?.addEventListener('click', () => toggleBookmark(job.id));
   document.getElementById('job-page-copy-btn')?.addEventListener('click', async () => {
+    trackEvent('share_click', { job_id: job.id, platform: 'copy_link', locale });
     try {
       await navigator.clipboard.writeText(shareUrl);
       shell?.toast(t(locale, 'toast.copied'));
@@ -560,6 +573,16 @@ async function init() {
 
   currentJob = allJobs.find((j) => j.id === jobId) || null;
   renderPage();
+  if (currentJob) {
+    setTimeout(() => {
+      trackEvent('job_view', {
+        job_id: currentJob.id,
+        organization: currentJob.organization,
+        category: currentJob.category,
+        locale,
+      });
+    }, 600);
+  }
 }
 
 init();
