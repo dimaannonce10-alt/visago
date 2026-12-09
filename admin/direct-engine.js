@@ -460,21 +460,305 @@ function inferMetadata(fullText, url, ldEmploymentType = '') {
   return { visaSponsored, contractKey, contractLabel, diplomaKey, diplomaLabel, category, sectorGroup, locationKey, locationHint };
 }
 
-function splitBullets(bullets) {
+function cleanJobTitle(rawTitle, organization = '') {
+  let t = cleanWs(rawTitle || '');
+  // Strip common site suffixes & job ref IDs
+  t = t
+    .replace(/\s*[|\-–—]\s*(linkedin|indeed|rekrute|emploi\.ma|dreamjob|alwadifa|glassdoor|workday|careers?|jobs?|apply).*$/i, '')
+    .replace(/\s*\((?:h\/f|f\/h|m\/f|f\/m|m\/w\/d|all genders?)\)/gi, '')
+    .replace(/\s*[-–_]\s*(?:ref\.?\s*)?#?\d{4,}\b.*$/i, '')
+    .replace(/\s+#?\d{5,}$/g, '')
+    .trim();
+  if (organization) {
+    const orgEsc = organization.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    t = t.replace(new RegExp(`\\s*[|\\-–—]\\s*${orgEsc}\\s*$`, 'i'), '').trim();
+  }
+  // Convert ALL CAPS titles (e.g. "SUPERVISEUR SERVICE") into clean Title Case
+  const letters = t.replace(/[^a-zA-ZÀ-ÿ]/g, '');
+  if (letters.length >= 6 && letters === letters.toUpperCase()) {
+    t = t
+      .toLowerCase()
+      .replace(/(^|[\s\-\/(])([a-zà-ÿ])/g, (_, sep, ch) => sep + ch.toUpperCase());
+  }
+  return t || 'Career Opportunity';
+}
+
+function cleanLocationLabel(rawLoc, fallbackHint = '') {
+  let s = cleanWs(rawLoc || '');
+  if (!s) return fallbackHint || 'Morocco';
+  // Collapse verbose Moroccan administrative regions into clean City, Morocco
+  const citySimplify = [
+    [/\b(?:mechouar\s+fes\s+jdid|f[eè]s[-\s]mekn[eè]s)\b/i, 'Fès, Morocco'],
+    [/\btangier[\s,]+tanger[-\s]tetouan.*$/i, 'Tangier, Morocco'],
+    [/\bmarrake[cs]h[\s,]+marrake[cs]h[-\s]safi.*$/i, 'Marrakech, Morocco'],
+    [/\bkenitra[\s,]+rabat[-\s]sal[eé].*$/i, 'Kénitra, Morocco'],
+    [/\brabat[\s,]+rabat[-\s]sal[eé].*$/i, 'Rabat, Morocco'],
+    [/\bcasablanca[\s,]+casablanca[-\s]settat.*$/i, 'Casablanca, Morocco'],
+    [/\bagadir[\s,]+souss[-\s]massa.*$/i, 'Agadir, Morocco'],
+  ];
+  for (const [re, clean] of citySimplify) {
+    if (re.test(s)) return clean;
+  }
+  return s.replace(/\s*,\s*,+/g, ', ').replace(/^,|,$/g, '').trim();
+}
+
+function trimSentenceClean(text, maxLen = 240) {
+  const s = cleanWs(text || '');
+  if (s.length <= maxLen) return s;
+  const slice = s.slice(0, maxLen);
+  const lastEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '), slice.lastIndexOf('؛ '));
+  if (lastEnd >= Math.floor(maxLen * 0.55)) return slice.slice(0, lastEnd + 1).trim();
+  const lastSpace = slice.lastIndexOf(' ');
+  return (lastSpace > 40 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-–]+$/, '').trim() + '…';
+}
+
+function isNoiseLine(line) {
+  const s = line.trim();
+  if (!s || s.length < 3) return true;
+  if (/^(https?:\/\/|www\.|#li-)/i.test(s)) return true;
+  if (/^(date posted|country\/region|country|region|location|city|job id|requisition id|req id|work type|employment type|category|department|apply now|apply|save job|share this job|share|sign in|log in|register|back to|skip to|menu|home|search jobs|posted on|time type|full time|part time)\s*:?$/i.test(s)) {
+    return true;
+  }
+  if (/^(date posted|country\/region|job id|requisition id|req\.?\s*id|posting date|reference)\s*:\s*\S+/i.test(s) && s.length < 65) {
+    return true;
+  }
+  if (/^(20\d{2}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/20\d{2})$/.test(s)) return true;
+  if (/\b(cookie policy|privacy policy|terms of use|all rights reserved|accept cookies|manage cookies|javascript is required|browser does not support|powered by workday|powered by oracle|powered by greenhouse|powered by lever)\b/i.test(s)) {
+    return true;
+  }
+  return false;
+}
+
+function isCorporateFluff(text) {
+  const low = text.toLowerCase();
+  return (
+    /\b(equal opportunity employer|affirmative action|without regard to race|protected veteran|disability status|reasonable accommodation|e-verify|drug[- ]free workplace|politique d'égalité des chances|non[- ]discrimination)\b/i.test(low) ||
+    /\b(most admired companies|world's most|billions? of people|more than \d[\d,\s]+ employees|plus de \d[\d\s]+ collaborateurs|une aventure humaine|a human adventure|more than a story|lear for you|apprenez pour vous|danoners|one planet\.?\s*one health|ready for a better career|perfect time to join|we invite you to experience|passionate about what we do|we work hard for the people)\b/i.test(low)
+  );
+}
+
+function detectSectionHeading(line) {
+  const s = line.replace(/^[#*\-•\s]+/, '').replace(/[:\s]+$/, '').trim();
+  if (!s || s.length > 72 || /[.!?]\s+\S/.test(s)) return null;
+  if (/^(equal opportunity|diversity|inclusion|eeo|legal notice|disclaimer|mentions légales|how to apply|about the company|about us|qui sommes[- ]nous|à propos de l'entreprise|company overview)/i.test(s)) {
+    return 'skip';
+  }
+  if (/^(roles?\s+and\s+responsibilities|responsibilities|key responsibilities|main responsibilities|daily missions?|what you(?:'ll| will) do|job duties|duties|missions?|vos missions?|missions? principales?|missions? quotidiennes?|activités principales?|tâches|attributions|a ce titre|à ce titre|المهام|المهام الرئيسية|responsabilidades|funciones)/i.test(s)) {
+    return 'missions';
+  }
+  if (/^(requirements?|qualifications?|what you(?:'ll)? bring|your profile|who you are|skills|required skills|education|experience|profil|profil recherché|votre profil|compétences|prérequis|formation|الشروط|المؤهلات|المتطلبات|requisitos|perfil)/i.test(s)) {
+    return 'requirements';
+  }
+  if (/^(benefits?|perks?|what we offer|why join us|compensation|avantages|ce que nous offrons|pourquoi nous rejoindre|المزايا|beneficios|qué ofrecemos)/i.test(s)) {
+    return 'benefits';
+  }
+  if (/^(job description|description de l'emploi|description du poste|about the role|your role|the role|role overview|overview|contexte|le poste|présentation du poste|about you|نبذة عن الوظيفة|descripción del puesto)/i.test(s)) {
+    return 'overview';
+  }
+  return null;
+}
+
+function cleanBulletItem(raw) {
+  const trimmedRaw = String(raw || '').trim();
+  if (/:$/.test(trimmedRaw) && trimmedRaw.length < 60) return '';
+  let b = cleanWs(trimmedRaw.replace(/^[\s\-•*▪◦‣✓✔➢➤→\d.)]+/, ''));
+  b = b.replace(/[;,\s]+$/, '').trim();
+  if (!b || b.length < 12) return '';
+  if (isNoiseLine(b) || isCorporateFluff(b)) return '';
+  if (b.length > 210) b = trimSentenceClean(b, 200);
+  // Capitalize first Latin letter cleanly
+  b = b.replace(/^[a-zà-ÿ]/, (c) => c.toUpperCase());
+  return b;
+}
+
+function structureJobContent(rawText, htmlBullets, metaDesc, context) {
+  const lines = String(rawText || '')
+    .split(/\r?\n/)
+    .map((l) => l.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
+  let section = 'intro';
+  const buckets = { intro: [], overview: [], missions: [], requirements: [], benefits: [] };
+
+  for (const rawLine of lines) {
+    if (isNoiseLine(rawLine)) continue;
+    const heading = detectSectionHeading(rawLine);
+    if (heading) {
+      section = heading;
+      continue;
+    }
+    if (section === 'skip') continue;
+    if (isCorporateFluff(rawLine)) continue;
+
+    // Split inline semicolon-delimited responsibility lists common on French/Moroccan sites
+    const subParts =
+      rawLine.includes(' ; ') && rawLine.length > 140
+        ? rawLine.split(/\s*;\s+/).map((x) => x.trim()).filter(Boolean)
+        : [rawLine];
+
+    for (const part of subParts) {
+      if (isNoiseLine(part) || isCorporateFluff(part)) continue;
+      if (section === 'missions' || section === 'requirements' || section === 'benefits') {
+        buckets[section].push(part);
+      } else {
+        buckets[section].push(part);
+      }
+    }
+  }
+
+  const reqCueRe = /\b(bac\s*\+|dipl[oô]me|degree|master|licence|bachelor|ing[eé]nieur|engineer|experience|exp[eé]rience|\d+\s*(?:years?|ans?)|ma[iî]trise|skills?|knowledge|connaissance|langue|fluent|bilingual|english|fran[cç]ais|arabic|certification|خبرة|شهادة|إتقان|دبلوم|requisitos)\b/i;
+  const benCueRe = /\b(salary|salaire|mutuelle|cnss|bonus|prime|remote|hybrid|t[eé]l[eé]travail|ticket|visa|relocation|housing|transport|assurance|health\s*insurance|benefits|avantages|career\s*growth|formation\s*continue|تأمين|سكن|منحة)\b/i;
+  const missionVerbRe = /^(manage|lead|oversee|develop|design|maintain|ensure|support|coordinate|monitor|analyze|build|implement|prepare|conduct|diagnose|collaborate|assurer|gérer|piloter|élaborer|participer|développer|maintenir|diagnostiquer|garantir|coordonner|suivre|réaliser|contribuer|optimiser|définir|planifier|superviser|إدارة|تطوير|ضمان|متابعة|تنسيق|الإشراف)/i;
+
+  const dedupPush = (arr, raw, limit) => {
+    const clean = cleanBulletItem(raw);
+    if (!clean || arr.length >= limit) return;
+    const key = clean.toLowerCase().slice(0, 48);
+    if (!arr.some((x) => x.toLowerCase().slice(0, 48) === key)) {
+      arr.push(clean);
+    }
+  };
+
   const missions = [];
   const requirements = [];
   const benefits = [];
-  const reqRe = /\b(bac\+|dipl[oô]me|degree|master|licence|experience|exp[eé]rience|years|ans|ma[iî]trise|skills?|knowledge|connaissance|langue|fluent|english|fran[cç]ais|خبرة|شهادة|إتقان|requisitos)\b/i;
-  const benRe = /\b(salary|salaire|mutuelle|cnss|bonus|prime|remote|t[eé]l[eé]travail|ticket|visa|relocation|housing|transport|assurance|benefits|avantages|تأمين|سكن|منحة)\b/i;
 
-  for (const raw of bullets) {
-    const b = cleanWs(raw);
-    if (b.length < 10 || b.length > 260) continue;
-    if (benRe.test(b) && benefits.length < 6) benefits.push(b);
-    else if (reqRe.test(b) && requirements.length < 8) requirements.push(b);
-    else if (missions.length < 8) missions.push(b);
+  buckets.missions.forEach((x) => dedupPush(missions, x, 6));
+  buckets.requirements.forEach((x) => dedupPush(requirements, x, 6));
+  buckets.benefits.forEach((x) => dedupPush(benefits, x, 5));
+
+  // Classify any remaining HTML/markdown bullets or verb-led lines from overview/intro
+  const extraBullets = [
+    ...(htmlBullets || []),
+    ...buckets.overview.filter((l) => /^[-•*]\s+/.test(l) || missionVerbRe.test(l)),
+    ...buckets.intro.filter((l) => /^[-•*]\s+/.test(l) || missionVerbRe.test(l)),
+  ];
+  for (const raw of extraBullets) {
+    const c = cleanBulletItem(raw);
+    if (!c) continue;
+    if (benCueRe.test(c) && benefits.length < 5) dedupPush(benefits, c, 5);
+    else if (reqCueRe.test(c) && requirements.length < 6) dedupPush(requirements, c, 6);
+    else if (missions.length < 6) dedupPush(missions, c, 6);
   }
-  return { missions, requirements, benefits };
+
+  // Build crisp Role Overview paragraphs (excluding fluff & bullets already captured!)
+  const usedKeys = new Set([...missions, ...requirements, ...benefits].map((x) => x.toLowerCase().slice(0, 44)));
+  const overviewCandidates = [...buckets.overview, ...buckets.intro]
+    .map((p) => cleanWs(p.replace(/^[-•*]\s+/, '')))
+    .filter((p) => p.length >= 65 && !isCorporateFluff(p) && !isNoiseLine(p) && !usedKeys.has(p.toLowerCase().slice(0, 44)));
+
+  // Pick a clean 1–2 sentence executive summary (NEVER empty, NEVER sloppy!)
+  let summary = '';
+  const cleanMeta = cleanWs(metaDesc || '');
+  if (cleanMeta.length >= 55 && cleanMeta.length <= 320 && !isCorporateFluff(cleanMeta) && !cleanMeta.includes(' ; ')) {
+    summary = trimSentenceClean(cleanMeta, 240);
+  }
+  if (!summary && overviewCandidates.length) {
+    summary = trimSentenceClean(overviewCandidates[0], 240);
+  }
+  if (!summary) {
+    const lang = context.lang || 'en';
+    const templates = {
+      ar: `تعلن ${context.org} عن فتح باب الترشيح لمنصب ${context.title} (${context.location}). فرصة مهنية مميزة للانضمام إلى فريق العمل والمساهمة في مشاريع المؤسسة.`,
+      fr: `${context.org} recrute un(e) ${context.title} basé(e) à ${context.location}. Rejoignez une équipe dynamique pour piloter les missions clés du poste.`,
+      es: `${context.org} busca incorporar un/a ${context.title} en ${context.location}. Oportunidad profesional para liderar proyectos clave en la organización.`,
+      en: `${context.org} is hiring a ${context.title} based in ${context.location}. Join the team to drive key operational and technical deliverables.`,
+    };
+    summary = templates[lang] || templates.en;
+  }
+
+  // Concise formatted Role Overview (max 2 short paragraphs, <= 650 chars — NEVER a 5000-char raw page dump!)
+  const overviewParas = [];
+  let charBudget = 650;
+  for (const para of overviewCandidates) {
+    if (para.toLowerCase().slice(0, 44) === summary.toLowerCase().slice(0, 44)) continue;
+    const trimmed = trimSentenceClean(para, Math.min(340, charBudget));
+    if (trimmed.length >= 45) {
+      overviewParas.push(trimmed);
+      charBudget -= trimmed.length;
+    }
+    if (overviewParas.length >= 2 || charBudget < 120) break;
+  }
+
+  return {
+    summary,
+    body: overviewParas.join('\n\n'),
+    missions,
+    requirements,
+    benefits,
+  };
+}
+
+export async function aiRewriteJobWithGemini(apiKey, scraped) {
+  const key = String(apiKey || '').trim();
+  if (!key) throw new Error('Gemini API key is missing.');
+
+  const prompt = `You are a senior career-portal editor for Visago (a clean, professional 4-language job portal in Arabic, French, English, and Spanish).
+Turn the raw scraped job posting below into a crisp, executive, zero-fluff structured listing.
+
+RULES:
+- NEVER include webpage noise, navigation text, cookie notices, "Date Posted", "Apply Now", EEO legal footers, or generic corporate PR essays.
+- Write a punchy, professional 1-2 sentence "summary" (120-230 chars) in all 4 languages (ar, fr, en, es).
+- Write a concise, well-formatted 1-paragraph "body" role overview (max 380 chars) in all 4 languages — DO NOT dump long raw text and DO NOT repeat the bullet lists.
+- Extract 4-5 sharp, action-oriented "missions" bullets in all 4 languages.
+- Extract 3-5 clear "requirements" bullets (education, experience, skills, languages) in all 4 languages.
+- Extract 2-4 concise "benefits" pills in all 4 languages (or reasonable role highlights if benefits aren't listed).
+- Clean the title (no job IDs, no ALL CAPS shouting, no "(H/F)" clutter).
+- Simplify location to "City, Country" (e.g. "Tangier, Morocco").
+- Return ONLY valid JSON matching this exact schema:
+{
+  "organization": "string",
+  "category": "international|public|private|tech|healthcare|banking|internship",
+  "contractKey": "cdi|concours|stage-pfe|cdd|freelance",
+  "diplomaKey": "bac|bac+2|bac+3|bac+5",
+  "locationKey": "casablanca|rabat|tangier|marrakech|fes|agadir|morocco-national|canada|europe|remote",
+  "visaSponsored": boolean,
+  "positions": number,
+  "deadline": "YYYY-MM-DD or empty string",
+  "title": {"ar":"","fr":"","en":"","es":""},
+  "location": {"ar":"","fr":"","en":"","es":""},
+  "contract": {"ar":"","fr":"","en":"","es":""},
+  "diploma": {"ar":"","fr":"","en":"","es":""},
+  "compensation": {"ar":"","fr":"","en":"","es":""},
+  "summary": {"ar":"","fr":"","en":"","es":""},
+  "body": {"ar":"","fr":"","en":"","es":""},
+  "missions": {"ar":[],"fr":[],"en":[],"es":[]},
+  "requirements": {"ar":[],"fr":[],"en":[],"es":[]},
+  "benefits": {"ar":[],"fr":[],"en":[],"es":[]}
+}
+
+RAW SCRAPED DATA:
+URL: ${scraped.sourceUrl || ''}
+RAW TITLE: ${scraped.title || ''}
+ORGANIZATION: ${scraped.organization || ''}
+LOCATION: ${scraped.location || ''}
+SALARY: ${scraped.compensation || ''}
+DEADLINE: ${scraped.deadline || ''}
+RAW PAGE CONTENT:
+${String(scraped.rawScrapedText || scraped.body || scraped.summary || '').slice(0, 7500)}`;
+
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.25,
+        },
+      }),
+    }
+  );
+  if (!res.ok) {
+    const errTxt = await res.text();
+    throw new Error(`Gemini AI failed (HTTP ${res.status}): ${errTxt.slice(0, 160)}`);
+  }
+  const data = await res.json();
+  const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+  return JSON.parse(cleaned);
 }
 
 async function fetchHtmlViaProxy(targetUrl) {
@@ -654,18 +938,19 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
       .trim();
   }
 
-  let title =
+  let organization =
+    cleanWs(jobLd?.hiringOrganization?.name) ||
+    cleanWs(meta['og:site_name']) ||
+    hostLabel.split('.')[0].replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+  let rawTitle =
     cleanWs(jobLd?.title) ||
     cleanWs(meta['og:title']) ||
     parsed.h1 ||
     mdTitle ||
     parsed.docTitle ||
-    `Opportunity at ${hostLabel}`;
-
-  let organization =
-    cleanWs(jobLd?.hiringOrganization?.name) ||
-    cleanWs(meta['og:site_name']) ||
-    hostLabel.split('.')[0].replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    `Opportunity at ${organization}`;
+  let title = cleanJobTitle(rawTitle, organization);
 
   let ldLocation = '';
   if (jobLd?.jobLocation) {
@@ -680,21 +965,22 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
     }
   }
 
-  let bodyText = '';
-  let bullets = [...parsed.bullets];
+  // Collect best raw source text (JSON-LD description > HTML main paragraphs > Jina Reader markdown)
+  let rawPageText = '';
+  let htmlBullets = [...parsed.bullets];
   if (jobLd?.description) {
-    bodyText = stripHtml(jobLd.description);
-    const ldBullets = bodyText.split('\n').filter((l) => /^[-•*]\s+/.test(l)).map((l) => l.replace(/^[-•*]\s+/, ''));
-    if (ldBullets.length) bullets = ldBullets;
+    rawPageText = stripHtml(jobLd.description);
+    const ldBullets = rawPageText.split('\n').filter((l) => /^[-•*]\s+/.test(l)).map((l) => l.replace(/^[-•*]\s+/, ''));
+    if (ldBullets.length) htmlBullets = ldBullets;
   }
-  if (bodyText.length < 180 && parsed.paragraphs.length) {
-    bodyText = parsed.paragraphs.slice(0, 14).join('\n\n');
+  if (rawPageText.length < 180 && parsed.paragraphs.length) {
+    rawPageText = parsed.paragraphs.slice(0, 22).join('\n');
   }
-  if (bodyText.length < 220 && mdBody.length > bodyText.length) {
-    bodyText = mdBody.slice(0, 4800);
+  if (rawPageText.length < 220 && mdBody.length > rawPageText.length) {
+    rawPageText = mdBody.slice(0, 8000);
   }
-  if (!bullets.length && mdBody) {
-    bullets = mdBody
+  if (!htmlBullets.length && mdBody) {
+    htmlBullets = mdBody
       .split('\n')
       .filter((l) => /^\s*[-*•]\s+/.test(l))
       .map((l) => l.replace(/^\s*[-*•]\s+/, '').trim());
@@ -710,24 +996,29 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
     }
   }
 
-  const combinedText = `${title}\n${meta['og:description'] || meta.description || ''}\n${bodyText}`;
+  const combinedText = `${title}\n${meta['og:description'] || meta.description || ''}\n${rawPageText}`;
   const detectedLang = detectLanguage(combinedText);
   const salary = extractSalary(combinedText, jobLd?.baseSalary);
   const deadline = extractDeadline(combinedText, jobLd?.validThrough);
   const positions = extractPositions(combinedText);
   const inferred = inferMetadata(combinedText, url, jobLd?.employmentType || '');
-  const { missions, requirements, benefits } = splitBullets(bullets);
+  const cleanLoc = cleanLocationLabel(ldLocation, inferred.locationHint);
+
+  // Editorial cleanup & section extraction (NEVER dumps messy raw page text!)
+  const structured = structureJobContent(rawPageText, htmlBullets, meta['og:description'] || meta.description || '', {
+    title,
+    org: organization,
+    location: cleanLoc,
+    lang: detectedLang,
+  });
 
   if (salary) signals.push('Salary Detected');
   if (deadline) signals.push('Deadline Found');
   if (inferred.visaSponsored) signals.push('Visa Sponsored');
+  if (structured.missions.length) signals.push(`${structured.missions.length} Missions`);
+  if (structured.requirements.length) signals.push(`${structured.requirements.length} Requirements`);
   if (mergedImages.length) signals.push(`${mergedImages.length} Images`);
-
-  let summary = cleanWs(meta['og:description'] || meta.description || '');
-  if (!summary && bodyText) {
-    summary = bodyText.split('\n').find((l) => l.length > 40) || bodyText.slice(0, 260);
-  }
-  if (summary.length > 320) summary = summary.slice(0, 317).trim() + '...';
+  signals.push('Editorial Clean');
 
   const coverCandidate = mergedImages.find((i) => i.role === 'cover') || mergedImages.find((i) => i.role === 'content') || null;
   const logoCandidate = mergedImages.find((i) => i.role === 'logo') || null;
@@ -741,6 +1032,13 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
       .join('')
       .toUpperCase() || 'VG';
 
+  const defaultCompByLang = {
+    ar: inferred.visaSponsored ? 'راتب تنافسي + مرافقة الفيزا' : 'راتب تنافسي حسب الخبرة',
+    fr: inferred.visaSponsored ? 'Package compétitif + Relocation Visa' : 'Salaire compétitif selon profil',
+    es: inferred.visaSponsored ? 'Salario competitivo + Reubicación Visa' : 'Salario competitivo según perfil',
+    en: inferred.visaSponsored ? 'Competitive + Visa Relocation' : 'Competitive (According to profile)',
+  };
+
   return {
     sourceUrl: url,
     host: hostLabel,
@@ -750,7 +1048,7 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
     title,
     organization,
     organizationShort: orgShort.slice(0, 4),
-    location: ldLocation || inferred.locationHint || 'Morocco',
+    location: cleanLoc,
     locationKey: inferred.locationKey,
     contractKey: inferred.contractKey,
     contract: inferred.contractLabel,
@@ -760,14 +1058,15 @@ export async function scrapeUrlDirect(rawUrl, options = {}) {
     sectorGroup: inferred.sectorGroup,
     visaSponsored: inferred.visaSponsored,
     positions,
-    compensation: salary || (inferred.visaSponsored ? 'Competitive + Relocation' : 'Competitive / According to profile'),
+    compensation: salary || defaultCompByLang[detectedLang] || defaultCompByLang.en,
     deadline,
     publishedAt: todayIso(),
-    summary,
-    body: bodyText.slice(0, 5000),
-    missions,
-    requirements,
-    benefits,
+    summary: structured.summary,
+    body: structured.body,
+    missions: structured.missions,
+    requirements: structured.requirements,
+    benefits: structured.benefits,
+    rawScrapedText: rawPageText.slice(0, 8000),
     images: mergedImages.slice(0, 18),
     selectedCover: coverCandidate ? coverCandidate.url : '',
     selectedLogo: logoCandidate ? logoCandidate.url : '',

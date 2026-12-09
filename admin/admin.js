@@ -3,7 +3,7 @@
  * Connects to the Cloudflare Worker backend (live GitHub Pages) OR local studio server.
  */
 
-import { directApi, verifyDirectGitHub, discoverSiteLinksDirect } from './direct-engine.js';
+import { directApi, verifyDirectGitHub, discoverSiteLinksDirect, aiRewriteJobWithGemini } from './direct-engine.js';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {
@@ -14,6 +14,7 @@ const STORAGE = {
   directRepo: 'visago_direct_repo',
   directBranch: 'visago_direct_branch',
   directToken: 'visago_direct_token',
+  geminiKey: 'visago_gemini_api_key',
 };
 
 const VIEW_META = {
@@ -42,6 +43,7 @@ const state = {
 
   // Scraper state
   scraped: null,
+  scrapedAi4Lang: null,
   scrapedCover: '',
   scrapedLogo: '',
 
@@ -482,6 +484,7 @@ async function runScrape(url) {
     });
     const ex = res.extracted;
     state.scraped = ex;
+    state.scrapedAi4Lang = null;
     state.scrapedCover = ex.selectedCover || ex.coverImage || '';
     state.scrapedLogo = ex.selectedLogo || ex.logo || '';
 
@@ -509,10 +512,18 @@ async function runScrape(url) {
     $('sc-body').value = ex.body || '';
     $('sc-missions').value = (ex.missions || []).join('\n');
     $('sc-requirements').value = (ex.requirements || []).join('\n');
+    $('sc-benefits').value = (ex.benefits || []).join('\n');
+    if ($('sc-raw-preview')) $('sc-raw-preview').textContent = ex.rawScrapedText || ex.body || '';
 
     renderScrapedImages();
     $('scrape-result-panel').hidden = false;
-    showToast('Job offer scraped! Review fields below and publish.');
+
+    const geminiKey = localStorage.getItem(STORAGE.geminiKey) || '';
+    if ($('opt-ai-rewrite')?.checked && geminiKey) {
+      await runAiPolishOnScraped();
+    } else {
+      showToast('Job scraped & cleaned into structured sections!');
+    }
   } catch (err) {
     showToast(`Scrape error: ${err.message}`, 4500);
   } finally {
@@ -606,6 +617,58 @@ function renderScrapedImages() {
   });
 }
 
+async function runAiPolishOnScraped() {
+  const key = localStorage.getItem(STORAGE.geminiKey) || '';
+  if (!key) {
+    const entered = prompt('Paste your free Google Gemini API key (from aistudio.google.com/apikey).\nStored ONLY in this browser:');
+    if (!entered || !entered.trim()) return;
+    localStorage.setItem(STORAGE.geminiKey, entered.trim());
+    if ($('opt-ai-rewrite')) $('opt-ai-rewrite').checked = true;
+  }
+  const activeKey = localStorage.getItem(STORAGE.geminiKey);
+  if (!activeKey || !state.scraped) return;
+
+  const btn = $('btn-scrape-ai-polish');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '✨ Rewriting...';
+  }
+  setSyncStatus('AI rewriting cleanly in 4 languages...', true);
+  try {
+    const ai = await aiRewriteJobWithGemini(activeKey, state.scraped);
+    state.scrapedAi4Lang = ai;
+    const lang = state.scraped.detectedLang || 'fr';
+    const pick = (f) => (f && typeof f === 'object' ? f[lang] || f.fr || f.en || f.ar || '' : f || '');
+    const pickArr = (f) => (f && typeof f === 'object' ? f[lang] || f.fr || f.en || f.ar || [] : []);
+
+    if (ai.organization) $('sc-org').value = ai.organization;
+    if (ai.category) $('sc-category').value = ai.category;
+    if (ai.deadline) $('sc-deadline').value = ai.deadline;
+    if (ai.positions) $('sc-positions').value = ai.positions;
+    if (typeof ai.visaSponsored === 'boolean') $('sc-visa').checked = ai.visaSponsored;
+    $('sc-title').value = pick(ai.title) || $('sc-title').value;
+    $('sc-location').value = pick(ai.location) || $('sc-location').value;
+    $('sc-compensation').value = pick(ai.compensation) || $('sc-compensation').value;
+    $('sc-contract').value = pick(ai.contract) || $('sc-contract').value;
+    $('sc-diploma').value = pick(ai.diploma) || $('sc-diploma').value;
+    $('sc-summary').value = pick(ai.summary) || $('sc-summary').value;
+    $('sc-body').value = pick(ai.body) || '';
+    $('sc-missions').value = pickArr(ai.missions).join('\n');
+    $('sc-requirements').value = pickArr(ai.requirements).join('\n');
+    $('sc-benefits').value = pickArr(ai.benefits).join('\n');
+    renderScrapedImages();
+    showToast('✨ AI Pro Rewrite complete in AR, FR, EN & ES!');
+  } catch (err) {
+    showToast(`AI Rewrite error: ${err.message}`, 4500);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '✨ AI Pro Rewrite';
+    }
+    setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+  }
+}
+
 async function buildItemFromScrape() {
   const ex = state.scraped || {};
   const srcLang = ex.detectedLang || 'en';
@@ -629,6 +692,60 @@ async function buildItemFromScrape() {
     }
   }
 
+  // If AI Pro Rewrite already generated clean 4-language structured JSON, use it directly!
+  if (state.scrapedAi4Lang && dest === 'job') {
+    const ai = state.scrapedAi4Lang;
+    const cat = $('sc-category').value || ai.category || 'private';
+    const sectorGroup =
+      cat === 'public' ? 'public' : cat === 'international' ? 'international' : cat === 'internship' ? 'internship' : 'private';
+    return {
+      dest: 'job',
+      item: {
+        id: '',
+        status: 'published',
+        sourceUrl: ex.sourceUrl || '',
+        sourceTag: ex.sourceTag || 'Visago · Verified',
+        category: cat,
+        sectorGroup,
+        organization: $('sc-org').value.trim() || ai.organization || 'Employer',
+        organizationShort: (ex.organizationShort || $('sc-org').value.trim().slice(0, 2) || 'VG').toUpperCase(),
+        brandHue: '#005CE6',
+        image: coverPath || '',
+        logo: logoPath || '',
+        locationKey: ai.locationKey || ex.locationKey || 'casablanca',
+        location: ensureLocalized(ai.location),
+        contractKey: ai.contractKey || ex.contractKey || 'cdi',
+        contract: ensureLocalized(ai.contract),
+        diplomaKey: ai.diplomaKey || ex.diplomaKey || 'bac+3',
+        diploma: ensureLocalized(ai.diploma),
+        positions: Math.max(1, Number($('sc-positions').value) || ai.positions || 1),
+        visaSponsored: $('sc-visa').checked,
+        urgent: $('sc-urgent').checked,
+        featured: $('sc-featured').checked,
+        publishedAt: todayIso(),
+        deadline: $('sc-deadline').value.trim() || ai.deadline || '',
+        compensation: ensureLocalized(ai.compensation),
+        title: ensureLocalized(ai.title),
+        summary: ensureLocalized(ai.summary),
+        body: ensureLocalized(ai.body),
+        missions: ensureLocalizedList(ai.missions),
+        requirements: ensureLocalizedList(ai.requirements),
+        benefits: ensureLocalizedList(ai.benefits),
+        customSections: [],
+        gallery: [],
+        coverTemplate: {
+          preset: $('sc-tpl-preset')?.value || 'inherit',
+          gradient: $('sc-tpl-grad')?.value || 'navy',
+          titleOverride: emptyLocalized(),
+          kicker: emptyLocalized(),
+          showOrg: true,
+          showBrandMark: true,
+          align: 'start',
+        },
+      },
+    };
+  }
+
   const titleText = $('sc-title').value.trim() || 'New Job Offer';
   const locationText = $('sc-location').value.trim() || 'Morocco';
   const compText = $('sc-compensation').value.trim() || 'Competitive';
@@ -638,7 +755,7 @@ async function buildItemFromScrape() {
   const bodyText = $('sc-body').value.trim();
   const missionsArr = $('sc-missions').value.split('\n').map((s) => s.trim()).filter(Boolean);
   const reqsArr = $('sc-requirements').value.split('\n').map((s) => s.trim()).filter(Boolean);
-  const benefitsArr = Array.isArray(ex.benefits) ? ex.benefits : [];
+  const benefitsArr = ($('sc-benefits')?.value || '').split('\n').map((s) => s.trim()).filter(Boolean);
 
   const fields = {
     title: titleText,
@@ -2189,6 +2306,27 @@ function bindEvents() {
     const u = $('scrape-url-input').value.trim();
     if (u) runScrape(u);
   });
+  $('btn-scrape-ai-polish').addEventListener('click', runAiPolishOnScraped);
+  $('btn-set-gemini-key').addEventListener('click', () => {
+    const current = localStorage.getItem(STORAGE.geminiKey) || '';
+    const entered = prompt(
+      'Optional: Paste a free Google Gemini API key (aistudio.google.com/apikey) for 1-click AI Pro Rewriting.\nLeave blank to remove saved key:',
+      current
+    );
+    if (entered === null) return;
+    if (entered.trim()) {
+      localStorage.setItem(STORAGE.geminiKey, entered.trim());
+      if ($('opt-ai-rewrite')) $('opt-ai-rewrite').checked = true;
+      showToast('Gemini API key saved in this browser!');
+    } else {
+      localStorage.removeItem(STORAGE.geminiKey);
+      if ($('opt-ai-rewrite')) $('opt-ai-rewrite').checked = false;
+      showToast('Gemini API key removed.');
+    }
+  });
+  if (localStorage.getItem(STORAGE.geminiKey) && $('opt-ai-rewrite')) {
+    $('opt-ai-rewrite').checked = true;
+  }
 
   // Scraper custom Cover / Logo upload, Library picker, manual URL & live template preview
   $('sc-cover-file').addEventListener('change', async (e) => {

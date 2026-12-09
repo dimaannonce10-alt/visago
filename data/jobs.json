@@ -1,96 +1,497 @@
 {
   "meta": {
     "source": "Visago Career Network",
-    "lastSynced": "2026-12-05",
+    "lastSynced": "2026-12-08",
     "languages": [
       "ar",
       "fr",
       "en",
       "es"
     ],
-    "totalListings": 24
+    "totalListings": 27
   },
   "jobs": [
     {
-      "id": "visago-just-a-moment-950734",
+      "id": "visago-tooling-specialist-033919",
       "status": "published",
-      "sourceUrl": "https://www.emploi.ma/offre-emploi-maroc/dessinateur-projeteur-topographe-casablanca-9483807",
-      "sourceTag": "Visago · emploi.ma",
+      "sourceUrl": "https://jobs.lear.com/job/Tangier-Tooling-Specialist-90000/1464167933/?utm_source=LINKEDIN&utm_medium=referrer",
+      "applyEmail": "",
+      "sourceTag": "Visago · Exclusive",
       "category": "private",
       "sectorGroup": "private",
-      "organization": "Emploi",
-      "organizationShort": "E",
-      "brandHue": "#005CE6",
-      "image": "https://www.emploi.ma/favicon.ico",
-      "logo": "",
-      "locationKey": "casablanca",
+      "organization": "Lear Corporation",
+      "organizationShort": "VG",
+      "brandHue": "#005ce6",
+      "image": "",
+      "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQEGP4u3pivS1A/company-logo_100_100/company-logo_100_100/0/1630533637496/lear_corporation_logo?e=1798070400&v=beta&t=wLeHWdbbG7OaPAwx5YEqdSuaG-vJHrDAa8ZlIiqscOU",
+      "locationKey": "Tangier, Tanger-Tetouan-Al Hoceima, Morocco",
       "location": {
-        "ar": "الدار البيضاء، المغرب",
-        "fr": "Casablanca, Maroc",
-        "en": "Casablanca, Morocco",
-        "es": "Casablanca, Marruecos"
+        "ar": "طنجة، المغرب",
+        "fr": "Tanger, Maroc",
+        "en": "Tangier, Morocco",
+        "es": "Tánger, Marruecos"
       },
       "contractKey": "cdi",
       "contract": {
-        "ar": "CDI / بدوام كامل",
-        "fr": "CDI / Temps Plein",
-        "en": "CDI / Full-Time",
-        "es": "CDI / Tiempo completo"
+        "ar": "دوام كامل (CDI)",
+        "fr": "Temps plein (CDI)",
+        "en": "Full-Time (CDI)",
+        "es": "Tiempo completo (CDI)"
       },
-      "diplomaKey": "bac+3",
+      "diplomaKey": "bac+2",
       "diploma": {
-        "ar": "بكالوريوس +3 / ليسانس / بكالوريوس",
-        "fr": "Bac+3 / Licence / Bachelor",
-        "en": "Bac+3 / Licence / Bachelor",
-        "es": "Bac+3 / Licencia / Licenciatura"
+        "ar": "بكالوريوس +2 / بكالوريوس",
+        "fr": "Bac+2 / Licence",
+        "en": "Bac+2 / Bachelor",
+        "es": "Bachillerato+2 / Licenciatura"
       },
       "positions": 1,
       "visaSponsored": false,
       "urgent": false,
       "featured": false,
-      "publishedAt": "2026-12-05",
+      "publishedAt": "2026-12-08",
       "deadline": "",
       "compensation": {
-        "ar": "تنافسية / حسب الملف الشخصي",
-        "fr": "Compétitif / Selon profil",
-        "en": "Competitive / According to profile",
-        "es": "Competitivo / Según perfil"
+        "ar": "راتب تنافسي حسب الخبرة",
+        "fr": "Salaire compétitif selon profil",
+        "en": "Competitive (According to profile)",
+        "es": "Salario competitivo según perfil"
       },
       "title": {
-        "ar": "لحظة واحدة...",
-        "fr": "Juste un instant...",
-        "en": "Just a moment...",
-        "es": "Sólo un momento..."
+        "ar": "أخصائي قوالب ومعدات صناعية (Tooling Specialist)",
+        "fr": "Spécialiste Outillage Industriel (Tooling Specialist)",
+        "en": "Tooling Specialist — Plastic Injection Molds",
+        "es": "Especialista en Utillaje y Moldes Industriales"
       },
       "summary": {
-        "ar": "يستخدم هذا الموقع خدمة أمنية للحماية من الروبوتات الضارة. يتم عرض هذه الصفحة بينما يتحقق موقع الويب من أنك لست روبوتًا.",
-        "fr": "Ce site Web utilise un service de sécurité pour se protéger contre les robots malveillants. Cette page s'affiche pendant que le site Web vérifie que vous n'êtes pas un robot.",
-        "en": "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
-        "es": "Este sitio web utiliza un servicio de seguridad para protegerse contra bots maliciosos. Esta página se muestra mientras el sitio web verifica que no eres un bot."
+        "ar": "تبحث شركة Lear Corporation بطنجة عن أخصائي قوالب لضمان الصيانة الوقائية والتصحيحية لقوالب الحقن البلاستيكي وضمان استمرارية الإنتاج بأعلى معايير الجودة.",
+        "fr": "Lear Corporation recrute à Tanger un Spécialiste Outillage chargé de la maintenance préventive et corrective des moules d’injection plastique pour garantir la performance de production.",
+        "en": "Lear Corporation in Tangier is hiring a Tooling Specialist to lead preventive and corrective maintenance of plastic injection molds and keep production lines running at peak reliability.",
+        "es": "Lear Corporation en Tánger busca un Especialista en Utillaje para gestionar el mantenimiento preventivo y correctivo de moldes de inyección plástica."
       },
       "body": {
-        "ar": "##www.emploi.ma\n\n## إجراء التحقق الأمني\n\nيستخدم هذا الموقع خدمة أمنية للحماية من الروبوتات الضارة. يتم عرض هذه الصفحة بينما يتحقق موقع الويب من أنك لست روبوتًا.",
-        "fr": "## www.emploi.ma\n\n## Effectuer une vérification de sécurité\n\nCe site Web utilise un service de sécurité pour se protéger contre les robots malveillants. Cette page s'affiche pendant que le site Web vérifie que vous n'êtes pas un robot.",
-        "en": "## www.emploi.ma\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
-        "es": "## www.emploi.ma\n\n## Realizando verificación de seguridad\n\nEste sitio web utiliza un servicio de seguridad para protegerse contra bots maliciosos. Esta página se muestra mientras el sitio web verifica que no eres un bot."
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
       },
       "missions": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
+        "ar": [
+          "تنفيذ ومتابعة برنامج الصيانة الوقائية لقوالب الحقن البلاستيكي.",
+          "إجراء الصيانة التصحيحية والإصلاحات والتعديلات اللازمة لضمان موثوقية القوالب.",
+          "مراقبة حالة وتوفر المعدات والآلات وقطع الغيار الضرورية للإنتاج.",
+          "التنسيق المستمر مع قسم الإنتاج لتقليص فترات التوقف وتحسين الأداء."
+        ],
+        "fr": [
+          "Exécuter et suivre le plan de maintenance préventive des moules d’injection plastique.",
+          "Réaliser la maintenance corrective, le dépannage et les modifications d’outillage.",
+          "Contrôler l’état, la conformité et la disponibilité des moules, machines et pièces de rechange.",
+          "Collaborer étroitement avec la production pour réduire les arrêts et optimiser la qualité."
+        ],
+        "en": [
+          "Execute and monitor the preventive maintenance schedule for plastic injection molds.",
+          "Perform corrective maintenance, troubleshooting, repair, and modifications on tooling.",
+          "Monitor condition, compliance, and availability of molds, machines, and spare parts.",
+          "Coordinate with Production teams to minimize downtime and uphold quality standards."
+        ],
+        "es": [
+          "Ejecutar y supervisar el plan de mantenimiento preventivo de moldes de inyección.",
+          "Realizar mantenimiento correctivo, reparación y ajustes de utillaje.",
+          "Controlar el estado y disponibilidad de herramientas, máquinas y repuestos.",
+          "Coordinar con Producción para reducir paradas y asegurar la calidad."
+        ]
       },
       "requirements": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
+        "ar": [
+          "دبلوم تقني متخصص أو إجازة مهنية في الميكانيك أو الصيانة الصناعية.",
+          "خبرة عملية في صيانة وإصلاح قوالب الحقن البلاستيكي في قطاع السيارات.",
+          "إتقان قراءة المخططات التقنية ومعايير الجودة والسلامة الصناعية."
+        ],
+        "fr": [
+          "Formation Bac+2/Bac+3 en mécanique industrielle, outillage ou maintenance.",
+          "Expérience confirmée en maintenance et réparation de moules d’injection plastique.",
+          "Maîtrise de la lecture de plans techniques et des normes qualité/sécurité automobile."
+        ],
+        "en": [
+          "Technical diploma or degree in Mechanical Engineering, Tooling, or Industrial Maintenance.",
+          "Hands-on experience maintaining and repairing plastic injection molds in automotive manufacturing.",
+          "Strong technical blueprint reading skills and strict adherence to safety and quality standards."
+        ],
+        "es": [
+          "Formación técnica en mecánica industrial, utillaje o mantenimiento.",
+          "Experiencia comprobada en mantenimiento de moldes de inyección plástica.",
+          "Lectura de planos técnicos y cumplimiento de estándares de calidad y seguridad."
+        ]
       },
       "benefits": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
+        "ar": [
+          "عقد CDI قار",
+          "بيئة صناعية دولية",
+          "التكوين والتطور المهني"
+        ],
+        "fr": [
+          "Contrat CDI",
+          "Environnement automobile international",
+          "Formation continue"
+        ],
+        "en": [
+          "Permanent CDI Contract",
+          "Global Automotive Environment",
+          "Career Development"
+        ],
+        "es": [
+          "Contrato indefinido",
+          "Entorno automotriz global",
+          "Desarrollo profesional"
+        ]
+      },
+      "customSections": [],
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "أخصائي الأدوات",
+          "fr": "Spécialiste de l'outillage",
+          "en": "Tooling Specialist",
+          "es": "Especialista en herramientas"
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
+    },
+    {
+      "id": "visago-maintenance-of-welding-cells-422854",
+      "status": "published",
+      "sourceUrl": "https://iacfgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Expleo/job/1835?utm_medium=jobshare",
+      "applyEmail": "",
+      "sourceTag": "Visago · Exclusive",
+      "category": "private",
+      "sectorGroup": "private",
+      "organization": "Expleo Group",
+      "organizationShort": "VG",
+      "brandHue": "#005ce6",
+      "image": "",
+      "logo": "https://media.licdn.com/dms/image/v2/D4E0BAQEd4C24oqWKyQ/company-logo_100_100/B4EZ9Myy55JMAI-/0/1783699812242/expleo_group_logo?e=1798070400&v=beta&t=dIc0dZDDLz0S2GF9XFR3EEgGf-wypdwrxthlTlXJo0s",
+      "locationKey": "Kenitra, Rabat-Salé-Kénitra, Morocco",
+      "location": {
+        "ar": "القنيطرة، المغرب",
+        "fr": "Kénitra, Maroc",
+        "en": "Kénitra, Morocco",
+        "es": "Kenitra, Marruecos"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "ar": "عقد دائم بدوام كامل",
+        "fr": "CDI Temps Plein",
+        "en": "Full-time permanent contract",
+        "es": "Contrato indefinido a tiempo completo"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "ar": "باك+2 / الترخيص",
+        "fr": "Bac+2 / Licence",
+        "en": "Bac+2 / License",
+        "es": "Bac+2 / Licencia"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-07",
+      "deadline": "",
+      "compensation": {
+        "ar": "راتب تنافسي حسب الخبرة",
+        "fr": "Salaire compétitif selon profil",
+        "en": "Competitive (According to profile)",
+        "es": "Salario competitivo según perfil"
+      },
+      "title": {
+        "ar": "تقني/مهندس صيانة خلايا اللحام الروبوتية",
+        "fr": "Technicien / Ingénieur Maintenance Cellules de Soudage",
+        "en": "Robotic Welding Cells Maintenance Specialist",
+        "es": "Especialista en Mantenimiento de Células de Soldadura"
+      },
+      "summary": {
+        "ar": "توظف مجموعة Expleo بالقنيطرة مختصاً في صيانة خلايا اللحام الروبوتية لضمان جاهزية الروبوتات الصناعية وجودة خطوط التجميع.",
+        "fr": "Le Groupe Expleo recrute à Kénitra un spécialiste maintenance cellules de soudage robotisées pour assurer la fiabilité et la performance des lignes industrielles.",
+        "en": "Expleo Group in Kénitra is hiring a Robotic Welding Cells Maintenance Specialist to maintain industrial robots, diagnose faults, and ensure assembly-line reliability.",
+        "es": "Expleo Group en Kenitra busca un Especialista en Mantenimiento de Células de Soldadura Robotizadas para garantizar la fiabilidad de las líneas de producción."
+      },
+      "body": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "missions": {
+        "ar": [
+          "ضمان الصيانة الوقائية والتصحيحية لخلايا اللحام الروبوتية والناقلات الصناعية.",
+          "تشخيص وإصلاح الأعطال الميكانيكية والكهربائية والهوائية والهيدروليكية والآلية.",
+          "ضبط ومراقبة معايير اللحام لضمان جودة التجميع والمشاركة في تشغيل الخطوط الجديدة.",
+          "تحليل أسباب الأعطال وتنفيذ خطط التحسين المستمر لتقليص التوقفات."
+        ],
+        "fr": [
+          "Assurer la maintenance préventive et corrective des cellules de soudage robotisées.",
+          "Diagnostiquer et résoudre les pannes mécaniques, électriques, pneumatiques et automatisées.",
+          "Régler les paramètres de soudage et participer aux démarrages et montées en cadence.",
+          "Analyser les causes racines des pannes et mettre en œuvre des actions d’amélioration continue."
+        ],
+        "en": [
+          "Perform preventive and corrective maintenance on robotic welding cells and conveyors.",
+          "Diagnose and resolve mechanical, electrical, pneumatic, hydraulic, and automation faults.",
+          "Calibrate welding parameters to maintain assembly quality and support line ramp-ups.",
+          "Lead root-cause breakdown analysis and continuous improvement to reduce downtime."
+        ],
+        "es": [
+          "Ejecutar el mantenimiento preventivo y correctivo de células de soldadura robotizadas.",
+          "Diagnosticar y resolver fallos mecánicos, eléctricos, neumáticos y de automatización.",
+          "Ajustar parámetros de soldadura y apoyar arranques de líneas de producción.",
+          "Analizar causas raíz de averías e impulsar la mejora continua."
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "إتقان صيانة الروبوتات الصناعية وأنظمة الأتمتة.",
+          "معرفة قوية بتقنيات اللحام بالمقاومة (Spot Welding) ولحام MIG/MAG.",
+          "احترام صارم لمعايير الجودة والسلامة والبيئة (QSE) وتحديث الوثائق التقنية."
+        ],
+        "fr": [
+          "Maîtrise de la maintenance des robots industriels et systèmes automatisés.",
+          "Solides connaissances en soudage par résistance (points) et soudage MIG/MAG.",
+          "Rigueur documentaire et strict respect des exigences Qualité, Sécurité et Environnement (QSE)."
+        ],
+        "en": [
+          "Proven mastery of industrial robot maintenance and PLC/automation troubleshooting.",
+          "Strong technical knowledge of resistance spot welding and MIG/MAG welding systems.",
+          "Strict adherence to QSE standards and disciplined technical intervention reporting."
+        ],
+        "es": [
+          "Dominio del mantenimiento de robots industriales y sistemas automatizados.",
+          "Conocimientos sólidos en soldadura por puntos y MIG/MAG.",
+          "Cumplimiento riguroso de normas de Calidad, Seguridad y Medio Ambiente (QSE)."
+        ]
+      },
+      "benefits": {
+        "ar": [
+          "مجموعة هندسية دولية",
+          "مشاريع صناعية متطورة",
+          "تطور وظيفي"
+        ],
+        "fr": [
+          "Groupe d’ingénierie international",
+          "Projets industriels à forte valeur",
+          "Évolution de carrière"
+        ],
+        "en": [
+          "Global Engineering Group",
+          "High-Tech Industrial Projects",
+          "Career Growth"
+        ],
+        "es": [
+          "Grupo internacional de ingeniería",
+          "Proyectos industriales avanzados",
+          "Plan de carrera"
+        ]
+      },
+      "customSections": [],
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "صيانة خلايا اللحام",
+          "fr": "Maintenance des cellules de soudage",
+          "en": "Maintenance of welding cells",
+          "es": "Mantenimiento de celdas de soldadura."
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
+    },
+    {
+      "id": "visago-service-supervisor-203805",
+      "status": "published",
+      "sourceUrl": "https://otis.wd504.myworkdayjobs.com/REC_Ext_Gateway/job/Centre-dAffaire-Gueliz-Marrakech/Sr-Assoc--Field-Svc_20166445?source=LinkedIn",
+      "applyEmail": "",
+      "sourceTag": "Visago · Exclusive",
+      "category": "private",
+      "sectorGroup": "private",
+      "organization": "Otis Elevator Co.",
+      "organizationShort": "VG",
+      "brandHue": "#005ce6",
+      "image": "",
+      "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQEJzC_2FYzkrQ/company-logo_100_100/company-logo_100_100/0/1631306556641?e=1798070400&v=beta&t=Px0GbLOQFZpLQI_FR0olGbD9jwOnADwCSIDPj_WCvag",
+      "locationKey": "Marrakesh, Marrakesh-Safi, Morocco",
+      "location": {
+        "ar": "مراكش / أكادير، المغرب",
+        "fr": "Marrakech / Agadir, Maroc",
+        "en": "Marrakech / Agadir, Morocco",
+        "es": "Marrakech / Agadir, Marruecos"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "ar": "عقد دائم بدوام كامل",
+        "fr": "CDI Temps Plein",
+        "en": "Full-time permanent contract",
+        "es": "Contrato indefinido a tiempo completo"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "ar": "باك+2 / رخصة",
+        "fr": "Bac+2 / Licence",
+        "en": "Bac+2 / License",
+        "es": "Bac+2 / Licencia"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-07",
+      "deadline": "",
+      "compensation": {
+        "ar": "راتب تنافسي حسب الخبرة",
+        "fr": "Salaire compétitif selon profil",
+        "en": "Competitive (According to profile)",
+        "es": "Salario competitivo según perfil"
+      },
+      "title": {
+        "ar": "مشرف خدمات الصيانة والعملاء (Service Supervisor)",
+        "fr": "Superviseur Service & Maintenance",
+        "en": "Field Service Supervisor",
+        "es": "Supervisor de Servicio Técnico"
+      },
+      "summary": {
+        "ar": "توظف شركة Otis العالمية في قطاع المصاعد مشرف خدمات بمراكش وأكادير لتأطير فرق الصيانة الميدانية وتطوير محفظة الزبناء.",
+        "fr": "OTIS, leader mondial des ascenseurs, recrute un Superviseur Service basé à Marrakech / Agadir pour encadrer les opérations terrain et développer le portefeuille clients.",
+        "en": "Otis Elevator Co. is hiring a Field Service Supervisor for Marrakech and Agadir to manage key customer accounts, grow maintenance contracts, and lead field technician teams.",
+        "es": "Otis busca un Supervisor de Servicio Técnico en Marrakech y Agadir para liderar equipos de mantenimiento, gestionar clientes clave e impulsar el crecimiento de la cartera."
+      },
+      "body": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "missions": {
+        "ar": [
+          "إدارة العلاقات مع الزبناء الرئيسيين وضمان رضاهم وسرعة معالجة الأعطال والشكايات.",
+          "تطوير محفظة عقود الصيانة وتحديد فرص الإصلاح والتحديث بالتنسيق مع الفريق التجاري.",
+          "إجراء زيارات وتقييمات ميدانية للمواقع لتقديم حلول تقنية مخصصة.",
+          "الإشراف على فرق الصيانة الميدانية وتنظيم التدخلات ومؤشرات الجودة والسلامة."
+        ],
+        "fr": [
+          "Développer et fidéliser la relation avec les clients clés et résoudre rapidement leurs réclamations.",
+          "Développer le portefeuille maintenance et identifier les opportunités de réparations et modernisation.",
+          "Réaliser des visites et audits techniques sur site avec les équipes commerciales.",
+          "Superviser et accompagner les équipes terrain dans le respect absolu des standards sécurité."
+        ],
+        "en": [
+          "Build strong client relationships, conduct regular reviews, and minimize callbacks and downtime.",
+          "Grow the maintenance portfolio and identify repair and modernization opportunities with Sales.",
+          "Conduct on-site technical assessments to propose tailored elevator and escalator solutions.",
+          "Supervise field technicians, monitor service KPIs, and enforce Otis safety standards."
+        ],
+        "es": [
+          "Gestionar clientes clave, realizar seguimientos periódicos y reducir incidencias.",
+          "Impulsar la cartera de mantenimiento y oportunidades de modernización junto a Ventas.",
+          "Realizar visitas y diagnósticos técnicos en instalaciones.",
+          "Supervisar equipos de campo garantizando calidad de servicio y seguridad."
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "تكوين عالٍ (باك+3 إلى باك+5) في الهندسة الكهروميكانيكية أو الصيانة الصناعية.",
+          "خبرة في تدبير فرق الصيانة الميدانية وخدمة الزبناء.",
+          "مهارات قوية في التواصل والتفاوض مع قابلية التنقل بين مراكش وأكادير."
+        ],
+        "fr": [
+          "Formation Bac+3 à Bac+5 en électromécanique, génie industriel ou maintenance.",
+          "Expérience confirmée en supervision d’équipes terrain et gestion de comptes clients.",
+          "Sens commercial, leadership et mobilité sur la zone Marrakech / Agadir."
+        ],
+        "en": [
+          "Bachelor’s or Master’s degree in Electromechanical Engineering or Industrial Maintenance.",
+          "Proven experience supervising field service teams and managing B2B customer accounts.",
+          "Strong communication, commercial mindset, and regional mobility across Marrakech and Agadir."
+        ],
+        "es": [
+          "Titulación en Ingeniería Electromecánica o Mantenimiento Industrial.",
+          "Experiencia supervisando equipos técnicos de campo y gestionando cuentas B2B.",
+          "Capacidad de liderazgo, orientación al cliente y movilidad en Marrakech / Agadir."
+        ]
+      },
+      "benefits": {
+        "ar": [
+          "شركة عالمية رائدة",
+          "تغطية صحية وتقاعد",
+          "فرص ترقي مهني"
+        ],
+        "fr": [
+          "Leader mondial du secteur",
+          "Avantages sociaux & mutuelle",
+          "Évolution interne"
+        ],
+        "en": [
+          "Global Industry Leader",
+          "Comprehensive Benefits",
+          "Leadership Career Path"
+        ],
+        "es": [
+          "Líder mundial del sector",
+          "Beneficios corporativos",
+          "Crecimiento profesional"
+        ]
       },
       "customSections": [],
       "gallery": [],
@@ -115,132 +516,340 @@
       }
     },
     {
-      "id": "visago-ot-equipment-manager-at-apm-te-871828",
+      "id": "visago-responsable-technique-usine-h-015317",
       "status": "published",
-      "sourceUrl": "https://www.linkedin.com/jobs/view/4497239679/",
-      "sourceTag": "Visago · linkedin.com",
-      "category": "tech",
+      "sourceUrl": "https://careers.danone.com/en-global/jobs/responsable-technique-usine-h-f-20133-fr-fr.html?utm_source=linkedin&utm_medium=jobposting",
+      "applyEmail": "",
+      "sourceTag": "Visago · Exclusive",
+      "category": "private",
       "sectorGroup": "private",
-      "organization": "APM",
-      "organizationShort": "L",
-      "brandHue": "#005CE6",
+      "organization": "Danone",
+      "organizationShort": "VG",
+      "brandHue": "#005ce6",
       "image": "",
-      "logo": "assets/uploads/20261204231037-logo.jpg",
-      "locationKey": "tangier",
+      "logo": "https://media.licdn.com/dms/image/v2/D4E0BAQHsN7SvwFC79A/company-logo_100_100/company-logo_100_100/0/1695830358102/danone_logo?e=1798070400&v=beta&t=XTPgUBnhuix6q6UC_CEP19eqMbz5Tuw_CzsxXdRSNBc",
+      "locationKey": "Mechouar Fes Jdid, Fès-Meknès, Morocco",
       "location": {
-        "ar": "طنجة، المغرب",
-        "fr": "Tangier, Morocco",
-        "en": "Tangier, Morocco",
-        "es": "Tánger, Marruecos"
+        "ar": "مكناس / فاس، المغرب",
+        "fr": "Meknès / Fès, Maroc",
+        "en": "Meknès / Fès, Morocco",
+        "es": "Mequinez / Fez, Marruecos"
       },
       "contractKey": "cdi",
       "contract": {
-        "ar": "CDI / بدوام كامل",
-        "fr": "CDI / Full-Time",
-        "en": "CDI / Full-Time",
-        "es": "CDI / Tiempo completo"
+        "ar": "عقد غير محدد المدة (CDI)",
+        "fr": "CDI Temps Plein",
+        "en": "Full-Time (CDI)",
+        "es": "Contrato Indefinido"
       },
       "diplomaKey": "bac+5",
       "diploma": {
-        "ar": "بكالوريا+5 / ماجستير / مهندس",
-        "fr": "Bac+5 / Master / Ingénieur",
-        "en": "Bac+5 / Master / Engineer",
-        "es": "Bac+5 / Máster / Ingeniero"
+        "ar": "باك+3 / إجازة",
+        "fr": "Bac+5 / Licence",
+        "en": "Bac+3 / Bachelor",
+        "es": "Grado / Bac+3"
       },
       "positions": 1,
       "visaSponsored": false,
       "urgent": false,
       "featured": false,
-      "publishedAt": "2026-12-04",
+      "publishedAt": "2026-12-07",
       "deadline": "",
       "compensation": {
-        "ar": "تنافسية / حسب الملف الشخصي",
-        "fr": "Competitive / According to profile",
-        "en": "Competitive / According to profile",
-        "es": "Competitivo / Según perfil"
+        "ar": "راتب تنافسي حسب الخبرة",
+        "fr": "Salaire compétitif selon profil",
+        "en": "Competitive (According to profile)",
+        "es": "Salario competitivo según perfil"
       },
       "title": {
-        "ar": "مدير معدات العمليات التشغيلية بشركة APM Terminals – منطقة طنجة الحضرية | وظائف لينكد إن",
-        "fr": "OT Equipment Manager at APM Terminals — Tangier Metropolitan Area | LinkedIn Jobs",
-        "en": "OT Equipment Manager at APM Terminals — Tangier Metropolitan Area | LinkedIn Jobs",
-        "es": "Responsable de Equipos OT en APM Terminals — Área Metropolitana de Tánger | Empleos en LinkedIn"
+        "ar": "مسؤول تقني للمصنع (Responsable Technique Usine)",
+        "fr": "Responsable Technique Usine",
+        "en": "Plant Technical Manager",
+        "es": "Responsable Técnico de Planta"
       },
       "summary": {
-        "ar": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)",
-        "fr": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)",
-        "en": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)",
-        "es": "[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)"
+        "ar": "تبحث شركة Centrale Danone عن مسؤول تقني لمصنع مكناس لقيادة ميزانية الصيانة والمشاريع الصناعية وتحديث التجهيزات وتأطير الفرق التقنية.",
+        "fr": "Centrale Danone recrute un Responsable Technique Usine pour son site de Meknès afin de piloter la maintenance, le budget investissements et la modernisation industrielle.",
+        "en": "Centrale Danone is hiring a Plant Technical Manager for its Meknès factory to lead maintenance budgets, preventive reliability plans, industrial CAPEX projects, and technical teams.",
+        "es": "Centrale Danone busca un Responsable Técnico de Planta en Mequinez para dirigir el presupuesto de mantenimiento, proyectos de modernización y equipos técnicos."
       },
       "body": {
-        "ar": "APM Terminalsمنطقة طنجة الحضرية\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n* لا ينطبق \n* دوام كامل \n* النقل والخدمات اللوجستية وسلسلة التوريد والتخزين\n\nتزيد الإحالات من فرصك في إجراء المقابلات في APM Terminals بمقدار 2x\n\nانظر من تعرفه\n\n## وظائف مماثلة\n\n* مدير أنظمة OT\n\n### مدير أنظمة التكنولوجيا التشغيلية\n\n#### محطات APM\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أيام   \n* مشرف صيانة\n\n### مشرف صيانة\n\n#### يازاكي المغرب\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 11 ساعة   \n* قائد الصيانة\n\n### قائد الصيانة\n\n#### أبتيف\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوعين   \n* مشرف صيانة\n\n### مشرف صيانة\n\n#### شركة لير\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوعين   \n* مشرفو الخدمة (M / F) OTIS MAROC\n\n### مشرفو الخدمة (رجال / رجال) أوتيس المغرب\n\n#### شركة اوتيس للمصاعد\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أشهر   \n* مديرو مشاريع المعدات الجديدة (M / F) أوتيس المغرب\n\n### مديرو مشاريع المعدات الجديدة (M/F) أوتيس المغرب\n\n#### شركة اوتيس للمصاعد\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أشهر   \n* مهندس صيانة\n\n### مهندس صيانة\n\n#### أبتيف\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* مدير البنية التحتية لتكنولوجيا المعلومات\n\n### مدير البنية التحتية لتكنولوجيا المعلومات\n\n#### ايه بي مولر - ميرسك\n\nمنطقة طنجة الحضرية\n\nمنذ يومين   \n* محلل الصيانة\n\n### محلل الصيانة\n\n#### ايه بي مولر - ميرسك\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* مشرف هندسة\n\n### مشرف هندسة\n\n#### اتصال TE\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ شهر واحد   \n* فني صيانة\n\n### فني صيانة\n\n#### فاليو\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوعين   \n* فريق النشر السريع BIM - أخصائي موثوقية AM\n\n### فريق النشر السريع BIM - متخصص في موثوقية AM\n\n#### محطات APM\n\nمنطقة طنجة الحضرية\n\nمنذ أسبوع واحد   \n* مهندس صيانة\n\n### مهندس صيانة\n\n#### التنقل\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ يومين   \n* مدير إطلاق المشروع\n\n### مدير إطلاق المشروع\n\n#### اتصال TE\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ شهر واحد   \n* سيد القطر\n\n### سيد الساحبة\n\n#### سفيتزر\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أيام   \n* فني صيانة\n\n### فني صيانة\n\n#### إجمالي الطاقات\n\nمنطقة طنجة الحضرية\n\nمنذ 7 ساعات   \n* رئيس مركز الزيارة الفنية – طنجة\n\n### رئيس مركز الزيارة الفنية – طنجة\n\n#### اس جي اس\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 4 أسابيع   \n* مهندس رئيسي – الدرجة الأولى\n\n### كبير المهندسين - الدرجة الأولى\n\n#### سفيتزر\n\nمنطقة طنجة الحضرية\n\nمنذ أسبوع واحد   \n* مهندس إنتاج\n\n### مهندس إنتاج\n\n#### ORAU A.Ş.\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 3 أيام   \n* قائد هندسة التصنيع\n\n### قائد هندسة التصنيع\n\n#### التنقل\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 4 أيام   \n* مدير سلسلة التوريد\n\n### مدير سلسلة التوريد\n\n#### جينثيرم\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* منسق العمليات\n\n### منسق العمليات\n\n#### اس جي اس\n\nمنطقة طنجة الحضرية\n\nمنذ شهرين   \n* قائد المشتريات والمرافق\n\n### قائد المشتريات والمرافق\n\n#### مجموعة إكسبليو\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ يوم واحد   \n*مهندس عمليات\n\n### مهندس العمليات\n\n#### فيرجينت\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ أسبوع واحد   \n* مدير أعمال (M/F)\n\n### مدير أعمال (رجال/نساء)\n\n#### مجموعة برتراندت\n\nطنجة، طنجة تطوان الحسيمة، المغرب\n\nمنذ 8 أشهر   \n* مشرفو المرافق الجدد (M / F) OTIS MAROC\n\n### مشرفو المرافق الجدد (رجال/نساء) أوتيس المغرب\n\n#### شركة اوتيس للمصاعد\n\nمنطقة طنجة الحضرية\n\nمنذ 3 أشهر   \n* مشرف التخطيط\n\n### مشرف التخطيط\n\n#### ايه بي مولر - ميرسك\n\nمنطقة طنجة الحضرية\n\nمنذ 4 أيام\n\n## شاهد الناس أيضا\n\n## اكتشف أهم المحتوى على LinkedIn\n\nابحث عن المشاركات والرؤى المنسقة للمواضيع ذات الصلة، كل ذلك في مكان واحد.\n\nعرض المحتوى الأعلى",
-        "fr": "APM TerminalsTangier Metropolitan Area\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n*    Not Applicable \n*    Full-time \n*    Transportation, Logistics, Supply Chain and Storage \n\nReferrals increase your chances of interviewing at APM Terminals by 2x\n\nSee who you know\n\n## Similar jobs\n\n*   OT Systems Manager\n\n### OT Systems Manager\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n3 days ago   \n*   Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Yazaki Morocco\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n11 hours ago   \n*   Maintenance Leader\n\n### Maintenance Leader\n\n#### Aptiv\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n*   Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Lear Corporation\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n*   SUPERVISEURS SERVICE (H/F) OTIS MAROC\n\n### SUPERVISEURS SERVICE (H/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n*   NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n### NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n*   Maintenance Engineer\n\n### Maintenance Engineer\n\n#### Aptiv\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   IT Infrastructure Manager\n\n### IT Infrastructure Manager\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n2 days ago   \n*   Maintenance Analyst\n\n### Maintenance Analyst\n\n#### A.P. Moller - Maersk\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   Supervisor Engineering\n\n### Supervisor Engineering\n\n#### TE Connectivity\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n*   Maintenance Technician\n\n### Maintenance Technician\n\n#### Valeo\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n*   BIM Rapid Deployment Team - AM Reliability Specialist\n\n### BIM Rapid Deployment Team - AM Reliability Specialist\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n1 week ago   \n*   Maintenance Engineer\n\n### Maintenance Engineer\n\n#### OPmobility\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n2 days ago   \n*   Project Launch Manager\n\n### Project Launch Manager\n\n#### TE Connectivity\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n*   Tug Master\n\n### Tug Master\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n3 days ago   \n*   TECHNICIEN MAINTENANCE\n\n### TECHNICIEN MAINTENANCE\n\n#### TotalEnergies\n\nTangier Metropolitan Area\n\n7 hours ago   \n*   Chef de centre de visite technique – Tanger\n\n### Chef de centre de visite technique – Tanger\n\n#### SGS\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n4 weeks ago   \n*   Chief Engineer – 1st Class\n\n### Chief Engineer – 1st Class\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n1 week ago   \n*   Production Engineer\n\n### Production Engineer\n\n#### ORAU A.Ş.\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n3 days ago   \n*   Manufacturing Engineering Lead\n\n### Manufacturing Engineering Lead\n\n#### OPmobility\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n4 days ago   \n*   Supply Chain Manager\n\n### Supply Chain Manager\n\n#### Gentherm\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   Operations Coordinator\n\n### Operations Coordinator\n\n#### SGS\n\nTangier Metropolitan Area\n\n2 months ago   \n*   Procurement & Facilities Lead\n\n### Procurement & Facilities Lead\n\n#### Expleo Group\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 day ago   \n*   Process Engineer\n\n### Process Engineer\n\n#### Versigent\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n*   Chargé(e) d’affaires (H/F)\n\n### Chargé(e) d’affaires (H/F)\n\n#### Bertrandt Group\n\nTangier, Tanger-Tetouan-Al Hoceima, Morocco\n\n8 months ago   \n*   SUPERVISEURS NOUVELLE INSTALLATION (H/F) OTIS MAROC\n\n### SUPERVISEURS NOUVELLE INSTALLATION (H/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n*   Planning Supervisor\n\n### Planning Supervisor\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n4 days ago   \n\n## People also viewed\n\n## Explore top content on LinkedIn\n\nFind curated posts and insights for relevant topics all in one place.\n\nView top content",
-        "en": "APM TerminalsTangier Metropolitan Area\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n* Not Applicable \n* Full-time \n* Transportation, Logistics, Supply Chain and Storage\n\nReferrals increase your chances of interviewing at APM Terminals by 2x\n\nSee who you know\n\n## Similar jobs\n\n*OT Systems Manager\n\n### OT Systems Manager\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n3 days ago   \n* Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Yazaki Morocco\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n11 hours ago   \n* Maintenance Leader\n\n### Maintenance Leader\n\n#### Aptiv\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n* Maintenance Supervisor\n\n### Maintenance Supervisor\n\n#### Lear Corporation\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n* SERVICE SUPERVISORS (M/F) OTIS MAROC\n\n### SERVICE SUPERVISORS (M/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n* NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n### NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n* Maintenance Engineer\n\n### Maintenance Engineer\n\n#### Aptiv\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* IT Infrastructure Manager\n\n### IT Infrastructure Manager\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n2 days ago   \n* Maintenance Analyst\n\n### Maintenance Analyst\n\n#### A.P. Moller - Maersk\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* Supervisor Engineering\n\n### Supervisor Engineering\n\n#### TE Connectivity\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n* Maintenance Technician\n\n### Maintenance Technician\n\n#### Valeo\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 weeks ago   \n* BIM Rapid Deployment Team - AM Reliability Specialist\n\n### BIM Rapid Deployment Team - AM Reliability Specialist\n\n#### APM Terminals\n\nTangier Metropolitan Area\n\n1 week ago   \n* Maintenance Engineer\n\n### Maintenance Engineer\n\n#### OPmobility\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n2 days ago   \n* Project Launch Manager\n\n### Project Launch Manager\n\n#### TE Connectivity\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 month ago   \n*Tug Master\n\n### Tug Master\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n3 days ago   \n* MAINTENANCE TECHNICIAN\n\n### MAINTENANCE TECHNICIAN\n\n#### TotalEnergies\n\nTangier Metropolitan Area\n\n7 hours ago   \n* Head of technical visit center – Tangier\n\n### Head of technical visit center – Tangier\n\n#### SGS\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n4 weeks ago   \n* Chief Engineer – 1st Class\n\n### Chief Engineer – 1st Class\n\n#### Svitzer\n\nTangier Metropolitan Area\n\n1 week ago   \n* Production Engineer\n\n### Production Engineer\n\n#### ORAU A.Ş.\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n3 days ago   \n* Manufacturing Engineering Lead\n\n### Manufacturing Engineering Lead\n\n#### OPmobility\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n4 days ago   \n*Supply Chain Manager\n\n### Supply Chain Manager\n\n#### Gentherm\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* Operations Coordinator\n\n### Operations Coordinator\n\n#### SGS\n\nTangier Metropolitan Area\n\n2 months ago   \n* Procurement & Facilities Lead\n\n### Procurement & Facilities Lead\n\n#### Expleo Group\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 day ago   \n*Process Engineer\n\n### Process Engineer\n\n#### Versigent\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n1 week ago   \n* Business manager (M/F)\n\n### Business manager (M/F)\n\n#### Bertrandt Group\n\nTangier, Tangier-Tetouan-Al Hoceima, Morocco\n\n8 months ago   \n* NEW FACILITY SUPERVISORS (M/F) OTIS MAROC\n\n### NEW FACILITY SUPERVISORS (M/F) OTIS MAROC\n\n#### Otis Elevator Co.\n\nTangier Metropolitan Area\n\n3 months ago   \n* Planning Supervisor\n\n### Planning Supervisor\n\n#### A.P. Moller - Maersk\n\nTangier Metropolitan Area\n\n4 days ago\n\n## People also viewed\n\n## Explore top content on LinkedIn\n\nFind curated posts and insights for relevant topics all in one place.\n\nView top content",
-        "es": "APM TerminalsÁrea Metropolitana de Tánger\n\n[](https://nl.linkedin.com/company/apm-terminals?trk=public_jobs_topcard_logo)\n\n* No Aplica \n* Tiempo completo \n* Transporte, Logística, Cadena de Suministro y Almacenamiento\n\nLas referencias aumentan al doble sus posibilidades de entrevistar en APM Terminals\n\nver a quien conoces\n\n## Trabajos similares\n\n*Gerente de Sistemas OT\n\n### Gerente de sistemas OT\n\n#### Terminales APM\n\nÁrea Metropolitana de Tánger\n\nHace 3 días   \n*Supervisor de mantenimiento\n\n### Supervisor de mantenimiento\n\n#### Yazaki Marruecos\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 11 horas   \n*Líder de mantenimiento\n\n### Líder de mantenimiento\n\n#### Apto\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 2 semanas   \n*Supervisor de mantenimiento\n\n### Supervisor de mantenimiento\n\n#### Corporación Lear\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 2 semanas   \n* SUPERVISORES DE SERVICIO (H/M) OTIS MAROC\n\n### SUPERVISORES DE SERVICIO (H/M) OTIS MAROC\n\n#### Otis ascensor Co.\n\nÁrea Metropolitana de Tánger\n\nhace 3 meses   \n* DIRECTORES DE PROYECTO DE EQUIPOS NUEVOS (M/F) OTIS MARRUECOS\n\n### DIRECTORES DE PROYECTO DE EQUIPOS NUEVOS (H/M) OTIS MARRUECOS\n\n#### Otis ascensor Co.\n\nÁrea Metropolitana de Tánger\n\nhace 3 meses   \n*Ingeniero de mantenimiento\n\n### Ingeniero de mantenimiento\n\n#### Apto\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Gerente de Infraestructura TI\n\n### Gerente de Infraestructura TI\n\n#### AP Moller - Maersk\n\nÁrea Metropolitana de Tánger\n\nHace 2 días   \n* Analista de Mantenimiento\n\n### Analista de mantenimiento\n\n#### AP Moller - Maersk\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Supervisor de Ingeniería\n\n### Supervisor de Ingeniería\n\n#### Conectividad TE\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 1 mes   \n*Técnico de mantenimiento\n\n### Técnico de mantenimiento\n\n#### Valeo\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 2 semanas   \n* Equipo de implementación rápida BIM - Especialista en confiabilidad AM\n\n### Equipo de implementación rápida de BIM - Especialista en confiabilidad AM\n\n#### Terminales APM\n\nÁrea Metropolitana de Tánger\n\nHace 1 semana   \n*Ingeniero de mantenimiento\n\n### Ingeniero de mantenimiento\n\n#### OPmovilidad\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 2 días   \n* Responsable de Lanzamiento de Proyectos\n\n### Gerente de lanzamiento de proyectos\n\n#### Conectividad TE\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 1 mes   \n* Maestro remolcador\n\n### Maestro remolcador\n\n#### Suiza\n\nÁrea Metropolitana de Tánger\n\nHace 3 días   \n*TÉCNICO DE MANTENIMIENTO\n\n### TÉCNICO DE MANTENIMIENTO\n\n#### Energías Totales\n\nÁrea Metropolitana de Tánger\n\nhace 7 horas   \n* Responsable del centro de visitas técnicas – Tánger\n\n### Responsable del centro de visitas técnicas – Tánger\n\n#### SGS\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 4 semanas   \n* Ingeniero Jefe - 1ra Clase\n\n### Ingeniero jefe - 1.ª clase\n\n#### Suiza\n\nÁrea Metropolitana de Tánger\n\nHace 1 semana   \n*Ingeniero de producción\n\n### Ingeniero de producción\n\n#### ORAU A.Ş.\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 3 días   \n* Líder de Ingeniería de Manufactura\n\n### Líder de ingeniería de fabricación\n\n#### OPmovilidad\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 4 días   \n*Gerente de Cadena de Suministro\n\n### Gerente de cadena de suministro\n\n#### Gentherm\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Coordinador de Operaciones\n\n### Coordinador de Operaciones\n\n#### SGS\n\nÁrea Metropolitana de Tánger\n\nhace 2 meses   \n* Líder de Adquisiciones e Instalaciones\n\n### Líder de adquisiciones e instalaciones\n\n#### Grupo Expleo\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 día   \n*Ingeniero de Procesos\n\n### Ingeniero de procesos\n\n#### Versigente\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nHace 1 semana   \n* Gerente de Negocios (H/M)\n\n### Gerente comercial (H/M)\n\n#### Grupo Bertrandt\n\nTánger, Tánger-Tetuán-Alhucemas, Marruecos\n\nhace 8 meses   \n* NUEVOS SUPERVISORES DE INSTALACIONES (M/F) OTIS MAROC\n\n### NUEVOS SUPERVISORES DE INSTALACIONES (H/M) OTIS MAROC\n\n#### Otis ascensor Co.\n\nÁrea Metropolitana de Tánger\n\nhace 3 meses   \n*Supervisor de Planificación\n\n### Supervisor de planificación\n\n#### AP Moller - Maersk\n\nÁrea Metropolitana de Tánger\n\nHace 4 días\n\n## La gente también vio\n\n## Explora el contenido principal en LinkedIn\n\nEncuentre publicaciones seleccionadas e información valiosa sobre temas relevantes, todo en un solo lugar.\n\nVer contenido principal"
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
       },
       "missions": {
         "ar": [
-          "غير قابل للتطبيق",
-          "النقل والخدمات اللوجستية وسلسلة التوريد والتخزين",
-          "مدير أنظمة OT",
-          "مشرف صيانة",
-          "قائد الصيانة",
-          "مشرف صيانة",
-          "مشرفو الخدمة (M / F) OTIS MAROC",
-          "مديرو مشاريع المعدات الجديدة (M / F) أوتيس المغرب"
+          "تحديد حاجيات الاستثمار السنوي وإعداد وتدبير الميزانية السنوية للصيانة والمخطط التوجيهي للمصنع.",
+          "تخطيط وتنفيذ برامج الصيانة الوقائية لتقليص فترات توقف الآلات وتحسين المردودية.",
+          "المشاركة في تصميم وتحديث التجهيزات الجديدة وتتبع أداء المزودين ودفاتر التحملات.",
+          "تكوين وتأطير الفريق التقني وقيادة مشاريع تحسين العمليات وفق أهداف الجودة والإنتاجية."
         ],
         "fr": [
-          "Not Applicable",
-          "Transportation, Logistics, Supply Chain and Storage",
-          "OT Systems Manager",
-          "Maintenance Supervisor",
-          "Maintenance Leader",
-          "Maintenance Supervisor",
-          "SUPERVISEURS SERVICE (H/F) OTIS MAROC",
-          "NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO"
+          "Définir les besoins d’investissements annuels, piloter le budget maintenance et le schéma directeur usine.",
+          "Planifier l’entretien préventif des équipements pour minimiser les temps d’arrêt machine.",
+          "Superviser les nouveaux projets industriels, cahiers des charges et prestataires techniques.",
+          "Former et animer l’équipe technique autour des objectifs qualité, sécurité et productivité."
         ],
         "en": [
-          "Not Applicable",
-          "Transportation, Logistics, Supply Chain and Storage",
-          "OT Systems Manager",
-          "Maintenance Supervisor",
-          "Maintenance Leader",
-          "Maintenance Supervisor",
-          "SERVICE SUPERVISORS (M/F) OTIS MAROC",
-          "NEW EQUIPMENT PROJECT MANAGERS (M/F) OTIS MORROCCO"
+          "Define annual industrial CAPEX needs, manage the maintenance budget, and contribute to the plant master plan.",
+          "Plan and coordinate preventive maintenance programs to minimize machine downtime.",
+          "Oversee new equipment design, modernization projects, technical RFPs, and external contractors.",
+          "Coach and lead the technical team on process improvement, quality, and productivity KPIs."
         ],
         "es": [
-          "No aplicable",
-          "Transporte, Logística, Cadena de Suministro y Almacenamiento",
-          "Gerente de Sistemas OT",
-          "supervisor de mantenimiento",
-          "Líder de Mantenimiento",
-          "supervisor de mantenimiento",
-          "SUPERVISORES DE SERVICIO (H/M) OTIS MAROC",
-          "DIRECTORES DE PROYECTO DE EQUIPOS NUEVOS (H/M) OTIS MARRUECOS"
+          "Definir necesidades de inversión anual, gestionar el presupuesto de mantenimiento y el plan director.",
+          "Planificar el mantenimiento preventivo para minimizar los tiempos de parada.",
+          "Supervisar proyectos de modernización, pliegos técnicos y contratistas.",
+          "Formar y liderar al equipo técnico en mejora de procesos, calidad y productividad."
         ]
       },
       "requirements": {
         "ar": [
-          "سيد الساحبة"
+          "مهندس دولة (باك+5) في الهندسة الصناعية أو الكهروميكانيكية أو الميكانيكية.",
+          "خبرة مؤكدة في تدبير الصيانة الصناعية والمشاريع داخل مصانع الصناعات الغذائية أو الإنتاجية.",
+          "قدرة عالية على قيادة الفرق وإدارة الميزانيات ومنهجيات التحسين المستمر."
         ],
         "fr": [
-          "Tug Master"
+          "Diplôme d’Ingénieur (Bac+5) en génie industriel, électromécanique ou maintenance.",
+          "Expérience significative en gestion technique et maintenance en milieu industriel/agroalimentaire.",
+          "Leadership confirmé, gestion budgétaire et maîtrise de l’amélioration continue."
         ],
         "en": [
-          "Tug Master"
+          "Engineering degree (Bac+5 / Master’s) in Industrial, Electromechanical, or Mechanical Engineering.",
+          "Proven track record leading plant maintenance and engineering projects in FMCG or manufacturing.",
+          "Strong team leadership, budget ownership, and continuous-improvement methodology expertise."
         ],
         "es": [
-          "Maestro remolcador"
+          "Ingeniería (Bac+5 / Máster) en Ingeniería Industrial o Electromecánica.",
+          "Experiencia sólida en mantenimiento industrial y proyectos en entorno fabril/alimentario.",
+          "Liderazgo de equipos, control presupuestario y mejora continua."
         ]
       },
       "benefits": {
-        "ar": [],
-        "fr": [],
-        "en": [],
-        "es": []
+        "ar": [
+          "مجموعة دولية كبرى",
+          "حزمة تعويضات محفزة",
+          "مسار قيادي وتطويري"
+        ],
+        "fr": [
+          "Grand groupe international",
+          "Package salarial attractif",
+          "Parcours carrière sur mesure"
+        ],
+        "en": [
+          "Global FMCG Leader",
+          "Competitive Executive Package",
+          "Tailored Career Growth"
+        ],
+        "es": [
+          "Multinacional líder",
+          "Paquete salarial competitivo",
+          "Plan de carrera"
+        ]
       },
       "customSections": [],
-      "gallery": []
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "Responsable Technique Usine (H/F)",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
+    },
+    {
+      "id": "visago-maintenance-leader-349003",
+      "status": "published",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/MAR-Morocco-2/Maintenance-Leader_J000706126/apply?AdCode=LINKEDIN13",
+      "applyEmail": "",
+      "sourceTag": "Visago · Exclusive",
+      "category": "private",
+      "sectorGroup": "private",
+      "organization": "Aptiv",
+      "organizationShort": "VG",
+      "brandHue": "#005ce6",
+      "image": "",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdVclftMmYuuHl94KfPueJFcsSKSCX6gcK_TU4eSWVOdoI6BzXpaLjDJo4&s=10",
+      "locationKey": "Tangier, Tanger-Tetouan-Al Hoceima, Morocco",
+      "location": {
+        "ar": "طنجة، المغرب",
+        "fr": "Tanger, Maroc",
+        "en": "Tangier, Morocco",
+        "es": "Tánger, Marruecos"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "ar": "دوام كامل (CDI)",
+        "fr": "Temps plein (CDI)",
+        "en": "Full-Time (CDI)",
+        "es": "Tiempo completo (CDI)"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "ar": "بكالوريوس +2 / بكالوريوس",
+        "fr": "Bac+2 / Licence",
+        "en": "Bac+2 / Bachelor",
+        "es": "Bachillerato+2 / Licenciatura"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-07",
+      "deadline": "",
+      "compensation": {
+        "ar": "راتب تنافسي حسب الخبرة",
+        "fr": "Salaire compétitif selon profil",
+        "en": "Competitive (According to profile)",
+        "es": "Salario competitivo según perfil"
+      },
+      "title": {
+        "ar": "قائد فريق الصيانة الصناعية (Maintenance Leader)",
+        "fr": "Chef d’Équipe Maintenance Industrielle (Maintenance Leader)",
+        "en": "Maintenance Leader — Production Equipment",
+        "es": "Líder de Mantenimiento Industrial"
+      },
+      "summary": {
+        "ar": "توظف شركة Aptiv بطنجة قائد صيانة للإشراف على صيانة معدات الإنتاج، تحسين مؤشرات الأداء (OEE/MTBF/MTTR)، وقيادة مبادرات TPM و Lean.",
+        "fr": "Aptiv recrute à Tanger un Maintenance Leader pour coordonner la maintenance des équipements de production, optimiser les indicateurs OEE/MTBF/MTTR et piloter le TPM/Lean.",
+        "en": "Aptiv in Tangier is hiring a Maintenance Leader to coordinate preventive and corrective maintenance, improve OEE/MTBF/MTTR indicators, and drive TPM and Lean manufacturing.",
+        "es": "Aptiv en Tánger busca un Líder de Mantenimiento para coordinar el mantenimiento preventivo/correctivo, optimizar OEE/MTBF/MTTR e impulsar iniciativas TPM y Lean."
+      },
+      "body": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "missions": {
+        "ar": [
+          "تنسيق وتأطير فريق الصيانة وتنظيم عمليات الصيانة الوقائية والتصحيحية لآلات الإنتاج.",
+          "تشخيص الأعطال وتحليل أسبابها الجذرية لتحسين مؤشرات OEE و MTBF و MTTR.",
+          "صيانة وتطوير المعدات الكهربائية والميكانيكية والآلية (آلات الحقن، مكابس التجميع، إلخ) ومتابعة نظام CMMS.",
+          "المساهمة في مشاريع TPM و Lean والامتثال الصارم لمعايير السلامة وإجراءات LOTO."
+        ],
+        "fr": [
+          "Coordonner et encadrer l’équipe maintenance pour les interventions préventives et correctives.",
+          "Piloter le diagnostic des pannes, l’analyse des causes racines et les KPI (OEE, MTBF, MTTR).",
+          "Assurer la fiabilité des équipements automatisés (presses, machines d’injection) et le suivi GMAO/CMMS.",
+          "Contribuer aux chantiers TPM/Lean et faire respecter les normes sécurité et procédures LOTO."
+        ],
+        "en": [
+          "Coordinate and supervise maintenance technicians across preventive and corrective production schedules.",
+          "Lead troubleshooting, root-cause analysis, and KPI optimization (OEE, MTBF, MTTR, downtime).",
+          "Maintain electrical, mechanical, hydraulic, and automated machinery (injection & crimping presses) with CMMS tracking.",
+          "Drive TPM and Lean continuous improvement while enforcing safety and LOTO compliance."
+        ],
+        "es": [
+          "Coordinar al equipo de mantenimiento preventivo y correctivo en planta.",
+          "Liderar análisis de causa raíz y mejora de indicadores OEE, MTBF y MTTR.",
+          "Mantener maquinaria eléctrica, mecánica y automatizada con seguimiento en CMMS/GMAO.",
+          "Impulsar TPM/Lean y garantizar el cumplimiento de seguridad y LOTO."
+        ]
+      },
+      "requirements": {
+        "ar": [
+          "تكوين تقني عالٍ أو هندسة في الصيانة الصناعية أو الكهروميكانيك أو الأتمتة.",
+          "خبرة عملية في قيادة فرق الصيانة داخل قطاع صناعة السيارات واستخدام أنظمة GMAO/CMMS.",
+          "إتقان منهجيات TPM و Lean ومعايير السلامة الصناعية LOTO."
+        ],
+        "fr": [
+          "Formation Bac+3 à Bac+5 en maintenance industrielle, électromécanique ou automatisme.",
+          "Expérience confirmée en encadrement maintenance automobile et gestion GMAO/CMMS.",
+          "Maîtrise des outils TPM, Lean Manufacturing et des procédures de consignation LOTO."
+        ],
+        "en": [
+          "Degree in Industrial Maintenance, Electromechanical Engineering, or Automation.",
+          "Proven experience leading maintenance teams in automotive manufacturing with CMMS tools.",
+          "Strong command of TPM, Lean principles, root-cause analysis, and LOTO safety standards."
+        ],
+        "es": [
+          "Formación superior en Mantenimiento Industrial, Electromecánica o Automatización.",
+          "Experiencia liderando equipos de mantenimiento en automoción y gestión CMMS.",
+          "Dominio de TPM, Lean Manufacturing y procedimientos de seguridad LOTO."
+        ]
+      },
+      "benefits": {
+        "ar": [
+          "شركة سيارات عالمية",
+          "نظام تدريب وتطوير",
+          "بيئة عمل احترافية"
+        ],
+        "fr": [
+          "Équipementier automobile mondial",
+          "Formation technique continue",
+          "Avantages sociaux"
+        ],
+        "en": [
+          "Global Automotive Tech Leader",
+          "Technical Training Programs",
+          "Competitive Benefits"
+        ],
+        "es": [
+          "Líder global en automoción",
+          "Formación continua",
+          "Beneficios competitivos"
+        ]
+      },
+      "customSections": [],
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "قائد الصيانة",
+          "fr": "Responsable maintenance",
+          "en": "Maintenance Leader",
+          "es": "Líder de Mantenimiento"
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
     },
     {
       "id": "visago-msps-sante-2026",

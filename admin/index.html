@@ -346,6 +346,11 @@
                   <option value="scholarship">Scholarship</option>
                 </select>
               </div>
+              <label class="check-chip" title="Uses your optional free Gemini API key to rewrite every scraped job cleanly in AR/FR/EN/ES">
+                <input type="checkbox" id="opt-ai-rewrite" />
+                <span>✨ AI Pro Rewrite (Gemini)</span>
+              </label>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-set-gemini-key">🔑 Set Free Gemini Key</button>
             </div>
           </div>
 
@@ -361,6 +366,7 @@
                     <p class="muted" id="scrape-source-meta"></p>
                   </div>
                   <div class="btn-row">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-scrape-ai-polish">✨ AI Pro Rewrite</button>
                     <button type="button" class="btn btn-outline" id="btn-scrape-to-builder">Customize in Post Builder</button>
                     <button type="button" class="btn btn-primary" id="btn-scrape-publish">Publish Live to Site</button>
                   </div>
@@ -443,25 +449,34 @@
                 </div>
 
                 <label class="field" style="margin-top: 14px;">
-                  <span>Short Summary (shown on job card)</span>
-                  <textarea id="sc-summary" class="textarea" rows="3"></textarea>
+                  <span>Executive Summary (1–2 crisp sentences shown on job card)</span>
+                  <textarea id="sc-summary" class="textarea" rows="2"></textarea>
                 </label>
 
                 <label class="field" style="margin-top: 12px;">
-                  <span>Full Description (supports ## headings, **bold**, - bullets)</span>
-                  <textarea id="sc-body" class="textarea" rows="7"></textarea>
+                  <span>Concise Role Overview (optional short intro — boilerplate &amp; UI junk automatically stripped)</span>
+                  <textarea id="sc-body" class="textarea" rows="4" placeholder="Clean 1-2 paragraph role overview (leave blank if Missions & Requirements cover everything)"></textarea>
                 </label>
 
-                <div class="form-grid-2" style="margin-top: 12px;">
+                <div class="form-grid-3" style="margin-top: 12px;">
                   <label class="field">
-                    <span>Missions / Responsibilities (1 per line)</span>
-                    <textarea id="sc-missions" class="textarea" rows="4"></textarea>
+                    <span>Key Missions (1 per line)</span>
+                    <textarea id="sc-missions" class="textarea" rows="5"></textarea>
                   </label>
                   <label class="field">
                     <span>Requirements / Profile (1 per line)</span>
-                    <textarea id="sc-requirements" class="textarea" rows="4"></textarea>
+                    <textarea id="sc-requirements" class="textarea" rows="5"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>Benefits / Perks (1 per line)</span>
+                    <textarea id="sc-benefits" class="textarea" rows="5"></textarea>
                   </label>
                 </div>
+
+                <details class="setup-accordion" style="margin-top: 12px;">
+                  <summary>Inspect raw scraped page text (reference only — NOT published to your site)</summary>
+                  <pre id="sc-raw-preview" style="margin:8px 0 0; max-height:200px; overflow:auto; white-space:pre-wrap; font-size:11.5px; color:var(--ink-muted);"></pre>
+                </details>
               </div>
 
               <!-- Scraped & Custom Images Selector -->
