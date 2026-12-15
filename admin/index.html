@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin.css?v=20261209-8" />
+  <link rel="stylesheet" href="./admin.css?v=20261215-9" />
 </head>
 <body>
   <!-- =================================================================== -->
@@ -163,6 +163,12 @@
           <span>Dashboard</span>
         </button>
 
+        <button type="button" class="nav-item" data-nav="linkedin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn Scraper</span>
+          <span class="nav-pill">PRO</span>
+        </button>
+
         <button type="button" class="nav-item" data-nav="crawler">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span>Whole-Site Scraper</span>
@@ -296,6 +302,10 @@
                 <button type="button" class="quick-action-tile" data-nav="scraper">
                   <strong>🔗 Scrape Job Link</strong>
                   <span>Extract title, company, salary, deadline, bullets &amp; images automatically</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-nav="linkedin">
+                  <strong>💼 LinkedIn 6-Field Scraper</strong>
+                  <span>Extract logo, company, title, location, apply link &amp; full expanded "About the job" description</span>
                 </button>
                 <button type="button" class="quick-action-tile" id="qa-import-sheet">
                   <strong>📊 Import Google Sheet / Excel</strong>
@@ -578,6 +588,264 @@
                   <div class="divider" style="margin: 4px 0;"></div>
                   <span class="small-label" style="margin-bottom: 0;">Images Scraped from Link (click to select)</span>
                   <div class="scraped-gallery" id="sc-images-grid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2B: DEDICATED LINKEDIN 6-FIELD SCRAPER                     -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-linkedin" hidden>
+          <div class="card stack-md">
+            <div class="card-head card-head--wrap" style="margin-bottom:0;">
+              <div>
+                <span class="eyebrow">Dedicated LinkedIn Extractor · 6 Exact Fields</span>
+                <h2>Paste Any LinkedIn Job Link</h2>
+                <p class="muted">Trained on LinkedIn's exact layout: <strong>(1) Logo</strong> · <strong>(2) Company</strong> · <strong>(3) Job Title</strong> · <strong>(4) Location</strong> · <strong>(5) Apply Link</strong> · <strong>(6) Full Expanded Description (including "more")</strong>.</p>
+              </div>
+              <div class="lang-tabs" style="margin-bottom:0;">
+                <button type="button" class="lang-tab is-active" data-li-mode="single">🔗 Single LinkedIn Job</button>
+                <button type="button" class="lang-tab" data-li-mode="search">🔍 LinkedIn Search / Bulk</button>
+              </div>
+            </div>
+
+            <!-- Single LinkedIn Job URL Form -->
+            <form id="li-single-form" class="stack-sm">
+              <div class="url-bar">
+                <input
+                  type="text"
+                  id="li-job-url"
+                  class="input input-lg"
+                  placeholder="https://www.linkedin.com/jobs/view/... or ?currentJobId=..."
+                  required
+                />
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-li-fetch">💼 Extract 6 Fields →</button>
+              </div>
+              <div class="options-row" style="margin-top:0;">
+                <label class="check-chip"><input type="checkbox" id="li-opt-translate" checked /> <span>Auto-translate AR / FR / EN / ES</span></label>
+                <label class="check-chip"><input type="checkbox" id="li-opt-save-logo" checked /> <span>Save company logo to <code>assets/uploads/</code></span></label>
+                <label class="check-chip"><input type="checkbox" id="li-opt-ai" /> <span>✨ AI Pro Polish (Gemini)</span></label>
+              </div>
+            </form>
+
+            <!-- LinkedIn Bulk Search Form -->
+            <form id="li-search-form" class="stack-sm" hidden>
+              <div class="form-grid-3">
+                <label class="field">
+                  <span>Job Keywords (or paste LinkedIn Search URL)</span>
+                  <input type="text" id="li-search-keywords" class="input" placeholder="e.g. Technicien, Engineer, Liebherr or https://linkedin.com/jobs/search/..." required />
+                </label>
+                <label class="field">
+                  <span>Location / City</span>
+                  <input type="text" id="li-search-location" class="input" value="Morocco" placeholder="Morocco, Casablanca, Tangier..." />
+                </label>
+                <label class="field">
+                  <span>How many jobs to fetch</span>
+                  <select id="li-search-max" class="select">
+                    <option value="10" selected>10 LinkedIn jobs</option>
+                    <option value="20">20 LinkedIn jobs</option>
+                    <option value="30">30 LinkedIn jobs</option>
+                  </select>
+                </label>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" id="btn-li-search">🔍 Fetch &amp; Extract LinkedIn Jobs into Review Cards</button>
+              </div>
+            </form>
+
+            <!-- 1-Click Chrome Bookmarklet (Clicks "...more" & Captures Logged-In External Apply URL!) -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--surface-subtle);">
+              <div style="flex:1;min-width:240px;">
+                <strong style="font-size:13.5px;">⚡ Want it to click <code>...more</code> &amp; copy the External <code>Apply ↗</code> link directly from your LinkedIn tab?</strong>
+                <p class="muted" style="margin-top:2px;">Drag this button once to Chrome's Bookmarks Bar. When viewing ANY job on LinkedIn, click it — it grabs all 6 fields (including external Apply URL) and opens them here in 1 second!</p>
+              </div>
+              <a href="#" id="li-bookmarklet-link" class="btn btn-primary btn-sm" draggable="true" title="Drag me to your Chrome Bookmarks Bar!">📌 Send LinkedIn → Visago</a>
+            </div>
+          </div>
+
+          <!-- LinkedIn 6-Field Result Workspace -->
+          <div id="li-result-panel" hidden>
+            <div class="signals-bar" id="li-signals-bar"></div>
+
+            <div class="grid-2-asym">
+              <!-- Left: The Exact 6 Extracted Fields -->
+              <div class="card stack-sm">
+                <div class="card-head card-head--wrap" style="margin-bottom:0;">
+                  <div>
+                    <h3>Extracted LinkedIn Offer (Fields 1 → 6)</h3>
+                    <p class="muted" id="li-source-meta"></p>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-li-preview">👁 Preview</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-li-ai">✨ AI Rewrite</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-li-to-builder">Full Builder</button>
+                    <button type="button" class="btn btn-primary" id="btn-li-publish">🚀 Publish Live</button>
+                  </div>
+                </div>
+
+                <!-- (1) Company Icon / Logo + (2) Company Name -->
+                <div style="display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-subtle);">
+                  <div class="thumb-frame thumb-frame--sq" style="width:78px;height:78px;" id="li-logo-preview"><span class="muted">Logo</span></div>
+                  <div class="stack-xs">
+                    <span class="small-label" style="margin:0;">(1) Company Icon / Logo &amp; (2) Company Name</span>
+                    <input type="text" id="li-org" class="input" placeholder="(2) Company Name (e.g. Liebherr Group)" />
+                    <div class="btn-row-wrap">
+                      <input type="text" id="li-logo-url" class="input input-sm" style="flex:1;min-width:160px;" placeholder="(1) Logo image URL..." />
+                      <label class="btn btn-outline btn-xs">⬆ Upload <input type="file" accept="image/*" id="li-logo-file" hidden /></label>
+                      <button type="button" class="btn btn-ghost btn-xs" id="li-logo-clear">Clear</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- (3) Job Title & (4) Location -->
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span>(3) Job Title</span>
+                    <input type="text" id="li-title" class="input" />
+                  </label>
+                  <label class="field">
+                    <span>(4) Location (City / Country)</span>
+                    <input type="text" id="li-location" class="input" />
+                  </label>
+                </div>
+
+                <!-- (5) External Apply Link -->
+                <div class="stack-xs" style="padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-subtle);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <span class="small-label" style="margin:0;">(5) Apply Link (Site dial Apply)</span>
+                    <div class="btn-row" style="gap:6px;">
+                      <span class="badge badge-blue" id="li-apply-badge">LinkedIn Link</span>
+                      <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-xs" id="li-apply-test">Open ↗</a>
+                    </div>
+                  </div>
+                  <input type="url" id="li-apply-url" class="input" placeholder="https://company-careers.com/apply/... (paste external Apply URL if off-LinkedIn)" />
+                </div>
+
+                <!-- Offer Metadata -->
+                <div class="form-grid-3">
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="li-category" class="select select-sm">
+                      <option value="private">Private Sector</option>
+                      <option value="tech">Tech &amp; IT</option>
+                      <option value="international">International / Visa</option>
+                      <option value="healthcare">Healthcare</option>
+                      <option value="banking">Banking &amp; Finance</option>
+                      <option value="internship">Internship / PFE</option>
+                      <option value="public">Public / Wadifa</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Work / Contract Type</span>
+                    <input type="text" id="li-contract" class="input input-sm" placeholder="Full-time / CDI" />
+                  </label>
+                  <label class="field">
+                    <span>Diploma / Level</span>
+                    <input type="text" id="li-diploma" class="input input-sm" placeholder="Bac+3" />
+                  </label>
+                  <label class="field">
+                    <span>Salary / Compensation</span>
+                    <input type="text" id="li-compensation" class="input input-sm" />
+                  </label>
+                  <label class="field">
+                    <span>Deadline (optional)</span>
+                    <input type="text" id="li-deadline" class="input input-sm" placeholder="YYYY-MM-DD" />
+                  </label>
+                  <label class="field">
+                    <span>Positions</span>
+                    <input type="number" id="li-positions" class="input input-sm" min="1" value="1" />
+                  </label>
+                </div>
+
+                <div class="options-row" style="margin-top:0;">
+                  <label class="check-chip"><input type="checkbox" id="li-visa" /> <span>Visa Sponsored</span></label>
+                  <label class="check-chip"><input type="checkbox" id="li-urgent" /> <span>Urgent</span></label>
+                  <label class="check-chip"><input type="checkbox" id="li-featured" /> <span>Pin Featured</span></label>
+                </div>
+
+                <!-- (6) Complete Expanded "About the job" Description (ALL IN ONE!) -->
+                <label class="field">
+                  <span>(6) Full "About the job" Description (Complete — Everything Behind "more" Included in One Description)</span>
+                  <textarea id="li-description" class="textarea" rows="12" placeholder="Full expanded job description..."></textarea>
+                </label>
+
+                <details class="setup-accordion">
+                  <summary>Optional: Edit Card Short Summary &amp; Extracted Bullet Lists</summary>
+                  <div class="stack-sm" style="margin-top:10px;">
+                    <label class="field">
+                      <span>Short Summary (shown on job board card)</span>
+                      <textarea id="li-summary" class="textarea" rows="2"></textarea>
+                    </label>
+                    <div class="form-grid-2">
+                      <label class="field">
+                        <span>Missions / Responsibilities (1 per line, optional)</span>
+                        <textarea id="li-missions" class="textarea" rows="4"></textarea>
+                      </label>
+                      <label class="field">
+                        <span>Requirements / Competencies (1 per line, optional)</span>
+                        <textarea id="li-requirements" class="textarea" rows="4"></textarea>
+                      </label>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- Right: Automatic Live Preview + Cover Image -->
+              <div class="stack-md">
+                <div class="card stack-sm">
+                  <div class="card-head card-head--wrap" style="margin-bottom:0;">
+                    <div>
+                      <span class="eyebrow" style="margin-bottom:4px;">Live Preview</span>
+                      <h3 style="margin:0;">How This Post Looks on Visago</h3>
+                    </div>
+                    <div class="btn-row-wrap">
+                      <div class="lang-mini-tabs">
+                        <button type="button" class="mini-tab is-active" data-li-prev-mode="card">Card</button>
+                        <button type="button" class="mini-tab" data-li-prev-mode="page">Full Page</button>
+                      </div>
+                      <button type="button" class="btn btn-primary btn-xs" id="btn-li-fullscreen">⛶ Fullscreen</button>
+                    </div>
+                  </div>
+                  <div id="li-live-preview-body"></div>
+                </div>
+
+                <div class="card stack-sm">
+                  <h3 style="margin:0;">Optional Cover Banner &amp; Template</h3>
+                  <p class="muted">Upload a cover banner or pick from Media Library (your company logo is already set automatically!)</p>
+                  <div class="thumb-frame thumb-frame--tall" id="li-cover-preview"><span class="muted">Optional cover photo (logo shows automatically)</span></div>
+                  <input type="text" id="li-cover-url" class="input input-sm" placeholder="Upload or paste cover image URL (optional)..." />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-primary btn-xs">⬆ Upload Cover <input type="file" accept="image/*" id="li-cover-file" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" id="li-cover-lib">Library</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="li-cover-clear">Clear</button>
+                  </div>
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span>Image Template</span>
+                      <select id="li-tpl-preset" class="select select-sm">
+                        <option value="inherit">Site Default</option>
+                        <option value="gradient-bottom">Gradient + Title</option>
+                        <option value="visago-brand">Visago Brand</option>
+                        <option value="editorial-split">Editorial Split</option>
+                        <option value="glass-card">Frosted Glass</option>
+                        <option value="urgent-breaking">Urgent Breaking</option>
+                        <option value="none">Clean Photo Only</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Gradient</span>
+                      <select id="li-tpl-grad" class="select select-sm">
+                        <option value="navy">Deep Navy</option>
+                        <option value="cobalt">Electric Blue</option>
+                        <option value="emerald">Emerald</option>
+                        <option value="sunset">Warm Sunset</option>
+                        <option value="royal">Royal Indigo</option>
+                        <option value="obsidian">Dark Obsidian</option>
+                      </select>
+                    </label>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1747,6 +2015,6 @@
   <!-- Toast -->
   <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./admin.js?v=20261209-8"></script>
+  <script type="module" src="./admin.js?v=20261215-9"></script>
 </body>
 </html>
