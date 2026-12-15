@@ -8,9 +8,132 @@
       "en",
       "es"
     ],
-    "totalListings": 30
+    "totalListings": 31
   },
   "jobs": [
+    {
+      "id": "visago-hydrolician-763402",
+      "status": "published",
+      "sourceUrl": "https://jobs.groupe-psa.com/offre-de-emploi/emploi-hydrolicien_20248.aspx?idOrigine=1980",
+      "sourceTag": "Visago · LinkedIn",
+      "category": "tech",
+      "sectorGroup": "private",
+      "organization": "Stellantis",
+      "organizationShort": "S",
+      "brandHue": "#0A66C2",
+      "image": "",
+      "logo": "assets/uploads/20261214023549-li-logo.jpg",
+      "locationKey": "rabat",
+      "location": {
+        "ar": "القنيطرة، الرباط سلا القنيطرة، المغرب",
+        "fr": "Kenitra, Rabat-Salé-Kénitra, Morocco",
+        "en": "Kenitra, Rabat-Salé-Kénitra, Morocco",
+        "es": "Kenitra, Rabat-Salé-Kénitra, Marruecos"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "ar": "دوام كامل / CDI",
+        "fr": "Full-time / CDI",
+        "en": "Full-time / CDI",
+        "es": "Tiempo completo / CDI"
+      },
+      "diplomaKey": "bac+2",
+      "diploma": {
+        "ar": "بكالوريا+2 / فني متخصص",
+        "fr": "Bac+2 / Technicien Spécialisé",
+        "en": "Bac+2 / Specialized Technician",
+        "es": "Bac+2 / Técnico Especializado"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-14",
+      "deadline": "",
+      "compensation": {
+        "ar": "راتب تنافسي حسب الملف الشخصي",
+        "fr": "Salaire compétitif selon profil",
+        "en": "Competitive salary depending on profile",
+        "es": "Salario competitivo según perfil."
+      },
+      "title": {
+        "ar": "هيدروليكيان",
+        "fr": "Hydrolicien",
+        "en": "Hydrolician",
+        "es": "hidroliciano"
+      },
+      "summary": {
+        "ar": "إجراء الصيانة الوقائية والتصحيحية للمعدات الهيدروليكية.",
+        "fr": "Réaliser la maintenance préventive et corrective des équipements hydrauliques.",
+        "en": "Carry out preventive and corrective maintenance of hydraulic equipment.",
+        "es": "Realizar mantenimiento preventivo y correctivo de equipos hidráulicos."
+      },
+      "body": {
+        "ar": "إجراء الصيانة الوقائية والتصحيحية للمعدات الهيدروليكية.\n\nتشخيص الأعطال والتحقيق في أسبابها.\n\nتفكيك وفحص وإصلاح وإعادة تجميع المضخات والمحركات الهيدروليكية والأسطوانات والموزعات والمراكم والخراطيم وأجهزة التنظيم.\n\nتحقق من معلمات الدائرة: الضغط والتدفق ودرجة الحرارة والختم.\n\nقراءة وتفسير المخططات الهيدروليكية والهوائية.\n\nتحديد واستبدال المكونات المعيبة.\n\nإجراء التعديلات والاختبارات بعد التدخل.\n\nالعمل على الأنظمة الهيدروليكية أو الهوائية أو الكهربائية الهوائية أو التي يتم التحكم فيها كهربائيًا.\n\nالمشاركة في تحليل الأعطال المتكررة وإجراءات الموثوقية.\n\nإبلاغ التدخلات في CMMS والتأكد من إمكانية تتبع العمل.\n\nالاحترام الصارم لقواعد السلامة / الصحة والسلامة والبيئة، ولا سيما إجراءات قفل المعدات وتأمينها.\n\n**حساب تعريفي**\n\nالتدريب: Bac+2 / Bac+3 في الصيانة الصناعية أو الكهروميكانيكا أو الهندسة الميكانيكية أو تدريب معادل.\n\nالخبرة: خبرة في الصيانة الهيدروليكية الصناعية، بشكل مثالي في بيئة إنتاج مؤتمتة للغاية.\n\nإتقان جيد للتشخيص وقراءة المخططات الهيدروليكية.\n\nتعد المعرفة بعلم الخصائص الميكانيكية والميكانيكا والأتمتة الصناعية أحد الأصول.\n\nفي Stellantis، نقوم بتقييم المرشحين على أساس المؤهلات والجدارة واحتياجات العمل. نرحب بالطلبات المقدمة من الأشخاص من جميع الهويات الجنسية والأعمار والعرق والجنسية والدين والتوجه الجنسي والإعاقة. ستسمح لنا الفرق المتنوعة بتلبية الاحتياجات المتطورة لعملائنا بشكل أفضل ورعاية مستقبلنا.",
+        "fr": "Réaliser la maintenance préventive et corrective des équipements hydrauliques.\n\nDiagnostiquer les pannes et rechercher leurs causes.\n\nDémonter, contrôler, réparer et remonter les pompes, moteurs hydrauliques, vérins, distributeurs, accumulateurs, flexibles et organes de régulation.\n\nContrôler les paramètres des circuits : pression, débit, température et étanchéité.\n\nLire et interpréter les schémas hydrauliques et pneumatiques.\n\nIdentifier et remplacer les composants défectueux.\n\nEffectuer les réglages et essais après intervention.\n\nIntervenir sur des systèmes à commande hydraulique, pneumatique, électropneumatique ou électrique.\n\nParticiper à l'analyse des pannes récurrentes et aux actions de fiabilisation.\n\nRenseigner les interventions dans la GMAO et assurer la traçabilité des travaux.\n\nRespecter strictement les règles Safety / HSE, notamment les procédures de consignation et de mise en sécurité des équipements.\n\n**Profil**\n\nFormation : Bac+2 / Bac+3 en Maintenance Industrielle, Électromécanique, Génie Mécanique ou formation équivalente.\n\nExpérience : expérience en maintenance hydraulique industrielle, idéalement dans un environnement de production fortement automatisé.\n\nBonne maîtrise du diagnostic et de la lecture des schémas hydrauliques.\n\nLa connaissance de la pneumatique, mécanique et automatismes industriels constitue un atout.\n\nAt Stellantis, we assess candidates based on qualifications, merit and business needs. We welcome applications from people of all gender identities, age, ethnicity, nationality, religion, sexual orientation and disability. Diverse teams will allow us to better meet the evolving needs of our customers and care for our future.",
+        "en": "Carry out preventive and corrective maintenance of hydraulic equipment.\n\nDiagnose breakdowns and investigate their causes.\n\nDismantle, check, repair and reassemble pumps, hydraulic motors, cylinders, distributors, accumulators, hoses and regulating devices.\n\nCheck the circuit parameters: pressure, flow, temperature and sealing.\n\nRead and interpret hydraulic and pneumatic diagrams.\n\nIdentify and replace defective components.\n\nCarry out adjustments and tests after intervention.\n\nWork on hydraulic, pneumatic, electro-pneumatic or electrically controlled systems.\n\nParticipate in the analysis of recurring breakdowns and reliability actions.\n\nInform the interventions in the CMMS and ensure the traceability of the work.\n\nStrictly respect Safety / HSE rules, in particular procedures for locking out and securing equipment.\n\n**Profile**\n\nTraining: Bac+2 / Bac+3 in Industrial Maintenance, Electromechanics, Mechanical Engineering or equivalent training.\n\nExperience: experience in industrial hydraulic maintenance, ideally in a highly automated production environment.\n\nGood command of diagnosis and reading hydraulic diagrams.\n\nKnowledge of pneumatics, mechanics and industrial automation is an asset.\n\nAt Stellantis, we assess candidates based on qualifications, merit and business needs. We welcome applications from people of all gender identities, age, ethnicity, nationality, religion, sexual orientation and disability. Diverse teams will allow us to better meet the evolving needs of our customers and care for our future.",
+        "es": "Realizar mantenimiento preventivo y correctivo de equipos hidráulicos.\n\nDiagnosticar averías e investigar sus causas.\n\nDesmontar, revisar, reparar y volver a montar bombas, motores hidráulicos, cilindros, distribuidores, acumuladores, mangueras y dispositivos reguladores.\n\nComprobar los parámetros del circuito: presión, caudal, temperatura y estanqueidad.\n\nLeer e interpretar diagramas hidráulicos y neumáticos.\n\nIdentificar y reemplazar componentes defectuosos.\n\nRealizar ajustes y pruebas tras la intervención.\n\nTrabajos en sistemas hidráulicos, neumáticos, electroneumáticos o controlados eléctricamente.\n\nParticipar en el análisis de averías recurrentes y acciones de confiabilidad.\n\nInformar las intervenciones en la GMAO y asegurar la trazabilidad de la obra.\n\nRespete estrictamente las normas de seguridad y HSE, en particular los procedimientos para bloquear y asegurar el equipo.\n\n**Perfil**\n\nFormación: Bac+2 / Bac+3 en Mantenimiento Industrial, Electromecánica, Ingeniería Mecánica o formación equivalente.\n\nExperiencia: experiencia en mantenimiento hidráulico industrial, idealmente en un entorno de producción altamente automatizado.\n\nBuen dominio del diagnóstico y lectura de esquemas hidráulicos.\n\nSe valorarán conocimientos de neumática, mecánica y automatización industrial.\n\nEn Stellantis, evaluamos a los candidatos en función de sus calificaciones, méritos y necesidades comerciales. Damos la bienvenida a solicitudes de personas de todas las identidades de género, edad, etnia, nacionalidad, religión, orientación sexual y discapacidad. Equipos diversos nos permitirán satisfacer mejor las necesidades cambiantes de nuestros clientes y cuidar nuestro futuro."
+      },
+      "missions": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "requirements": {
+        "ar": [
+          "التدريب: Bac+2 / Bac+3 في الصيانة الصناعية أو الكهروميكانيكا أو الهندسة الميكانيكية أو تدريب معادل.",
+          "الخبرة: خبرة في الصيانة الهيدروليكية الصناعية، بشكل مثالي في بيئة إنتاج مؤتمتة للغاية.",
+          "إتقان جيد للتشخيص وقراءة المخططات الهيدروليكية.",
+          "تعد المعرفة بعلم الخصائص الميكانيكية والميكانيكا والأتمتة الصناعية أحد الأصول."
+        ],
+        "fr": [
+          "Formation : Bac+2 / Bac+3 en Maintenance Industrielle, Électromécanique, Génie Mécanique ou formation équivalente.",
+          "Expérience : expérience en maintenance hydraulique industrielle, idéalement dans un environnement de production fortement automatisé.",
+          "Bonne maîtrise du diagnostic et de la lecture des schémas hydrauliques.",
+          "La connaissance de la pneumatique, mécanique et automatismes industriels constitue un atout."
+        ],
+        "en": [
+          "Training: Bac+2 / Bac+3 in Industrial Maintenance, Electromechanics, Mechanical Engineering or equivalent training.",
+          "Experience: experience in industrial hydraulic maintenance, ideally in a highly automated production environment.",
+          "Good command of diagnosis and reading hydraulic diagrams.",
+          "Knowledge of pneumatics, mechanics and industrial automation is an asset."
+        ],
+        "es": [
+          "Formación: Bac+2 / Bac+3 en Mantenimiento Industrial, Electromecánica, Ingeniería Mecánica o formación equivalente.",
+          "Experiencia: experiencia en mantenimiento hidráulico industrial, idealmente en un entorno de producción altamente automatizado.",
+          "Buen dominio del diagnóstico y lectura de esquemas hidráulicos.",
+          "Se valorarán conocimientos de neumática, mecánica y automatización industrial."
+        ]
+      },
+      "benefits": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "customSections": [],
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
+    },
     {
       "id": "visago-equipment-coordinator-339829",
       "status": "published",
