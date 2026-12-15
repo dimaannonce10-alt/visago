@@ -20,7 +20,7 @@
       "sectorGroup": "private",
       "organization": "Volvo Buses",
       "organizationShort": "VB",
-      "brandHue": "#0A66C2",
+      "brandHue": "#0a66c2",
       "image": "",
       "logo": "assets/uploads/20261214025709-li-logo.jpg",
       "locationKey": "casablanca",
@@ -128,7 +128,20 @@
         "showOrg": true,
         "showBrandMark": true,
         "align": "start"
-      }
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "applyEmail": ""
     },
     {
       "id": "visago-pfe-internship-industrial-logi-618373",
