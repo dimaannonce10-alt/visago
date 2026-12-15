@@ -20,7 +20,7 @@
       "sectorGroup": "private",
       "organization": "Lear Corporation",
       "organizationShort": "L",
-      "brandHue": "#0A66C2",
+      "brandHue": "#0a66c2",
       "image": "",
       "logo": "assets/uploads/20261214022841-li-logo.jpg",
       "locationKey": "tangier",
@@ -58,7 +58,7 @@
       },
       "title": {
         "ar": "منسق المعدات",
-        "fr": "<g id=\"1\">☐<x id=\"2\"/></g><g id=\"3\">  Coordinateur Equipements</g>",
+        "fr": "Coordinateur Equipements",
         "en": "Equipment coordinator",
         "es": "Coordinador de equipos"
       },
@@ -112,7 +112,20 @@
         "showOrg": true,
         "showBrandMark": true,
         "align": "start"
-      }
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "applyEmail": ""
     },
     {
       "id": "visago-automation-tachnician-at-versi-532173",
