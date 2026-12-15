@@ -10,13 +10,13 @@ import {
   looksLikeSiteOrListingUrl,
   aiRewriteJobWithGemini,
   extractFromRawTextDirect,
-} from './direct-engine.js?v=20261215-9';
+} from './direct-engine.js?v=20261215-10';
 import {
   fetchGoogleSheetRows,
   parseExcelOrCsvFile,
   analyzeSpreadsheetRows,
   downloadSampleCsvTemplate,
-} from './sheet-importer.js?v=20261215-9';
+} from './sheet-importer.js?v=20261215-10';
 import {
   isLinkedInUrl,
   extractLinkedInJobId,
@@ -24,8 +24,14 @@ import {
   scrapeLinkedInJobDirect,
   searchLinkedInJobsDirect,
   buildLinkedInExtractedFromBookmarklet,
-  buildLinkedInBookmarkletHref,
-} from './linkedin-scraper.js?v=20261215-9';
+} from './linkedin-scraper.js?v=20261215-10';
+import {
+  isIndeedUrl,
+  scrapeIndeedJobDirect,
+  extractIndeedFromPastedText,
+  buildIndeedExtractedFromBookmarklet,
+  buildUniversalJobBookmarkletHref,
+} from './indeed-scraper.js?v=20261215-10';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {
@@ -43,6 +49,7 @@ const VIEW_META = {
   dashboard: ['Dashboard', 'Live site overview & quick job link scraper'],
   scraper: ['Smart Job Link Scraper', 'Paste any job offer URL to scrape, translate & publish'],
   linkedin: ['LinkedIn 6-Field Scraper', 'Exact extractor for LinkedIn offers — logo, company, title, location, apply link & full description'],
+  indeed: ['Indeed.com 6-Field Scraper', 'Exact extractor for Indeed offers — logo, company, title, location, salary, apply link & full description'],
   crawler: ['Whole-Site & Sheet Importer', 'Scan a whole site, paste links, or import Google Sheets / Excel files'],
   posts: ['Posts & Jobs', 'Create custom posts, manage drafts, pin & reorder'],
   scholarships: ['Scholarships', 'Manage international & Moroccan study grants'],
@@ -77,6 +84,13 @@ const state = {
   liLogo: '',
   liCover: '',
   liPreviewMode: 'card', // 'card' | 'page'
+
+  // Dedicated Indeed 6-Field Scraper state
+  indScraped: null,
+  indAi4Lang: null,
+  indLogo: '',
+  indCover: '',
+  indPreviewMode: 'card', // 'card' | 'page'
 
   // Post Builder state
   editingJob: null,
@@ -360,8 +374,9 @@ function showAdminShell() {
   if (openLink) {
     openLink.href = state.mode === 'local' ? '/site/index.html' : state.repo?.liveUrl || '../index.html';
   }
-  // If user arrived via the 1-Click Chrome LinkedIn Bookmarklet (#li-import=...), load all 6 fields immediately!
+  // If user arrived via the 1-Click Chrome Bookmarklet (#li-import=... or #ind-import=...), load all 6 fields immediately!
   setTimeout(checkPendingLinkedInBookmarklet, 60);
+  setTimeout(checkPendingIndeedBookmarklet, 80);
 }
 
 function logout(expired = false) {
@@ -562,6 +577,16 @@ async function populateScraperReviewForm(ex) {
 }
 
 async function runScrape(url) {
+  // Dedicated Indeed auto-router: ANY Indeed link uses the dedicated Indeed 6-Field Extractor!
+  if (isIndeedUrl(url)) {
+    switchView('indeed');
+    setIndeedMode('link');
+    $('ind-job-url').value = url;
+    showToast('Indeed link detected — using dedicated Indeed 6-Field Extractor!');
+    await runIndeedLinkScrape(url);
+    return;
+  }
+
   // Dedicated LinkedIn auto-router: ANY LinkedIn link uses the exact 6-field LinkedIn engine!
   if (isLinkedInUrl(url)) {
     if (extractLinkedInJobId(url)) {
@@ -3054,13 +3079,22 @@ function bindEvents() {
   $('btn-run-perf-audit').addEventListener('click', runLivePageSpeedAudit);
   $('btn-ping-endpoints').addEventListener('click', runEndpointHealthCheck);
 
-  // Dedicated LinkedIn 6-Field Scraper bindings
+  // Dedicated LinkedIn 6-Field Scraper bindings (uses Universal Bookmarklet for LinkedIn + Indeed!)
+  const universalBmHref = buildUniversalJobBookmarkletHref(window.location.href);
   const liBm = $('li-bookmarklet-link');
   if (liBm) {
-    liBm.href = buildLinkedInBookmarkletHref(window.location.href);
+    liBm.href = universalBmHref;
     liBm.addEventListener('click', (e) => {
       e.preventDefault();
-      showToast('Drag this button up to your Chrome Bookmarks Bar! Then click it while viewing any job on LinkedIn.', 5000);
+      showToast('Drag this button up to your Chrome Bookmarks Bar! Works on LinkedIn, Indeed & any job site.', 5000);
+    });
+  }
+  const indBm = $('ind-bookmarklet-link');
+  if (indBm) {
+    indBm.href = universalBmHref;
+    indBm.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('Drag this button up to your Chrome Bookmarks Bar! Works on Indeed, LinkedIn & any job site.', 5000);
     });
   }
   document.querySelectorAll('[data-li-mode]').forEach((tab) => {
@@ -3210,6 +3244,163 @@ function bindEvents() {
   if (localStorage.getItem(STORAGE.geminiKey) && $('li-opt-ai')) {
     $('li-opt-ai').checked = true;
   }
+  if (localStorage.getItem(STORAGE.geminiKey) && $('ind-opt-ai')) {
+    $('ind-opt-ai').checked = true;
+  }
+
+  // Dedicated Indeed.com 6-Field Scraper bindings
+  document.querySelectorAll('[data-ind-mode]').forEach((tab) => {
+    tab.addEventListener('click', () => setIndeedMode(tab.dataset.indMode));
+  });
+  $('ind-link-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = $('ind-job-url').value.trim();
+    if (u) await runIndeedLinkScrape(u);
+  });
+  $('ind-text-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const rawText = $('ind-paste-text').value.trim();
+    const rawUrl = $('ind-paste-url').value.trim();
+    const compHint = $('ind-paste-company').value.trim();
+    if (!rawText) return;
+    try {
+      const ex = extractIndeedFromPastedText(rawText, rawUrl, compHint);
+      populateIndeedForm(ex);
+      const geminiKey = localStorage.getItem(STORAGE.geminiKey) || '';
+      if ($('ind-opt-ai')?.checked && geminiKey) {
+        await runIndeedAiPolish();
+      } else {
+        showToast('🟦 Indeed job extracted cleanly (all 6 fields ready)!');
+      }
+    } catch (err) {
+      showToast(err.message, 4500);
+    }
+  });
+
+  $('ind-logo-file').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      state.indLogo = await uploadFile(f);
+      renderIndeedMediaAndPreview();
+    } catch (err) {
+      showToast(err.message, 4000);
+    }
+    e.target.value = '';
+  });
+  $('ind-logo-url').addEventListener('input', (e) => {
+    state.indLogo = e.target.value.trim();
+    renderIndeedMediaAndPreview();
+  });
+  $('ind-logo-clear').addEventListener('click', () => {
+    state.indLogo = '';
+    renderIndeedMediaAndPreview();
+  });
+
+  $('ind-cover-file').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      state.indCover = await uploadFile(f);
+      renderIndeedMediaAndPreview();
+    } catch (err) {
+      showToast(err.message, 4000);
+    }
+    e.target.value = '';
+  });
+  $('ind-cover-lib').addEventListener('click', () =>
+    openMediaPicker((p) => {
+      state.indCover = p;
+      renderIndeedMediaAndPreview();
+    })
+  );
+  $('ind-cover-url').addEventListener('input', (e) => {
+    state.indCover = e.target.value.trim();
+    renderIndeedMediaAndPreview();
+  });
+  $('ind-cover-clear').addEventListener('click', () => {
+    state.indCover = '';
+    renderIndeedMediaAndPreview();
+  });
+
+  $('ind-apply-url').addEventListener('input', updateIndeedApplyBadge);
+  [
+    'ind-org',
+    'ind-title',
+    'ind-location',
+    'ind-category',
+    'ind-contract',
+    'ind-diploma',
+    'ind-compensation',
+    'ind-deadline',
+    'ind-positions',
+    'ind-visa',
+    'ind-urgent',
+    'ind-featured',
+    'ind-description',
+    'ind-summary',
+    'ind-missions',
+    'ind-requirements',
+    'ind-tpl-preset',
+    'ind-tpl-grad',
+  ].forEach((id) => {
+    $(id)?.addEventListener('input', renderIndeedMediaAndPreview);
+    $(id)?.addEventListener('change', renderIndeedMediaAndPreview);
+  });
+
+  document.querySelectorAll('[data-ind-prev-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.indPreviewMode = btn.dataset.indPrevMode;
+      renderIndeedLivePreview();
+    });
+  });
+
+  const openIndFullscreen = () => {
+    const draft = buildPreviewSnapshotFromIndeed();
+    openPostPreviewModal(draft, false);
+  };
+  $('btn-ind-preview').addEventListener('click', openIndFullscreen);
+  $('btn-ind-fullscreen').addEventListener('click', openIndFullscreen);
+  $('btn-ind-ai').addEventListener('click', runIndeedAiPolish);
+  $('btn-ind-to-builder').addEventListener('click', async () => {
+    const btn = $('btn-ind-to-builder');
+    btn.disabled = true;
+    btn.textContent = 'Preparing...';
+    try {
+      const job = await buildJobFromIndeed();
+      switchView('posts');
+      openPostBuilder(job);
+    } catch (err) {
+      showToast(err.message, 4500);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Full Builder';
+    }
+  });
+  $('btn-ind-publish').addEventListener('click', async () => {
+    const btn = $('btn-ind-publish');
+    btn.disabled = true;
+    btn.textContent = 'Publishing...';
+    setSyncStatus('Publishing Indeed offer live...', true);
+    try {
+      const job = await buildJobFromIndeed();
+      const res = await api('/api/jobs', { method: 'POST', body: job });
+      const savedJob = res.job || job;
+      await refreshState(true);
+      showToast('🟦 Indeed job published live to Visago!');
+      $('ind-result-panel').hidden = true;
+      $('ind-job-url').value = '';
+      $('ind-paste-text').value = '';
+      switchView('posts');
+      openShareKitModal(savedJob, true);
+    } catch (err) {
+      showToast(`Publish failed: ${err.message}`, 4500);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🚀 Publish Live';
+      setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+    }
+  });
 
   // Whole-Site Bulk Scraper & Google Sheet / Excel Importer bindings
   document.querySelectorAll('[data-crawl-mode]').forEach((btn) => {
@@ -4751,6 +4942,8 @@ async function scrapeAndBuildBulkJob(url, opts, sheetItem = null) {
   let rawEx;
   if (isLinkedInUrl(url) && extractLinkedInJobId(url)) {
     rawEx = await scrapeLinkedInJobDirect(url);
+  } else if (isIndeedUrl(url)) {
+    rawEx = await scrapeIndeedJobDirect(url);
   } else {
     const res = await api('/api/scrape', { method: 'POST', body: { url, useReaderFallback: true } });
     rawEx = res.extracted;
@@ -5626,6 +5819,406 @@ async function buildJobFromLinkedIn() {
     coverTemplate: {
       preset: $('li-tpl-preset')?.value || 'inherit',
       gradient: $('li-tpl-grad')?.value || 'navy',
+      titleOverride: emptyLocalized(),
+      kicker: emptyLocalized(),
+      showOrg: true,
+      showBrandMark: true,
+      align: 'start',
+    },
+  };
+}
+
+// ============================================================================
+// VIEW 2C: DEDICATED INDEED.COM 6-FIELD SCRAPER
+// ============================================================================
+
+function setIndeedMode(mode) {
+  const m = mode || 'link';
+  document.querySelectorAll('[data-ind-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.indMode === m));
+  if ($('ind-link-form')) $('ind-link-form').hidden = m !== 'link';
+  if ($('ind-text-form')) $('ind-text-form').hidden = m !== 'text';
+}
+
+function updateIndeedApplyBadge() {
+  const u = ($('ind-apply-url')?.value || '').trim();
+  const badge = $('ind-apply-badge');
+  const testLink = $('ind-apply-test');
+  if (testLink) testLink.href = u || '#';
+  if (!badge) return;
+  if (u && !isIndeedUrl(u)) {
+    badge.className = 'badge badge-live';
+    badge.textContent = '🌐 External Employer Apply Link';
+  } else {
+    badge.className = 'badge badge-blue';
+    badge.textContent = '🟦 Indeed Link (or paste external URL)';
+  }
+}
+
+function populateIndeedForm(ex) {
+  state.indScraped = ex;
+  state.indAi4Lang = null;
+  state.indLogo = ex.selectedLogo || ex.logo || '';
+  state.indCover = ex.selectedCover || '';
+
+  $('ind-signals-bar').innerHTML = (ex.signals || []).map((s) => `<span class="badge badge-live">${esc(s)}</span>`).join('');
+  $('ind-source-meta').textContent = ex.indeedUrl ? `Indeed Job: ${ex.indeedUrl}` : 'Captured from Indeed';
+
+  $('ind-org').value = ex.organization || '';
+  $('ind-title').value = ex.title || '';
+  $('ind-location').value = ex.location || '';
+  $('ind-apply-url').value = ex.sourceUrl || ex.indeedUrl || '';
+  $('ind-category').value = ex.category || 'private';
+  $('ind-contract').value = ex.contract || 'CDI / Full-Time';
+  $('ind-diploma').value = ex.diploma || 'Bac+3';
+  $('ind-compensation').value = ex.compensation || '';
+  $('ind-deadline').value = ex.deadline || '';
+  $('ind-positions').value = ex.positions || 1;
+  $('ind-visa').checked = Boolean(ex.visaSponsored);
+  $('ind-urgent').checked = false;
+  $('ind-featured').checked = false;
+  $('ind-description').value = ex.fullDescription || ex.body || '';
+  $('ind-summary').value = ex.summary || '';
+  $('ind-missions').value = (ex.missions || []).join('\n');
+  $('ind-requirements').value = (ex.requirements || []).join('\n');
+
+  updateIndeedApplyBadge();
+  renderIndeedMediaAndPreview();
+  $('ind-result-panel').hidden = false;
+  $('ind-result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function runIndeedLinkScrape(rawUrl) {
+  const btn = $('btn-ind-fetch');
+  btn.disabled = true;
+  btn.textContent = 'Extracting 6 fields...';
+  setSyncStatus('Extracting Indeed job offer...', true);
+  try {
+    const ex = await scrapeIndeedJobDirect(rawUrl);
+    populateIndeedForm(ex);
+    const geminiKey = localStorage.getItem(STORAGE.geminiKey) || '';
+    if ($('ind-opt-ai')?.checked && geminiKey) {
+      await runIndeedAiPolish();
+    } else {
+      showToast('🟦 Indeed offer extracted (all 6 fields ready)!');
+    }
+  } catch (err) {
+    // If Indeed showed Cloudflare verification, pre-fill the URL in Paste Indeed Text tab for instant fallback!
+    if ($('ind-paste-url')) $('ind-paste-url').value = rawUrl;
+    showToast(err.message, 6500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🟦 Extract 6 Fields →';
+    setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+  }
+}
+
+function checkPendingIndeedBookmarklet() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#ind-import=')) return;
+  try {
+    const encoded = decodeURIComponent(hash.slice('#ind-import='.length));
+    const jsonStr = decodeURIComponent(escape(atob(encoded)));
+    const payload = JSON.parse(jsonStr);
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    const ex = buildIndeedExtractedFromBookmarklet(payload);
+    switchView('indeed');
+    setIndeedMode('link');
+    $('ind-job-url').value = ex.indeedUrl || ex.sourceUrl || '';
+    populateIndeedForm(ex);
+    showToast('📌 Captured all 6 fields directly from your Chrome tab!', 4500);
+  } catch (err) {
+    showToast(`Could not read Chrome bookmarklet payload: ${err.message}`, 4500);
+  }
+}
+
+function buildPreviewSnapshotFromIndeed() {
+  const ex = state.indScraped || {};
+  const lang = ex.detectedLang || 'fr';
+  const ai = state.indAi4Lang;
+  const wrap = (val, aiField) => {
+    if (ai && ai[aiField]) {
+      const locObj = ensureLocalized(ai[aiField]);
+      if (val) locObj[lang] = val;
+      return locObj;
+    }
+    return { ar: val, fr: val, en: val, es: val };
+  };
+  const wrapArr = (arr, aiField) => {
+    if (ai && ai[aiField]) {
+      const locObj = ensureLocalizedList(ai[aiField]);
+      if (arr.length) locObj[lang] = arr;
+      return locObj;
+    }
+    return { ar: arr, fr: arr, en: arr, es: arr };
+  };
+  const org = $('ind-org').value.trim() || ex.organization || 'Employer';
+  return {
+    id: '',
+    status: 'published',
+    organization: org,
+    organizationShort: (ex.organizationShort || org.replace(/[^A-Za-z0-9]/g, '').slice(0, 2) || 'IN').slice(0, 4).toUpperCase(),
+    brandHue: '#2164F3',
+    sourceTag: 'Visago · Indeed',
+    sourceUrl: $('ind-apply-url').value.trim() || ex.sourceUrl || '#',
+    image: state.indCover || '',
+    logo: state.indLogo || '',
+    category: $('ind-category').value || 'private',
+    positions: Number($('ind-positions').value) || 1,
+    visaSponsored: $('ind-visa').checked,
+    urgent: $('ind-urgent').checked,
+    featured: $('ind-featured').checked,
+    publishedAt: todayIso(),
+    deadline: $('ind-deadline').value.trim(),
+    title: wrap($('ind-title').value.trim() || 'Indeed Job Offer', 'title'),
+    location: wrap($('ind-location').value.trim() || 'Morocco', 'location'),
+    compensation: wrap($('ind-compensation').value.trim() || 'Competitive', 'compensation'),
+    contract: wrap($('ind-contract').value.trim() || 'CDI / Full-Time', 'contract'),
+    diploma: wrap($('ind-diploma').value.trim() || 'Bac+3', 'diploma'),
+    summary: wrap($('ind-summary').value.trim(), 'summary'),
+    body: wrap($('ind-description').value.trim(), 'body'),
+    missions: wrapArr($('ind-missions').value.split('\n').map((s) => s.trim()).filter(Boolean), 'missions'),
+    requirements: wrapArr($('ind-requirements').value.split('\n').map((s) => s.trim()).filter(Boolean), 'requirements'),
+    benefits: { ar: [], fr: [], en: [], es: [] },
+    customSections: [],
+    gallery: [],
+    coverTemplate: {
+      preset: $('ind-tpl-preset')?.value || 'inherit',
+      gradient: $('ind-tpl-grad')?.value || 'navy',
+      titleOverride: emptyLocalized(),
+      kicker: emptyLocalized(),
+      showOrg: true,
+      showBrandMark: true,
+      align: 'start',
+    },
+    _defaultLang: lang,
+  };
+}
+
+function renderIndeedMediaAndPreview() {
+  if ($('ind-logo-url') && $('ind-logo-url').value !== state.indLogo) $('ind-logo-url').value = state.indLogo || '';
+  if ($('ind-cover-url') && $('ind-cover-url').value !== state.indCover) $('ind-cover-url').value = state.indCover || '';
+
+  const logoBox = $('ind-logo-preview');
+  if (logoBox) {
+    logoBox.innerHTML = state.indLogo
+      ? `<img src="${esc(resolveImgSrc(state.indLogo))}" alt="Company Logo" />`
+      : `<span class="muted">Logo</span>`;
+  }
+  const coverBox = $('ind-cover-preview');
+  if (coverBox) {
+    coverBox.innerHTML = state.indCover
+      ? `<img src="${esc(resolveImgSrc(state.indCover))}" alt="Cover" />`
+      : `<span class="muted">Optional cover photo (company logo shows automatically)</span>`;
+  }
+  renderIndeedLivePreview();
+}
+
+function renderIndeedLivePreview() {
+  const host = $('ind-live-preview-body');
+  if (!host) return;
+  const mode = state.indPreviewMode || 'card';
+  document.querySelectorAll('[data-ind-prev-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.indPrevMode === mode));
+
+  const j = buildPreviewSnapshotFromIndeed();
+  const l = j._defaultLang || 'fr';
+  host.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+
+  const avatarHtml = j.logo
+    ? `<div class="prev-avatar"><img src="${esc(resolveImgSrc(j.logo))}" alt="" /></div>`
+    : `<div class="prev-avatar" style="background:#2164F3">${esc(j.organizationShort || 'IN')}</div>`;
+
+  const coverHtml = j.image
+    ? `<div class="prev-cover-wrap"><img src="${esc(resolveImgSrc(j.image))}" alt="" /></div>`
+    : '';
+
+  if (mode === 'card') {
+    host.innerHTML = `
+      <div class="prev-card">
+        ${coverHtml}
+        <div class="prev-body">
+          <div class="prev-org-row">
+            ${avatarHtml}
+            <div>
+              <div style="font-weight:700;font-size:13.5px;">${esc(j.organization)}</div>
+              <div class="muted" style="font-size:11.5px;">Visago · Indeed · ${esc(j.publishedAt)}</div>
+            </div>
+          </div>
+          <div class="prev-title">${esc(loc(j.title, l))}</div>
+          <p class="prev-summary">${esc(loc(j.summary, l) || loc(j.body, l).slice(0, 180))}</p>
+          <div class="btn-row-wrap">
+            <span class="badge badge-blue">${esc(loc(j.contract, l))}</span>
+            ${j.visaSponsored ? `<span class="badge badge-live">Visa Sponsored</span>` : ''}
+            ${j.urgent ? `<span class="badge badge-rose">Urgent</span>` : ''}
+          </div>
+          <div class="muted" style="font-size:12px;">📍 ${esc(loc(j.location, l))} · 💼 ${esc(loc(j.compensation, l))}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);margin-top:4px;">
+            <span class="muted" style="font-size:11.5px;">${isIndeedUrl(j.sourceUrl) ? '🟦 Indeed Apply' : '🌐 Direct External Apply'}</span>
+            <span class="btn btn-primary btn-xs">View Full Page →</span>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const bodyHtml = renderSafeRichPreview(loc(j.body, l));
+  host.innerHTML = `
+    <div class="prev-card" style="max-height:540px;overflow-y:auto;">
+      ${coverHtml}
+      <div class="prev-body" style="gap:10px;">
+        <div class="prev-org-row">
+          ${avatarHtml}
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${esc(j.organization)}</div>
+            <div class="muted" style="font-size:11.5px;">📍 ${esc(loc(j.location, l))} · ${esc(loc(j.contract, l))}</div>
+          </div>
+        </div>
+        <div class="prev-title" style="font-size:1.1rem;">${esc(loc(j.title, l))}</div>
+        <div class="drawer-preview-box" style="max-height:290px;overflow-y:auto;">${bodyHtml}</div>
+        <div class="btn btn-primary btn-full btn-sm">Apply Now ↗</div>
+      </div>
+    </div>
+  `;
+}
+
+async function runIndeedAiPolish() {
+  const key = localStorage.getItem(STORAGE.geminiKey) || '';
+  if (!key) {
+    const entered = prompt('Paste your free Google Gemini API key (stored ONLY in this browser):');
+    if (!entered || !entered.trim()) return;
+    localStorage.setItem(STORAGE.geminiKey, entered.trim());
+    if ($('ind-opt-ai')) $('ind-opt-ai').checked = true;
+  }
+  const activeKey = localStorage.getItem(STORAGE.geminiKey);
+  if (!activeKey || !state.indScraped) return;
+
+  const btn = $('btn-ind-ai');
+  btn.disabled = true;
+  btn.textContent = '✨ Rewriting...';
+  setSyncStatus('AI polishing Indeed post in 4 languages...', true);
+  try {
+    const ai = await aiRewriteJobWithGemini(activeKey, {
+      ...state.indScraped,
+      title: $('ind-title').value.trim(),
+      organization: $('ind-org').value.trim(),
+      location: $('ind-location').value.trim(),
+      rawScrapedText: $('ind-description').value.trim(),
+    });
+    state.indAi4Lang = ai;
+    const l = state.indScraped.detectedLang || 'fr';
+    const pick = (f) => (f && typeof f === 'object' ? f[l] || f.fr || f.en || f.ar || '' : f || '');
+    const pickArr = (f) => (f && typeof f === 'object' ? f[l] || f.fr || f.en || f.ar || [] : []);
+    if (ai.category) $('ind-category').value = ai.category;
+    if (pick(ai.title)) $('ind-title').value = pick(ai.title);
+    if (pick(ai.summary)) $('ind-summary').value = pick(ai.summary);
+    if (pickArr(ai.missions).length) $('ind-missions').value = pickArr(ai.missions).join('\n');
+    if (pickArr(ai.requirements).length) $('ind-requirements').value = pickArr(ai.requirements).join('\n');
+    renderIndeedMediaAndPreview();
+    showToast('✨ AI Pro Polish complete in AR, FR, EN & ES!');
+  } catch (err) {
+    showToast(`AI Polish error: ${err.message}`, 4500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ AI Rewrite';
+    setSyncStatus(state.mode === 'local' ? 'Local Mode' : 'Live Synced');
+  }
+}
+
+async function buildJobFromIndeed() {
+  const ex = state.indScraped || {};
+  const srcLang = ex.detectedLang || 'fr';
+  const autoTranslate = $('ind-opt-translate').checked;
+  const saveLogo = $('ind-opt-save-logo').checked;
+
+  let logoPath = state.indLogo;
+  let coverPath = state.indCover;
+  if (saveLogo) {
+    if (logoPath && /^https?:\/\//i.test(logoPath)) {
+      try {
+        logoPath = await downloadRemoteImg(logoPath, 'ind-logo');
+      } catch {}
+    }
+    if (coverPath && /^https?:\/\//i.test(coverPath)) {
+      try {
+        coverPath = await downloadRemoteImg(coverPath, 'ind-cover');
+      } catch {}
+    }
+  }
+
+  const org = $('ind-org').value.trim() || ex.organization || 'Employer';
+  const cat = $('ind-category').value || ex.category || 'private';
+  const sectorGroup =
+    cat === 'public' ? 'public' : cat === 'international' ? 'international' : cat === 'internship' ? 'internship' : 'private';
+
+  const fields = {
+    title: $('ind-title').value.trim() || 'Indeed Job Offer',
+    location: $('ind-location').value.trim() || 'Morocco',
+    compensation: $('ind-compensation').value.trim() || 'Competitive',
+    contract: $('ind-contract').value.trim() || 'CDI / Full-Time',
+    diploma: $('ind-diploma').value.trim() || 'Bac+3',
+    summary: $('ind-summary').value.trim() || $('ind-description').value.trim().slice(0, 220),
+    body: $('ind-description').value.trim(),
+    missions: $('ind-missions').value.split('\n').map((s) => s.trim()).filter(Boolean),
+    requirements: $('ind-requirements').value.split('\n').map((s) => s.trim()).filter(Boolean),
+    benefits: [],
+  };
+
+  const byLang = { [srcLang]: fields };
+  if (autoTranslate) {
+    setSyncStatus('Translating Indeed offer to AR / FR / EN / ES...', true);
+    await Promise.all(
+      LANGS.filter((l) => l !== srcLang).map(async (target) => {
+        try {
+          const tr = await api('/api/translate', { method: 'POST', body: { source: srcLang, target, fields } });
+          byLang[target] = tr.translated || fields;
+        } catch {
+          byLang[target] = fields;
+        }
+      })
+    );
+  } else {
+    for (const l of LANGS) byLang[l] = fields;
+  }
+
+  const pickLang = (k) => ({ ar: byLang.ar[k], fr: byLang.fr[k], en: byLang.en[k], es: byLang.es[k] });
+  const applyUrl = $('ind-apply-url').value.trim() || ex.sourceUrl || ex.indeedUrl || '';
+
+  return {
+    id: '',
+    status: 'published',
+    sourceUrl: applyUrl,
+    sourceTag: 'Visago · Indeed',
+    category: cat,
+    sectorGroup,
+    organization: org,
+    organizationShort: (ex.organizationShort || org.replace(/[^A-Za-z0-9]/g, '').slice(0, 2) || 'IN').slice(0, 4).toUpperCase(),
+    brandHue: '#2164F3',
+    image: coverPath || '',
+    logo: logoPath || '',
+    locationKey: ex.locationKey || 'casablanca',
+    location: pickLang('location'),
+    contractKey: ex.contractKey || 'cdi',
+    contract: pickLang('contract'),
+    diplomaKey: ex.diplomaKey || 'bac+3',
+    diploma: pickLang('diploma'),
+    positions: Math.max(1, Number($('ind-positions').value) || 1),
+    visaSponsored: $('ind-visa').checked,
+    urgent: $('ind-urgent').checked,
+    featured: $('ind-featured').checked,
+    publishedAt: todayIso(),
+    deadline: $('ind-deadline').value.trim(),
+    compensation: pickLang('compensation'),
+    title: pickLang('title'),
+    summary: pickLang('summary'),
+    body: pickLang('body'),
+    missions: pickLang('missions'),
+    requirements: pickLang('requirements'),
+    benefits: pickLang('benefits'),
+    customSections: [],
+    gallery: [],
+    coverTemplate: {
+      preset: $('ind-tpl-preset')?.value || 'inherit',
+      gradient: $('ind-tpl-grad')?.value || 'navy',
       titleOverride: emptyLocalized(),
       kicker: emptyLocalized(),
       showOrg: true,

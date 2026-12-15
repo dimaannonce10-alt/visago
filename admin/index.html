@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin.css?v=20261215-9" />
+  <link rel="stylesheet" href="./admin.css?v=20261215-10" />
 </head>
 <body>
   <!-- =================================================================== -->
@@ -169,6 +169,12 @@
           <span class="nav-pill">PRO</span>
         </button>
 
+        <button type="button" class="nav-item" data-nav="indeed">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 10v11"/><path d="M7.5 11.5c2.2-1.8 6.8-1.8 9 0"/></svg>
+          <span>Indeed Scraper</span>
+          <span class="nav-pill">PRO</span>
+        </button>
+
         <button type="button" class="nav-item" data-nav="crawler">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span>Whole-Site Scraper</span>
@@ -306,6 +312,10 @@
                 <button type="button" class="quick-action-tile" data-nav="linkedin">
                   <strong>💼 LinkedIn 6-Field Scraper</strong>
                   <span>Extract logo, company, title, location, apply link &amp; full expanded "About the job" description</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-nav="indeed">
+                  <strong>🟦 Indeed 6-Field Scraper</strong>
+                  <span>Extract logo, company, title, location, salary, apply link &amp; full description from Indeed.com</span>
                 </button>
                 <button type="button" class="quick-action-tile" id="qa-import-sheet">
                   <strong>📊 Import Google Sheet / Excel</strong>
@@ -837,6 +847,260 @@
                     <label class="field">
                       <span>Gradient</span>
                       <select id="li-tpl-grad" class="select select-sm">
+                        <option value="navy">Deep Navy</option>
+                        <option value="cobalt">Electric Blue</option>
+                        <option value="emerald">Emerald</option>
+                        <option value="sunset">Warm Sunset</option>
+                        <option value="royal">Royal Indigo</option>
+                        <option value="obsidian">Dark Obsidian</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2C: DEDICATED INDEED.COM 6-FIELD SCRAPER                   -->
+        <!-- =============================================================== -->
+        <section class="view" id="view-indeed" hidden>
+          <div class="card stack-md">
+            <div class="card-head card-head--wrap" style="margin-bottom:0;">
+              <div>
+                <span class="eyebrow">Dedicated Indeed.com Extractor · 6 Exact Fields</span>
+                <h2>Extract Any Job Offer from Indeed</h2>
+                <p class="muted">Trained on Indeed's layout (all countries: <code>indeed.com</code>, <code>ma.indeed.com</code>, <code>fr.indeed.com</code>, <code>ca.indeed.com</code>): <strong>(1) Logo</strong> · <strong>(2) Company</strong> · <strong>(3) Job Title</strong> · <strong>(4) Location &amp; Salary</strong> · <strong>(5) Apply Link</strong> · <strong>(6) Full Description</strong>.</p>
+              </div>
+              <div class="lang-tabs" style="margin-bottom:0;">
+                <button type="button" class="lang-tab is-active" data-ind-mode="link">🔗 Paste Indeed Link</button>
+                <button type="button" class="lang-tab" data-ind-mode="text">📋 Paste Indeed Text (Instant)</button>
+              </div>
+            </div>
+
+            <!-- Mode A: Paste Indeed Link -->
+            <form id="ind-link-form" class="stack-sm">
+              <div class="url-bar">
+                <input
+                  type="url"
+                  id="ind-job-url"
+                  class="input input-lg"
+                  placeholder="https://ma.indeed.com/viewjob?jk=... or https://www.indeed.com/viewjob?jk=..."
+                  required
+                />
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-ind-fetch">🟦 Extract 6 Fields →</button>
+              </div>
+              <div class="options-row" style="margin-top:0;">
+                <label class="check-chip"><input type="checkbox" id="ind-opt-translate" checked /> <span>Auto-translate AR / FR / EN / ES</span></label>
+                <label class="check-chip"><input type="checkbox" id="ind-opt-save-logo" checked /> <span>Save company logo to <code>assets/uploads/</code></span></label>
+                <label class="check-chip"><input type="checkbox" id="ind-opt-ai" /> <span>✨ AI Pro Polish (Gemini)</span></label>
+              </div>
+            </form>
+
+            <!-- Mode B: Paste Indeed Page Text (Zero Cloudflare Block!) -->
+            <form id="ind-text-form" class="stack-sm" hidden>
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Indeed Job URL or External Apply Link (optional)</span>
+                  <input type="url" id="ind-paste-url" class="input input-sm" placeholder="https://ma.indeed.com/viewjob?jk=... or company apply URL" />
+                </label>
+                <label class="field">
+                  <span>Company Name (optional — auto-detected if blank)</span>
+                  <input type="text" id="ind-paste-company" class="input input-sm" placeholder="e.g. Capgemini, OCP, Concentrix..." />
+                </label>
+              </div>
+              <label class="field">
+                <span>Paste Copied Indeed Offer Text (Cmd+A → Cmd+C on the Indeed job page, then paste here)</span>
+                <textarea id="ind-paste-text" class="textarea" rows="6" placeholder="Paste the Indeed job offer text here — Visago strips all Indeed menu/footer junk automatically and extracts all 6 clean fields..." required></textarea>
+              </label>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">📋 Extract Clean 6 Fields from Indeed Text →</button>
+              </div>
+            </form>
+
+            <!-- Universal 1-Click Chrome Bookmarklet (Works on Indeed + LinkedIn + Any Job Site — ZERO Cloudflare Block!) -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--surface-subtle);">
+              <div style="flex:1;min-width:240px;">
+                <strong style="font-size:13.5px;">⚡ Best for Indeed (100% Reliable, Zero Cloudflare Block!): 1-Click Chrome Button</strong>
+                <p class="muted" style="margin-top:2px;">Because Indeed blocks remote scrapers with Cloudflare, drag this button ONCE to Chrome's Bookmarks Bar. When viewing ANY job on <strong>Indeed or LinkedIn</strong>, click it — it copies Logo, Company, Title, Location, Salary, Apply link &amp; Full Description straight here in 1 second!</p>
+              </div>
+              <a href="#" id="ind-bookmarklet-link" class="btn btn-primary btn-sm" draggable="true" title="Drag me to your Chrome Bookmarks Bar!">📌 Send Job → Visago</a>
+            </div>
+          </div>
+
+          <!-- Indeed 6-Field Result Workspace -->
+          <div id="ind-result-panel" hidden>
+            <div class="signals-bar" id="ind-signals-bar"></div>
+
+            <div class="grid-2-asym">
+              <!-- Left: Exact 6 Extracted Fields -->
+              <div class="card stack-sm">
+                <div class="card-head card-head--wrap" style="margin-bottom:0;">
+                  <div>
+                    <h3>Extracted Indeed Offer (Fields 1 → 6)</h3>
+                    <p class="muted" id="ind-source-meta"></p>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-ind-preview">👁 Preview</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-ind-ai">✨ AI Rewrite</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-ind-to-builder">Full Builder</button>
+                    <button type="button" class="btn btn-primary" id="btn-ind-publish">🚀 Publish Live</button>
+                  </div>
+                </div>
+
+                <!-- (1) Company Icon / Logo + (2) Company Name -->
+                <div style="display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-subtle);">
+                  <div class="thumb-frame thumb-frame--sq" style="width:78px;height:78px;" id="ind-logo-preview"><span class="muted">Logo</span></div>
+                  <div class="stack-xs">
+                    <span class="small-label" style="margin:0;">(1) Company Icon / Logo &amp; (2) Company Name</span>
+                    <input type="text" id="ind-org" class="input" placeholder="(2) Company Name" />
+                    <div class="btn-row-wrap">
+                      <input type="text" id="ind-logo-url" class="input input-sm" style="flex:1;min-width:160px;" placeholder="(1) Logo image URL..." />
+                      <label class="btn btn-outline btn-xs">⬆ Upload <input type="file" accept="image/*" id="ind-logo-file" hidden /></label>
+                      <button type="button" class="btn btn-ghost btn-xs" id="ind-logo-clear">Clear</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- (3) Job Title & (4) Location -->
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span>(3) Job Title</span>
+                    <input type="text" id="ind-title" class="input" />
+                  </label>
+                  <label class="field">
+                    <span>(4) Location (City / Country)</span>
+                    <input type="text" id="ind-location" class="input" />
+                  </label>
+                </div>
+
+                <!-- (5) Apply Link -->
+                <div class="stack-xs" style="padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-subtle);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <span class="small-label" style="margin:0;">(5) Apply Link (External Site or Indeed)</span>
+                    <div class="btn-row" style="gap:6px;">
+                      <span class="badge badge-blue" id="ind-apply-badge">Indeed Link</span>
+                      <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-xs" id="ind-apply-test">Open ↗</a>
+                    </div>
+                  </div>
+                  <input type="url" id="ind-apply-url" class="input" placeholder="https://company-careers.com/apply/... or Indeed job link" />
+                </div>
+
+                <!-- Offer Metadata -->
+                <div class="form-grid-3">
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="ind-category" class="select select-sm">
+                      <option value="private">Private Sector</option>
+                      <option value="tech">Tech &amp; IT</option>
+                      <option value="international">International / Visa</option>
+                      <option value="healthcare">Healthcare</option>
+                      <option value="banking">Banking &amp; Finance</option>
+                      <option value="internship">Internship / PFE</option>
+                      <option value="public">Public / Wadifa</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Work / Contract Type</span>
+                    <input type="text" id="ind-contract" class="input input-sm" placeholder="Full-time / CDI" />
+                  </label>
+                  <label class="field">
+                    <span>Diploma / Level</span>
+                    <input type="text" id="ind-diploma" class="input input-sm" placeholder="Bac+3" />
+                  </label>
+                  <label class="field">
+                    <span>Salary / Compensation</span>
+                    <input type="text" id="ind-compensation" class="input input-sm" />
+                  </label>
+                  <label class="field">
+                    <span>Deadline (optional)</span>
+                    <input type="text" id="ind-deadline" class="input input-sm" placeholder="YYYY-MM-DD" />
+                  </label>
+                  <label class="field">
+                    <span>Positions</span>
+                    <input type="number" id="ind-positions" class="input input-sm" min="1" value="1" />
+                  </label>
+                </div>
+
+                <div class="options-row" style="margin-top:0;">
+                  <label class="check-chip"><input type="checkbox" id="ind-visa" /> <span>Visa Sponsored</span></label>
+                  <label class="check-chip"><input type="checkbox" id="ind-urgent" /> <span>Urgent</span></label>
+                  <label class="check-chip"><input type="checkbox" id="ind-featured" /> <span>Pin Featured</span></label>
+                </div>
+
+                <!-- (6) Full Unified Job Description -->
+                <label class="field">
+                  <span>(6) Full Job Description (Complete — All in One Description)</span>
+                  <textarea id="ind-description" class="textarea" rows="12" placeholder="Full job description..."></textarea>
+                </label>
+
+                <details class="setup-accordion">
+                  <summary>Optional: Edit Card Short Summary &amp; Extracted Bullet Lists</summary>
+                  <div class="stack-sm" style="margin-top:10px;">
+                    <label class="field">
+                      <span>Short Summary (shown on job board card)</span>
+                      <textarea id="ind-summary" class="textarea" rows="2"></textarea>
+                    </label>
+                    <div class="form-grid-2">
+                      <label class="field">
+                        <span>Missions / Responsibilities (1 per line, optional)</span>
+                        <textarea id="ind-missions" class="textarea" rows="4"></textarea>
+                      </label>
+                      <label class="field">
+                        <span>Requirements / Qualifications (1 per line, optional)</span>
+                        <textarea id="ind-requirements" class="textarea" rows="4"></textarea>
+                      </label>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- Right: Automatic Live Preview + Optional Cover Banner -->
+              <div class="stack-md">
+                <div class="card stack-sm">
+                  <div class="card-head card-head--wrap" style="margin-bottom:0;">
+                    <div>
+                      <span class="eyebrow" style="margin-bottom:4px;">Live Preview</span>
+                      <h3 style="margin:0;">How This Post Looks on Visago</h3>
+                    </div>
+                    <div class="btn-row-wrap">
+                      <div class="lang-mini-tabs">
+                        <button type="button" class="mini-tab is-active" data-ind-prev-mode="card">Card</button>
+                        <button type="button" class="mini-tab" data-ind-prev-mode="page">Full Page</button>
+                      </div>
+                      <button type="button" class="btn btn-primary btn-xs" id="btn-ind-fullscreen">⛶ Fullscreen</button>
+                    </div>
+                  </div>
+                  <div id="ind-live-preview-body"></div>
+                </div>
+
+                <div class="card stack-sm">
+                  <h3 style="margin:0;">Optional Cover Banner &amp; Template</h3>
+                  <p class="muted">Upload a cover banner or pick from Media Library (your company logo is already set automatically!)</p>
+                  <div class="thumb-frame thumb-frame--tall" id="ind-cover-preview"><span class="muted">Optional cover photo (company logo shows automatically)</span></div>
+                  <input type="text" id="ind-cover-url" class="input input-sm" placeholder="Upload or paste cover image URL (optional)..." />
+                  <div class="btn-row-wrap">
+                    <label class="btn btn-primary btn-xs">⬆ Upload Cover <input type="file" accept="image/*" id="ind-cover-file" hidden /></label>
+                    <button type="button" class="btn btn-outline btn-xs" id="ind-cover-lib">Library</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="ind-cover-clear">Clear</button>
+                  </div>
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span>Image Template</span>
+                      <select id="ind-tpl-preset" class="select select-sm">
+                        <option value="inherit">Site Default</option>
+                        <option value="gradient-bottom">Gradient + Title</option>
+                        <option value="visago-brand">Visago Brand</option>
+                        <option value="editorial-split">Editorial Split</option>
+                        <option value="glass-card">Frosted Glass</option>
+                        <option value="urgent-breaking">Urgent Breaking</option>
+                        <option value="none">Clean Photo Only</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Gradient</span>
+                      <select id="ind-tpl-grad" class="select select-sm">
                         <option value="navy">Deep Navy</option>
                         <option value="cobalt">Electric Blue</option>
                         <option value="emerald">Emerald</option>
@@ -2015,6 +2279,6 @@
   <!-- Toast -->
   <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./admin.js?v=20261215-9"></script>
+  <script type="module" src="./admin.js?v=20261215-10"></script>
 </body>
 </html>
