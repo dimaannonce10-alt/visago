@@ -1,16 +1,119 @@
 {
   "meta": {
     "source": "Visago Career Network",
-    "lastSynced": "2026-12-14",
+    "lastSynced": "2026-12-31",
     "languages": [
       "ar",
       "fr",
       "en",
       "es"
     ],
-    "totalListings": 37
+    "totalListings": 38
   },
   "jobs": [
+    {
+      "id": "visago-recrutement-collaborateurs-e-c-765136",
+      "status": "published",
+      "sourceUrl": "https://joinus.decathlon.ma/fr/annonce/4755905-recrutement-collaborateurs-e-commerce-marrakech",
+      "sourceTag": "Visago · LinkedIn",
+      "category": "private",
+      "sectorGroup": "private",
+      "organization": "Decathlon",
+      "organizationShort": "C",
+      "brandHue": "#0A66C2",
+      "image": "",
+      "logo": "assets/uploads/20261231155917-li-logo.jpg",
+      "locationKey": "rabat",
+      "location": {
+        "ar": "مراكش، مراكش آسفي، المغرب",
+        "fr": "Marrakech, Marrakech-Safi, Maroc",
+        "en": "Marrakesh, Marrakesh-Safi, Morocco",
+        "es": "Marrakech, Marrakech-Safi, Marruecos"
+      },
+      "contractKey": "stage-pfe",
+      "contract": {
+        "ar": "المرحلة / التدريب",
+        "fr": "Stage / Stage",
+        "en": "Stage / Internship",
+        "es": "Etapa / Prácticas"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "ar": "بكالوريا +3 / بكالوريوس",
+        "fr": "Bac+3 / Licence",
+        "en": "Bac+3 / Bachelor",
+        "es": "Bachillerato+3 / Licenciatura"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-31",
+      "deadline": "",
+      "compensation": {
+        "ar": "تنافسية (حسب الملف الشخصي)",
+        "fr": "Compétitif (Selon profil)",
+        "en": "Competitive (According to profile)",
+        "es": "Competitivo (Según perfil)"
+      },
+      "title": {
+        "ar": "التوظيف – التجارة الإلكترونية للمتعاونين",
+        "fr": "Recrutement – ​​Collaborateurs E-commerce",
+        "en": "Recrutement – Collaborateurs E-commerce",
+        "es": "Reclutamiento – Colaboradores Comercio electrónico"
+      },
+      "summary": {
+        "ar": "هل أنت جديد في LinkedIn؟ [انضم الآن](https://www.linkedin.com/signup)",
+        "fr": "Nouveau sur LinkedIn ? [Inscrivez-vous maintenant](https://www.linkedin.com/signup)",
+        "en": "New to LinkedIn? [Join now](https://www.linkedin.com/signup)",
+        "es": "¿Nuevo en LinkedIn? [Únete ahora](https://www.linkedin.com/signup)"
+      },
+      "body": {
+        "ar": "الإدارة ومتابعة الأوامر عبر الإنترنت\n\nإعداد وتجهيز أوامر العملاء\n\nالتنسيق مع المعدات اللوجستية والشحن\n\nالمساهمة في تحسين تجربة العميل الرقمية\n\nالاهتمام بالتجارة الإلكترونية والرقمية\n\nالديناميكية والتنظيم (هـ) والدقة (حد ذاتها)\n\nبون سينس دو خدمة العميل\n\nروح المعدات",
+        "fr": "Gestion et suivi des commandes en ligne\n\nPréparation et traitement des commandes clients\n\nCoordination avec les équipes logistiques et livraison\n\nContribution à l’amélioration de l’expérience client digitale\n\nIntérêt pour le e-commerce et le digital\n\nDynamique, organisé(e) et rigoureux(se)\n\nBon sens du service client\n\nEsprit d'équipe",
+        "en": "Gestion et suivi des commandes en ligne\n\nPréparation et traitement des commandes clients\n\nCoordination avec les équipes logistiques et livraison\n\nContribution à l’amélioration de l’expérience client digitale\n\nIntérêt pour le e-commerce et le digital\n\nDynamique, organisé(e) et rigoureux(se)\n\nBon sens du service client\n\nEsprit d’équipe",
+        "es": "Gestión y seguimiento de comandos en línea\n\nPreparación y tratamiento de comandos para clientes.\n\nCoordinación con los equipos logísticos y de transporte\n\nContribución a la mejora de la experiencia del cliente digital\n\nInterés por el comercio electrónico y lo digital\n\nDinámica, organizada(e) y rigoureux(se)\n\nBuen sentido del servicio al cliente\n\nEspíritu de equipo"
+      },
+      "missions": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "requirements": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "benefits": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "customSections": [],
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
+    },
     {
       "id": "visago-product-area-service-manager-039709",
       "status": "published",
