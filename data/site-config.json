@@ -1,14 +1,14 @@
 {
-  "brandName": "Visago",
-  "brandLogo": "assets/visago-logo.png",
+  "brandName": "VisaGO",
+  "brandLogo": "assets/uploads/20261231153813-img-4421-1.png",
   "heroImage": "assets/images/hero-careers.jpg",
   "adminApiUrl": "",
   "defaultCoverTemplate": {
     "preset": "gradient-bottom",
     "gradient": "navy",
+    "align": "start",
     "showOrg": true,
-    "showBrandMark": true,
-    "align": "start"
+    "showBrandMark": true
   },
   "theme": {
     "brandBlue": "#007BFF",
@@ -86,10 +86,38 @@
     "healthcare": "assets/images/sector-healthcare.jpg"
   },
   "quickSearches": {
-    "ar": ["كندا", "مهندس", "الصحة", "PFE", "لوكسمبورغ", "OCP"],
-    "fr": ["Canada EIMT", "Ingénieur", "Santé", "Stage PFE", "Luxembourg", "OCP"],
-    "en": ["Canada LMIA", "Engineer", "Ministry of Health", "Stage PFE", "Luxembourg", "OCP"],
-    "es": ["Canadá LMIA", "Ingeniero", "Salud", "Prácticas PFE", "Luxemburgo", "OCP"]
+    "ar": [
+      "كندا",
+      "مهندس",
+      "الصحة",
+      "PFE",
+      "لوكسمبورغ",
+      "OCP"
+    ],
+    "fr": [
+      "Canada EIMT",
+      "Ingénieur",
+      "Santé",
+      "Stage PFE",
+      "Luxembourg",
+      "OCP"
+    ],
+    "en": [
+      "Canada LMIA",
+      "Engineer",
+      "Ministry of Health",
+      "Stage PFE",
+      "Luxembourg",
+      "OCP"
+    ],
+    "es": [
+      "Canadá LMIA",
+      "Ingeniero",
+      "Salud",
+      "Prácticas PFE",
+      "Luxemburgo",
+      "OCP"
+    ]
   },
   "visibility": {
     "showSectors": true,
