@@ -8,9 +8,125 @@
       "en",
       "es"
     ],
-    "totalListings": 38
+    "totalListings": 39
   },
   "jobs": [
+    {
+      "id": "visago-charge-de-service-a-la-cliente-558251",
+      "status": "published",
+      "sourceUrl": "https://carriere.creditdumaroc.ma/Pages/Offre/detailoffre.aspx?idOffre=3334&idOrigine=3021&LCID=1036&offerReference=2026-3334",
+      "applyEmail": "",
+      "sourceTag": "VisaGO · Exclusive",
+      "category": "private",
+      "sectorGroup": "private",
+      "organization": "CREDIT DU MAROC",
+      "organizationShort": "VG",
+      "brandHue": "#005ce6",
+      "image": "",
+      "logo": "https://media.licdn.com/dms/image/v2/D4E0BAQFUUVolbX_ujQ/company-logo_100_100/company-logo_100_100/0/1719995119021/credit_du_maroc_logo?e=1800489600&v=beta&t=dS7Qh4638hpeGC8ZuH4umAspI8Gwit1ZcXHPwUkZocc",
+      "locationKey": "Casablanca Metropolitan Area",
+      "location": {
+        "ar": "Casablanca Metropolitan Area",
+        "fr": "Casablanca Metropolitan Area",
+        "en": "Casablanca Metropolitan Area",
+        "es": "Casablanca Metropolitan Area"
+      },
+      "contractKey": "cdi",
+      "contract": {
+        "ar": "عقد غير محدد المدة (CDI)",
+        "fr": "CDI Temps Plein",
+        "en": "Full-Time (CDI)",
+        "es": "Contrato Indefinido"
+      },
+      "diplomaKey": "bac+3",
+      "diploma": {
+        "ar": "باك+3 / إجازة",
+        "fr": "Bac+3 / Licence",
+        "en": "Bac+3 / Bachelor",
+        "es": "Grado / Bac+3"
+      },
+      "positions": 1,
+      "visaSponsored": false,
+      "urgent": false,
+      "featured": false,
+      "publishedAt": "2026-12-31",
+      "deadline": "",
+      "compensation": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "title": {
+        "ar": "Chargé de Service à la Clientèle sur Casablanca",
+        "fr": "Chargé de Service à la Clientèle sur Casablanca",
+        "en": "Chargé de Service à la Clientèle sur Casablanca",
+        "es": "Chargé de Service à la Clientèle sur Casablanca"
+      },
+      "summary": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "body": {
+        "ar": "",
+        "fr": "Rattaché(e) au Directeur d'Agence, vos missions consistent à :\nAccueillir et prendre en charge la clientèle :\n· Assurer l'accueil physique et téléphonique en agence,· Veiller à la bonne qualité de service pour l'ensemble de la clientèle (clients de la banque et prospects),· Gérer les demandes et les réclamations de la clientèle en les prenant directement en charge ou en l'orientant vers le bon interlocuteur,· Accompagner la clientèle dans l'utilisation des automates et des services de banque à distance.\nGérer des opérations courantes :\n· Réaliser les opérations courantes pour l'ensemble de la clientèle de l'agence (retrait/versement espèces, remise de chèques et LCN, change manuel, virement, etc.) à l'exception des demandes de crédit et des ouvertures de compte.· Assurer la gestion du courrier à envoyer ou à remettre à la clientèle,· Assurer la gestion du stock des cartes (en l’absence du Responsable de Service à la Clientèle),· Participer à la préparation de la compensation et des caisses comptables,· Prendre en charge les travaux délégués par votre hiérarchie.\nMaîtriser les risques opérationnels :\n· Respecter les consignes de sécurité quant à la manipulation des espèces et à la circulation des valeurs,· Etre responsable de votre caisse et du bon dénouement des opérations qui vous sont confiées,· Prendre connaissance des procédures et circulaires et veiller à leur bonne application,Exécuter les contrôles conformément aux procédures et instructions de votre hiérarchie.\nNiveau d'étudesBac+3\nFormation / SpécialisationDiplômé(e) en Économie, Gestion ou en Commerce.\nNiveau d'expérience minimum0-2 ans\nCompétences recherchéesOrienté(e) satisfaction du client, rigoureux, dynamique et vous souhaitez évoluer dans un environnement dynamique offrant de belles perspectives de carrières, rejoignez-nous!",
+        "en": "",
+        "es": ""
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "missions": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "requirements": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "benefits": {
+        "ar": [],
+        "fr": [],
+        "en": [],
+        "es": []
+      },
+      "customSections": [],
+      "gallery": [],
+      "coverTemplate": {
+        "preset": "inherit",
+        "gradient": "navy",
+        "titleOverride": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "kicker": {
+          "ar": "",
+          "fr": "",
+          "en": "",
+          "es": ""
+        },
+        "showOrg": true,
+        "showBrandMark": true,
+        "align": "start"
+      }
+    },
     {
       "id": "visago-recrutement-collaborateurs-e-c-765136",
       "status": "published",
