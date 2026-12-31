@@ -20,7 +20,7 @@
       "sectorGroup": "private",
       "organization": "Decathlon",
       "organizationShort": "C",
-      "brandHue": "#0A66C2",
+      "brandHue": "#0a66c2",
       "image": "",
       "logo": "assets/uploads/20261231155917-li-logo.jpg",
       "locationKey": "rabat",
@@ -63,10 +63,10 @@
         "es": "Reclutamiento – Colaboradores Comercio electrónico"
       },
       "summary": {
-        "ar": "هل أنت جديد في LinkedIn؟ [انضم الآن](https://www.linkedin.com/signup)",
-        "fr": "Nouveau sur LinkedIn ? [Inscrivez-vous maintenant](https://www.linkedin.com/signup)",
-        "en": "New to LinkedIn? [Join now](https://www.linkedin.com/signup)",
-        "es": "¿Nuevo en LinkedIn? [Únete ahora](https://www.linkedin.com/signup)"
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
       },
       "body": {
         "ar": "الإدارة ومتابعة الأوامر عبر الإنترنت\n\nإعداد وتجهيز أوامر العملاء\n\nالتنسيق مع المعدات اللوجستية والشحن\n\nالمساهمة في تحسين تجربة العميل الرقمية\n\nالاهتمام بالتجارة الإلكترونية والرقمية\n\nالديناميكية والتنظيم (هـ) والدقة (حد ذاتها)\n\nبون سينس دو خدمة العميل\n\nروح المعدات",
@@ -112,7 +112,20 @@
         "showOrg": true,
         "showBrandMark": true,
         "align": "start"
-      }
+      },
+      "customBadge": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "ctaLabel": {
+        "ar": "",
+        "fr": "",
+        "en": "",
+        "es": ""
+      },
+      "applyEmail": ""
     },
     {
       "id": "visago-product-area-service-manager-039709",
