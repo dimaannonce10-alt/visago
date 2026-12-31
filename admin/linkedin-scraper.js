@@ -579,7 +579,7 @@ export function buildLinkedInExtractedFromBookmarklet(data) {
  *   - Sends them straight to Visago Admin!
  */
 export function buildLinkedInBookmarkletHref(adminUrl) {
-  const cleanAdmin = String(adminUrl || 'https://dimaannonce10-alt.github.io/visago/admin/').split('#')[0].split('?')[0];
+  const cleanAdmin = String(adminUrl || 'https://visago.ma/admin/').split('#')[0].split('?')[0];
   const fn = `
 (async function(){
   if(!/linkedin\\.com/i.test(location.hostname)){alert('Open a LinkedIn job offer first, then click this bookmark!');return;}

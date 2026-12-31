@@ -492,7 +492,7 @@ export function buildIndeedExtractedFromBookmarklet(data) {
  *   3. Any other job site open in Chrome!
  */
 export function buildUniversalJobBookmarkletHref(adminUrl) {
-  const cleanAdmin = String(adminUrl || 'https://dimaannonce10-alt.github.io/visago/admin/').split('#')[0].split('?')[0];
+  const cleanAdmin = String(adminUrl || 'https://visago.ma/admin/').split('#')[0].split('?')[0];
   const fn = `
 (async function(){
   const host=location.hostname.toLowerCase();

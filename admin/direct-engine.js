@@ -82,6 +82,34 @@ async function ghFetch(cfg, apiPath, options = {}) {
   return res;
 }
 
+async function resolvePagesLiveUrl(cfg, owner, repo) {
+  try {
+    const res = await ghFetch(
+      cfg,
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pages`
+    );
+    if (res.ok) {
+      const info = await res.json();
+      if (info.cname) return `https://${String(info.cname).trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '')}/`;
+      if (info.html_url) return String(info.html_url).replace(/\/+$/, '') + '/';
+    }
+  } catch {}
+  try {
+    const cnameRes = await ghFetch(
+      cfg,
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/CNAME?ref=${encodeURIComponent(cfg.branch)}`
+    );
+    if (cnameRes.ok) {
+      const meta = await cnameRes.json();
+      if (meta.content) {
+        const domain = atob(meta.content.replace(/\s+/g, '')).trim().split(/\r?\n/)[0].trim();
+        if (domain) return `https://${domain.replace(/^https?:\/\//i, '').replace(/\/+$/, '')}/`;
+      }
+    }
+  } catch {}
+  return `https://${owner}.github.io/${repo}/`;
+}
+
 export async function verifyDirectGitHub(cfg) {
   if (!cfg.owner || !cfg.repo || !cfg.token) {
     throw new Error('Please enter your GitHub repository (owner/repo) and Personal Access Token.');
@@ -95,12 +123,15 @@ export async function verifyDirectGitHub(cfg) {
   if (repoInfo.permissions && repoInfo.permissions.push === false) {
     throw new Error('This token is read-only. Enable "Contents: Read and write" on the token.');
   }
+  const owner = repoInfo.owner?.login || cfg.owner;
+  const repo = repoInfo.name || cfg.repo;
+  const liveUrl = await resolvePagesLiveUrl(cfg, owner, repo);
   return {
     ok: true,
-    owner: repoInfo.owner?.login || cfg.owner,
-    repo: repoInfo.name || cfg.repo,
+    owner,
+    repo,
     defaultBranch: repoInfo.default_branch || cfg.branch || 'main',
-    liveUrl: `https://${repoInfo.owner?.login || cfg.owner}.github.io/${repoInfo.name || cfg.repo}/`,
+    liveUrl,
   };
 }
 
@@ -1532,7 +1563,7 @@ export async function directApi(cfg, path, options = {}) {
   const body = options.body || {};
 
   if (method === 'GET' && path === '/api/state') {
-    const [{ data: jobsPayload }, { data: scholPayload }, { data: siteConfig }, media] = await Promise.all([
+    const [{ data: jobsPayload }, { data: scholPayload }, { data: siteConfig }, media, liveUrl] = await Promise.all([
       ghReadJson(cfg, 'data/jobs.json', {
         meta: { source: 'Visago Career Network', lastSynced: todayIso(), languages: ['ar', 'fr', 'en', 'es'], totalListings: 0 },
         jobs: [],
@@ -1540,6 +1571,7 @@ export async function directApi(cfg, path, options = {}) {
       ghReadJson(cfg, 'data/scholarships.json', { scholarships: [] }),
       ghReadJson(cfg, 'data/site-config.json', {}),
       ghListMedia(cfg).catch(() => []),
+      resolvePagesLiveUrl(cfg, cfg.owner, cfg.repo),
     ]);
     return {
       jobs: jobsPayload.jobs || [],
@@ -1551,7 +1583,7 @@ export async function directApi(cfg, path, options = {}) {
         owner: cfg.owner,
         name: cfg.repo,
         branch: cfg.branch,
-        liveUrl: `https://${cfg.owner}.github.io/${cfg.repo}/`,
+        liveUrl,
       },
     };
   }

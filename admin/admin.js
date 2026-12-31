@@ -10,13 +10,13 @@ import {
   looksLikeSiteOrListingUrl,
   aiRewriteJobWithGemini,
   extractFromRawTextDirect,
-} from './direct-engine.js?v=20261215-10';
+} from './direct-engine.js?v=20261231-11';
 import {
   fetchGoogleSheetRows,
   parseExcelOrCsvFile,
   analyzeSpreadsheetRows,
   downloadSampleCsvTemplate,
-} from './sheet-importer.js?v=20261215-10';
+} from './sheet-importer.js?v=20261231-11';
 import {
   isLinkedInUrl,
   extractLinkedInJobId,
@@ -24,14 +24,14 @@ import {
   scrapeLinkedInJobDirect,
   searchLinkedInJobsDirect,
   buildLinkedInExtractedFromBookmarklet,
-} from './linkedin-scraper.js?v=20261215-10';
+} from './linkedin-scraper.js?v=20261231-11';
 import {
   isIndeedUrl,
   scrapeIndeedJobDirect,
   extractIndeedFromPastedText,
   buildIndeedExtractedFromBookmarklet,
   buildUniversalJobBookmarkletHref,
-} from './indeed-scraper.js?v=20261215-10';
+} from './indeed-scraper.js?v=20261231-11';
 
 const LANGS = ['ar', 'fr', 'en', 'es'];
 const STORAGE = {
@@ -3588,10 +3588,13 @@ function bindEvents() {
 
 function getLiveSiteBaseUrl() {
   if (state.repo?.liveUrl) return state.repo.liveUrl.replace(/\/+$/, '') + '/';
+  if (typeof window !== 'undefined' && window.location?.hostname && !/github\.io|localhost|127\.0\.0\.1/i.test(window.location.hostname)) {
+    return `${window.location.origin}/`;
+  }
   if (state.directCfg?.owner && state.directCfg?.repo) {
     return `https://${state.directCfg.owner}.github.io/${state.directCfg.repo}/`;
   }
-  return 'https://dimaannonce10-alt.github.io/visago/';
+  return 'https://visago.ma/';
 }
 
 function getPostShareUrl(job, lang = 'ar') {
